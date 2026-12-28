@@ -508,10 +508,11 @@
   "brand": {
     "board_desc": "实时棋类对战",
     "math_desc": "数学益智游戏",
-    "memory_desc": "知识答题对战",
+    "memory_desc": "记忆训练游戏",
+    "recall_desc": "知识答题对战",
     "math_line": "NumeriDuel · 数学对决",
     "board_line": "BoardDuel · 棋盘对决",
-    "memory_line": "RecallDuel · 知识对战",
+    "memory_line": "MemoryDuel · 记忆游戏",
     "explore_more": "探索更多"
   },
   "sidebar": {
