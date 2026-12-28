@@ -1,7 +1,7 @@
 {
   "site": "memoryduel",
   "source": "eyetoolkit/fe-shared@main",
-  "updatedAt": "2026-12-28T11:45:30.315Z",
+  "updatedAt": "2026-12-28T12:38:54.242Z",
   "files": {
     "public/shared/sso-bridge.js": "2b728ccb679bdb9a4f117843dc6dd7f1150ae3911812c4bf0651bbf4319fcc0d",
     "public/shared/icons.svg": "bf0409e2a0cc2d4951648f33fdd84e96755ef0bbdb138a519c719572d1dcdbac",
