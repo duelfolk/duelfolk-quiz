@@ -1,0 +1,138 @@
+/* ═══════════════════════════════════════════════════════════════
+   RecallDuel · 对战页样式（P1-2 · 2026-10-12）
+   ────────────────────────────────────────────────────────────────
+   沿用 daily-challenge.css 的橙色品牌与卡片骨架（.dc-card / .dc-btn /
+   .dc-seq-cell / .dc-rank-row 全部复用），这里只补对战特有的几块：
+   房码展示、复制按钮、分隔线、玩家名单、页脚提示。
+   不另起设计语言，避免同一站点出现第三套视觉。
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 顶栏轮次标签 ── */
+.duel-round{
+  font-family:var(--ui);font-weight:700;font-size:12.5px;
+  color:var(--orange-deep);
+  background:rgba(79,70,229,.12);
+  border:1px solid rgba(79,70,229,.32);
+  border-radius:999px;padding:4px 10px;
+}
+
+/* ── 房码展示盒（分享的核心元素，要最大最显眼）── */
+.duel-code-box{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:18px 0;flex-wrap:wrap;
+}
+.duel-code-big{
+  font-family:var(--disp);font-weight:800;font-size:30px;letter-spacing:.14em;
+  color:var(--orange-deep);
+  background:#EEF1FB;border:2px dashed rgba(79,70,229,.45);
+  border-radius:12px;padding:10px 18px;
+  user-select:all;   /* 一键点选整串房码 */
+}
+.dc-btn.ghost.small{padding:8px 14px;font-size:13px}
+
+/* ── 「或」分隔线 ── */
+.duel-or{
+  display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--mute);
+}
+.duel-or::before,.duel-or::after{
+  content:'';flex:1;height:1px;background:var(--line);
+}
+.duel-or span{font-size:12.5px;font-weight:700}
+
+/* ── 加入房间 ── */
+.duel-join{text-align:left}
+.duel-label{
+  display:block;font-family:var(--ui);font-weight:700;font-size:13px;margin-bottom:8px;
+}
+.duel-code{
+  text-transform:uppercase;letter-spacing:.18em;text-align:center;
+  font-family:var(--disp);font-weight:800;font-size:20px;
+}
+/* 🔴 房码输入框必须 16px 起：iOS 聚焦时 <16px 会触发自动缩放，
+   页面跳动且用户容易输错。 */
+@media(max-width:639px){
+  .duel-code{font-size:16px}
+}
+.duel-err{
+  min-height:18px;color:#B91C1C;font-size:12.5px;font-weight:600;margin-top:6px;
+}
+
+/* ── 玩家名单 / 说明小字 ── */
+.duel-players{font-size:13px;color:var(--mute);margin:6px 0 0}
+.duel-note{font-size:12.5px;color:var(--mute);margin-top:14px;line-height:1.6}
+
+/* ── 页脚 ── */
+.duel-foot{
+  /* 🔴 2026-10-14 无障碍修正：本区块的深墨底来自 home.css:195 的**全局**
+     `footer{background:var(--ink)}`（--ink=#1C1408）。深底本身是设计意图，
+     问题在文字色：这里用的是 var(--mute)（#6B5544，**浅底用的暗棕**），
+     套到深底上实测 rgb(107,90,69) on rgb(28,20,8) = **2.61:1**，
+     远低于 WCAG AA 的 4.5:1 —— 六款对战页的页脚说明几乎读不出来，
+     而且零报错、看着"有字"。
+     改为深底专用浅色 #D9CFBC（11.8:1），不透明、不再靠 opacity 降级。
+     ⚠️ 教训：全局无限定元素的规则（footer/button/a）会把颜色语义
+     带到设计意图完全不同的容器里，凡用 var(--mute) 都要先问
+     「我所在的底是浅是深」。 */
+  text-align:center;
+  color:#D9CFBC;
+  font-size:12.5px;
+  padding:24px 20px 40px;
+}
+
+/* ── 结果页高亮自己 ── */
+.dc-rank-row.me{
+  border-color:rgba(79,70,229,.5);
+  background:rgba(79,70,229,.08);
+}
+
+/* ── 错误文案 ── */
+.dc-help.error{color:#B91C1C;font-weight:600}
+
+/* ── 深色皮肤 ── */
+html[data-theme="dark"]{
+  .duel-code-big{ background:rgba(99,102,241,.14); color:var(--orange-bright); }
+  .duel-code{ background:var(--card); color:var(--ink); }
+  .dc-help.error{ color:#FCA5A5; }
+}
+
+/* ── 降低动效 ── */
+@media(prefers-reduced-motion:reduce){
+  .duel-code-box,.duel-or{transition:none}
+}
+
+/* ── 网络状态横幅（2026-10-20 · 离线韧性）──
+   sticky 顶栏，离线=红/弱网=黄，恢复正常即隐藏。
+   用品牌 CSS 变量保持与卡片骨架一致，不另起设计语言。 */
+.duel-net{
+  position:sticky;top:0;z-index:20;
+  padding:8px 16px;font-size:13px;font-weight:600;text-align:center;
+  font-family:var(--ui);
+}
+.duel-net[hidden]{display:none}
+.duel-net-offline{background:#fdecec;color:#a02020;border-bottom:1px solid #f5c2c2}
+.duel-net-weak{background:#fff8e0;color:#8a6d00;border-bottom:1px solid #f0dfa0}
+
+/* ── 难度选择（2026-10-29 · 拆掉 ROUNDS=3 硬编码）──
+   三档 radio 组：easy=3 轮 / normal=4 轮 / hard=5 轮。
+   轮次越多，后面轮次越长（服务端 roundLen 按轮递增、受 maxLen 封顶），
+   所以这是「难度」而不是「时长」——文案里也这么写。 */
+.duel-diff{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  margin:0 0 16px;padding:10px 12px;
+  border:1px solid var(--line, #e2e8f0);border-radius:12px;
+  background:var(--card, #fff);
+}
+.duel-diff-label{font-size:13px;font-weight:700;color:var(--ink,#0f172a);font-family:var(--ui)}
+.duel-diff-btn{
+  font:inherit;font-size:13px;font-weight:600;
+  padding:6px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line,#e2e8f0);background:transparent;color:var(--ink,#0f172a);
+  text-transform:capitalize;transition:background .15s,color .15s,border-color .15s;
+}
+.duel-diff-btn:hover{border-color:var(--brand,#4f46e5);color:var(--brand,#4f46e5)}
+.duel-diff-btn.on{
+  background:var(--brand,#4f46e5);border-color:var(--brand,#4f46e5);color:#fff;
+}
+.duel-diff-hint{
+  flex:1 1 100%;font-size:12px;color:var(--muted,#64748b);line-height:1.45;
+}

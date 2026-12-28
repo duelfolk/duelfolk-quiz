@@ -1,0 +1,48 @@
+# ── RecallDuel 纯知识问答站重定向契约 ─────────────────────────────────
+# 2026-12-28 双站拆分（决策 1 甲 / 4 乙）：记忆小游戏 7 条 301、
+# /how-to-play/memory-match 14 条 301、/j/* 302 全部撤除，
+# 旧记忆路径自然 404（不跳知识站）；RecallDuel 只保留站内规范收敛。
+
+# ── /how-to-play/ 为唯一 canonical（2026-12-24）──
+/how-to-play   /how-to-play/   301
+
+# ── W9-2 会员中心迁移：/membership/ → /me/（2026-12-24）────────────
+# 旧金币/任务/邀请中心下线；301 到轻量个人空间，本地化路径一一对应保留语言前缀。
+# /en/membership/ 由下方 /en/* → /:splat 去前缀后再命中 /membership/ → /me/。
+/membership    /me/   301
+/membership/   /me/   301
+/zh/membership    /zh/me/   301
+/zh/membership/   /zh/me/   301
+/ja/membership    /ja/me/   301
+/ja/membership/   /ja/me/   301
+/de/membership    /de/me/   301
+/de/membership/   /de/me/   301
+/es/membership    /es/me/   301
+/es/membership/   /es/me/   301
+/fr/membership    /fr/me/   301
+/fr/membership/   /fr/me/   301
+
+# ── W2-2 合并大厅 /play/ 裸路径收敛（2026-12-23）─────────────────────
+# /play/ 是 3 卡开局面；/play 裸路径 301 到带斜杠规范地址。
+# 🔴 不动 /train（真实对局引擎，所有房码/AI 都指向它）与
+#    /games/knowledge-duel/lobby/。
+/play   /play/  301
+
+# ── P0 知识对决裸父路径收敛（2026-12-22）──────────────────────────
+# 精确路径（不带 * / :splat），不误伤 /games/knowledge-duel/lobby/。
+/games/knowledge-duel   /games/knowledge-duel/lobby/ 301
+/games/knowledge-duel/  /games/knowledge-duel/lobby/ 301
+
+# ── 教师端下线（2026-12-19）─────────────────────────────────────────
+# 规则放在 /en/* 之前，避免 /en/teacher/ 被先去前缀再二次跳转。
+/teacher*                 / 301
+/zh/teacher*              /zh/ 301
+/ja/teacher*              /ja/ 301
+/de/teacher*              /de/ 301
+/es/teacher*              /es/ 301
+/fr/teacher*              /fr/ 301
+
+# 语言落地页（2026-12-19）：/de/ /zh/ /ja/ /es/ /fr/ 由 gen-core-locales.mjs 生成真实 200 页。
+# 英文仍是默认语言、无前缀；/en/… 一律 301 掉前缀，避免同一页两套 URL。
+/en/  / 301
+/en/*  /:splat 301

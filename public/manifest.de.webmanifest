@@ -1,0 +1,33 @@
+{
+  "name": "RecallDuel - Wissensduell-Quiz",
+  "short_name": "RecallDuel",
+  "description": "Kostenlose 1v1-Wissensduelle: zehn Fragen, je 15 Sekunden, Punkte nach Geschwindigkeit. KI-Training, Tages-Challenge und Themen-Quiz. Kein Login, keine Werbung.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "/?lang=de",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F5F9",
+  "theme_color": "#F4F5F9",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

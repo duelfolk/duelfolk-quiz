@@ -1,0 +1,31 @@
+{
+  "name": "RecallDuel - Knowledge Duel Quiz",
+  "short_name": "记忆对决",
+  "description": "Free 1v1 knowledge duels: ten questions, fifteen seconds each, score by speed. Play AI practice, daily challenge and topic quizzes. No login, no ads.",
+  "lang": "en",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F5F9",
+  "theme_color": "#F4F5F9",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-site="memory" data-build="%VITE_SHOW_BETA%">
+<head>
+<meta charset="UTF-8">
+<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:95,fallback:"en"};</script>
+<script src="/js/md-handoff.js"></script>
+<!-- P0-7：i18n.js 加 defer 不再阻塞 HTML 解析；本页无内联 __t 同步调用，模块与下方 defer 脚本均按文档序在其后执行 -->
+<script src="/i18n/i18n.js?v=84" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4F5F9">
+<!-- md-theme:early（防 FOUC）：必须在 theme-color 之后、所有 CSS 之前。
+     dark 时同步改写 meta，避免状态栏 / PWA 启动页在 DCL 前闪一下冷白。
+     与 BoardDuel index.html 同款写法。2026-11-05 方案 A：全站冷纸底
+     #F4F5F9 / 暗底 #12131F。 -->
+<script>(function(){try{var t=localStorage.getItem('md-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#12131F');}}catch(e){}})();</script>
+<title>RecallDuel — Answer first. Win the duel.</title>
+<meta name="description" content="1v1 knowledge duel across science, history, geography, sports, movies and more. Ten questions, 15 seconds each, answer first to score. No login, no install, no ads during duels.">
+<meta name="keywords" content="knowledge battle,trivia,quiz duel,1v1,ai sparring,online quiz,multiplayer trivia">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RecallDuel">
+<meta property="og:title" content="RecallDuel — Answer first. Win the duel.">
+<meta property="og:description" content="Ten questions, 15 seconds each. Answer first to score. Play AI or a real opponent, no login required.">
+<meta property="og:url" content="https://www.recallduel.com/">
+<meta property="og:image" content="https://www.recallduel.com/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RecallDuel — Answer first. Win the duel.">
+<meta name="twitter:description" content="Ten questions, 15 seconds each. Answer first to score. No login, no install.">
+<meta name="twitter:image" content="https://www.recallduel.com/og-default.jpg">
+<link rel="canonical" href="https://www.recallduel.com/">
+  <link rel="alternate" hreflang="en" href="https://www.recallduel.com/">
+  <link rel="alternate" hreflang="de" href="https://www.recallduel.com/de/">
+  <link rel="alternate" hreflang="es" href="https://www.recallduel.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://www.recallduel.com/fr/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.recallduel.com/zh/">
+  <link rel="alternate" hreflang="ja" href="https://www.recallduel.com/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://www.recallduel.com/">
+<link rel="manifest" href="/manifest.en.webmanifest">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "RecallDuel - Knowledge Battle",
+    "url": "https://www.recallduel.com/",
+    "description": "Real-time 1v1 knowledge battle covering 12 categories in 6 languages.",
+    "genre": ["Trivia", "Quiz", "Multiplayer"],
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+</script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.recallduel.com/#organization",
+        "name": "RecallDuel",
+        "url": "https://www.recallduel.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.recallduel.com/assets/img/favicon.svg"
+        },
+        "description": "90-second knowledge duels, daily challenge and async friend challenges in 6 languages."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.recallduel.com/#website",
+        "name": "RecallDuel",
+        "url": "https://www.recallduel.com/",
+        "inLanguage": ["en", "zh-CN", "ja", "es", "fr", "de"],
+        "publisher": { "@id": "https://www.recallduel.com/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://www.recallduel.com/search/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  }
+</script>
+<!-- 三站共享令牌：/shared/tokens.css (v3) 为真相源；home.css 只保留 --orange* 历史别名。 -->
+  <link rel="stylesheet" href="/shared/tokens.css?v=v3">
+  <link rel="stylesheet" href="/shared/ui-kit.css?v=v1">
+<link rel="stylesheet" href="/src/styles/home.css">
+<!-- 竞技场首页皮肤（body.home-arena 作用域，不影响其它页面） -->
+<link rel="stylesheet" href="/src/styles/home-arena.css">
+<link rel="stylesheet" href="/src/styles/matrix-discovery.css">
+<!-- 三站对齐层：--md-* 别名桥接 fe-shared 真相源，绕开 --ink/--paper 语义反转。
+     变量是运行时解析，加载顺序不影响消费；放在最后只为暗色块优先级稳定。 -->
+<link rel="stylesheet" href="/shared/align.css?v=1">
+<!-- 首屏真正用到的字体：Space Grotesk 700（h1）+ Sora 可变（正文）。
+     🔴 旧版预加载 Inter 400/700 但 home.css 正文用 Sora，约 47KB 白下载（已移除）。 -->
+<link rel="preload" href="/fonts/space-grotesk-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="RecallDuel">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<script src="/js/sw-register.js" defer></script>
+<link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
+<link rel="stylesheet" href="/css/consent-md.css?v=md1">
+<script src="/shared/analytics.js?v=ph0-2" defer></script>
+<style data-vt-opt-in>
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body class="home-arena">
+<!-- A2：skip-link 必须是 body 下第一个可聚焦元素 -->
+<a class="skip-link" href="#main" data-i18n="home_v4.skip">Skip to main content</a>
+
+<!-- ═══════ 顶栏（保留 .nav / #navBurger / #navDrawer / .nav-drawer-in 契约） ═══════ -->
+<nav class="nav ar-nav" aria-label="Main"><div class="nav-in ar-nav-in">
+  <a class="logo ar-logo" href="/"><span class="mk"></span>RecallDuel</a>
+  <div class="nav-links ar-links">
+    <!-- P1-13：原「Features → #modes」随三模式区块一起删除。
+         模式选择统一到 /games/knowledge-duel/lobby/（hero 的「Play a friend」
+         CTA 指向它），不在导航里留一个跳回页顶的死锚点。 -->
+    <a href="#play" data-i18n="home_v2.nav_play">Play</a>
+    <a href="#how" data-i18n="home_v2.nav_how">How to play</a>
+    <a href="#globalTop" data-i18n="home_v2.nav_leaderboard">Leaderboard</a>
+  </div>
+  <span class="spacer"></span><div id="lang-switcher"></div>
+  <a class="btn btn-ghost ar-signin" href="/me/" data-i18n="home_v2.sign_in">Sign in</a>
+  <button class="nav-burger ar-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+  </button>
+</div></nav>
+<div class="nav-drawer ar-drawer" id="navDrawer" hidden>
+  <div class="nav-drawer-in">
+    <a href="#play" data-i18n="home_v2.nav_play">Play</a>
+    <a href="#how" data-i18n="home_v2.nav_how">How to play</a>
+    <a href="#globalTop" data-i18n="home_v2.nav_leaderboard">Leaderboard</a>
+    <a href="/me/" data-i18n="home_v2.sign_in">Sign in</a>
+    <div class="mx-drawer-label" data-mx-drawer-group data-i18n="brand.explore_more">Explore More</div>
+    <a class="mx-drawer-link mx-drawer-board" data-mx-link="board" data-mx-drawer-link="board" data-mx-source="recallduel.com" href="https://www.boardduel.com/?utm_source=recallduel.com&amp;utm_medium=cross_site&amp;utm_campaign=arena_discovery&amp;lang=en" rel="noopener"><span class="mx-drawer-pip" style="background:#2FC4C9" aria-hidden="true"></span>BoardDuel</a>
+    <a class="mx-drawer-link mx-drawer-math" data-mx-link="math" data-mx-drawer-link="math" data-mx-source="recallduel.com" href="https://www.numeriduel.com/?utm_source=recallduel.com&amp;utm_medium=cross_site&amp;utm_campaign=arena_discovery&amp;lang=en" rel="noopener"><span class="mx-drawer-pip" style="background:#F59E0B" aria-hidden="true"></span>NumeriDuel</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ═══════ HERO · 竞技场（VS 对半分割 + 单主 CTA + 真实对战卡） ═══════ -->
+<section class="ar-hero" id="play">
+  <!-- 深色舞台带（2026-11-05 方案 A）：只包标题三件套，高度由内容自然决定，
+       不再铺满首屏；占比由真浏览器探针守卫 ≤40% 视口。
+       所有 id / data-i18n 契约保持原位，home.mjs / home-arena.mjs 不受影响。 -->
+  <div class="ar-band">
+    <div class="ar-lights" aria-hidden="true"></div>
+    <div class="wrap ar-band-in">
+      <p class="ar-eyebrow"><span class="ar-pulse" aria-hidden="true"></span><span data-i18n="home_v3.eyebrow">Real-time 1v1 trivia / No sign-up</span></p>
+      <h1 data-i18n-html="home_v3.hero_h1">Answer first.<br><span class="ar-h1-you">You</span> <span class="ar-h1-vs">vs</span> <span class="ar-h1-rival">the world.</span></h1>
+      <p class="ar-lede" data-i18n="home_v3.hero_sub">Ten questions. Fifteen seconds each. Answer first to score — against an AI or a real player.</p>
+    </div>
+  </div>
+  <div class="wrap ar-hero-grid">
+    <div class="ar-hero-copy">
+      <div class="ar-cta-stack">
+        <!-- id=startAiBtn 复用 home.mjs bindAiStart()：一键直达 /train?cat=general&mode=ai -->
+        <button class="btn ar-btn-gold" id="startAiBtn" type="button" data-track="start_duel" data-entry="home_hero_ai" data-mode="ai" data-i18n="home_v3.cta_main">Start a duel — it's free</button>
+        <!-- G1-1 战书 2.0：第二主 CTA「发给朋友挑战（不用同时在线）」——点击直接固化 10 题并跳转 /r/<id> 发起/答题流。
+             独立 .ar-btn-challenge 样式：保持 hero 内 ar-btn-gold 恰好 1 个（P1-13 QW-2 契约），ar-friend-link 原样保留（sitemap 真相源）。 -->
+        <button type="button" class="btn ar-btn-challenge" data-challenge-create data-entry="home_hero_challenge" data-track="start_duel" data-mode="async" data-i18n="home_v3.cta_challenge">Challenge a friend (no need to be online together)</button>
+        <!-- 🔴 P1-13：原三模式区块的首张卡带 data-stage="live"，删区块后
+             这里是首页唯一指向 /games/.../lobby/ 的游戏入口。
+             scripts/filter-sitemap.mjs 靠这个标记判定「哪些游戏已上线」，
+             标记丢了会把 knowledge-duel 从**生产 sitemap**里删掉
+             （2026-11-24 构建门禁抓到：已移除未上线游戏: knowledge-duel）。 -->
+        <a class="ar-friend-link" href="/games/knowledge-duel/lobby/" data-stage="live" data-track="start_duel" data-entry="home_hero_friend" data-mode="create" data-i18n="home_v3.cta_friend">Play a friend with a room code</a>
+      </div>
+      <p class="ar-micro" data-i18n="home_v3.cta_micro">No login · No install · No ads during duels</p>
+      <div class="ar-stats">
+        <!-- 题量不再硬编码：/js/home-arena.mjs 读 /api/md/quiz/counts 覆盖；
+             接口失败时保留静态兜底，不会因为一次网络抖动变成空白或 NaN。 -->
+        <div class="ar-stat-lead"><strong id="arQuestionCount">71,000<span>+</span></strong><small data-i18n="home_v3.stat_questions">questions</small></div>
+        <div><strong>6</strong><small data-i18n="home_v3.stat_languages">languages</small></div>
+        <div><strong>15<span>s</span></strong><small data-i18n="home_v3.stat_perq">per question</small></div>
+      </div>
+    </div>
+
+    <!-- 真实产品界面：15s 倒计时 + 阵营记分 + 可点选项（JS: /js/home-arena.mjs） -->
+    <div class="ar-stage">
+      <div class="ar-stage-halo" aria-hidden="true"></div>
+      <div class="ar-duel" id="arDuel">
+        <div class="ar-duel-top">
+          <span class="ar-round" data-i18n="home_v3.duel_round">ROUND</span> <b id="arRoundNum">1</b> / 10
+          <span class="ar-clock"><span class="ar-clock-num" id="arClockNum">15s</span><span class="ar-clock-bar"><i id="arClockBar"></i></span></span>
+        </div>
+        <div class="ar-scoreline">
+          <div class="ar-side you">
+            <span class="ar-avatar">Y</span>
+            <span class="ar-who"><b data-i18n="home_v3.duel_you">You</b><small data-i18n="home_v3.duel_ready">Ready to play</small></span>
+            <b class="ar-pts">0</b>
+          </div>
+          <span class="ar-vs-badge">VS<i></i><i></i></span>
+          <div class="ar-side rival">
+            <b class="ar-pts">1</b>
+            <span class="ar-who"><b data-i18n="home_v3.duel_rival">Rival</b><small>Player4821</small></span>
+            <span class="ar-avatar">R</span>
+          </div>
+        </div>
+        <p class="ar-duel-q" data-i18n="home_v2.preview_q">Which planet is known as the Red Planet?</p>
+        <div class="ar-opts">
+          <button class="ar-opt" type="button"><i>A</i> <span data-i18n="home_v4.demo_venus">Venus</span></button>
+          <button class="ar-opt correct" type="button"><i>B</i> <span data-i18n="home_v4.demo_mars">Mars</span> <span class="ar-tick">✓</span></button>
+          <button class="ar-opt" type="button"><i>C</i> <span data-i18n="home_v4.demo_jupiter">Jupiter</span></button>
+          <button class="ar-opt" type="button"><i>D</i> <span data-i18n="home_v4.demo_saturn">Saturn</span></button>
+        </div>
+        <div class="ar-duel-foot"><span data-i18n="home_v3.duel_meta">Science · 15s each</span><span data-i18n="home_v3.duel_first">First correct answer scores</span></div>
+      </div>
+      <div class="ar-float ar-f1" aria-hidden="true">+1</div>
+      <div class="ar-float ar-f2" aria-hidden="true">0.8s</div>
+    </div>
+  </div>
+  <div class="ar-edge" aria-hidden="true"></div>
+</section>
+
+<!-- ═══════ 每日挑战条（P0-3，2026-11-24）═══════
+     为什么放在 hero 与 how 之间：hero 是「立刻开打」，这里是「每天回来」，
+     两种动机分开表达；同时它是首页唯一带「今日状态」的模块，
+     老用户扫一眼就知道今天还没做（js/daily-teaser.mjs 回填）。
+     样式内联：不往 home-arena.css 塞新块，避免动三站共享皮肤。 -->
+<style>
+  .ar-daily{max-width:1180px;margin:0 auto;padding:0 20px 8px}
+  .ar-daily-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    border:1px solid var(--md-border,#E3E5EE);border-radius:16px;padding:14px 18px;
+    background:linear-gradient(100deg,rgba(79,70,229,.07),rgba(139,92,246,.04) 45%,transparent 80%);
+    transition:border-color .15s,transform .15s}
+  .ar-daily-in:hover{border-color:var(--md-brand,var(--brand,#4F46E5));transform:translateY(-1px)}
+  .ar-daily-ico{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;
+    background:rgba(79,70,229,.12);color:var(--md-brand,var(--brand,#4F46E5))}
+  .ar-daily-txt{flex:1 1 260px;min-width:0}
+  .ar-daily-txt b{display:block;font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:-.01em}
+  .ar-daily-txt small{display:block;font-size:12.5px;color:var(--text-muted);margin-top:2px}
+  .ar-daily-cta{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;
+    color:#fff;background:var(--md-brand,var(--brand,#4F46E5));border-radius:999px;padding:8px 15px;white-space:nowrap}
+  .ar-daily-cta.done{background:transparent;color:var(--md-text-muted,var(--text-muted));border:1px solid var(--md-border,#E3E5EE)}
+  html[data-theme="dark"] .ar-daily-cta:not(.done){color:#0E1026}
+  @media (max-width:560px){ .ar-daily-cta{width:100%;justify-content:center} }
+
+  /* ── 主题题库入口（2026-11-28）───────────────────────────────
+     同 .ar-daily 的处理：内联在本页，不往 home-arena.css 加块
+     （那个文件三站共用，为首页一处区块去改全局皮肤风险大于收益）。
+     不设 background，靠 border + inherit 取色，暗色主题自动跟随。 */
+  .qz-entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:16px 0 12px}
+  .qz-entry-card{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 15px;border:1px solid var(--md-border,#E3E5EE);border-radius:12px;
+    font-weight:700;font-size:14.5px;color:inherit;
+    transition:border-color .15s,transform .15s}
+  .qz-entry-card:hover{border-color:var(--md-brand,var(--brand,#4F46E5));transform:translateY(-1px)}
+  .qz-entry-card::after{content:"\2192";color:var(--md-brand,var(--brand,#4F46E5));font-weight:700}
+  .qz-entry-all{display:inline-block;font-size:13.5px;font-weight:700;
+    color:var(--md-brand,var(--brand,#4F46E5))}
+  @media (max-width:560px){ .qz-entry{grid-template-columns:1fr 1fr} .qz-entry-card{font-size:13.5px;padding:11px 12px} }
+  .ar-friend-link{display:inline-block;font-size:13.5px;font-weight:600;color:var(--md-brand-strong,var(--brand,#4F46E5));text-decoration:underline;text-underline-offset:3px;padding:2px 0;min-height:0}
+  /* G1-1 首页第二主 CTA（异步挑战链接）：醒目按钮视觉但不占 ar-btn-gold 计数，暗色主题自适应 */
+  .ar-btn-challenge{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;background:var(--surface,#fff);color:var(--md-brand-strong,var(--brand,#4F46E5));border:2px solid var(--md-brand,var(--brand,#4F46E5));font-size:15.5px;font-weight:700;line-height:1.35;padding:12px 24px;min-height:52px;border-radius:var(--md-r-btn,14px);cursor:pointer;text-align:center;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 4px 14px rgba(79,70,229,.10)}
+  .ar-btn-challenge:hover{background:rgba(79,70,229,.07);transform:translateY(-1px)}
+  .ar-btn-challenge:disabled{opacity:.6;cursor:wait}
+  @media (max-width:560px){.ar-btn-challenge{width:100%}}
+  .qz-more{margin-top:10px}
+  .qz-more summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--md-brand-strong,var(--brand,#4F46E5));list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+  .qz-more summary::-webkit-details-marker{display:none}
+  .qz-more summary::after{content:"\25BE";transition:transform .15s ease;display:inline-block}
+  .qz-more[open] summary::after{transform:rotate(180deg)}
+  .qz-more[open] .qz-entry{margin-top:10px}
+  /* W2-1：真实局数/参与计数（0 时隐藏，绝不留空态）。内联不碰三站共用皮肤。 */
+  .ar-games-today{margin:14px 0 0;font-size:13px;font-weight:600;color:var(--md-text-muted,var(--text-muted));display:inline-flex;align-items:center;gap:7px}
+  .ar-games-today::before{content:"";width:7px;height:7px;border-radius:50%;background:#22C55E;flex:0 0 auto}
+
+  /* E2-14: Apple HIG 非豁免触控热区 >=44x44（页面局部覆盖，不动共享 home-arena.css） */
+  body.home-arena .ar-logo{min-height:44px}
+  body.home-arena .ar-friend-link{display:inline-flex;align-items:center;min-height:44px;padding:4px 0}
+  body.home-arena .qz-entry-all{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}
+  body.home-arena .qz-more summary{min-height:44px}
+  body.home-arena .ar-footer .foot-links a{min-width:44px;justify-content:center}
+</style>
+<section class="ar-daily" id="daily" aria-label="Daily challenge">
+  <a class="ar-daily-in" href="/daily/" id="arDaily" data-track="start_duel" data-entry="home_daily" data-mode="daily">
+    <span class="ar-daily-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="ar-daily-txt">
+      <b data-i18n="home_v3.daily_t">Daily Challenge</b>
+      <small id="arDailySub" data-i18n="home_v3.daily_d">Ten questions, one attempt, same set for everyone. Keep your streak alive.</small>
+    </span>
+    <span class="ar-daily-cta" id="arDailyCta" data-i18n="home_v3.daily_cta">Play today →</span>
+  </a>
+</section>
+
+<section class="mx-strip" data-mx-strip aria-labelledby="mxStripTitle">
+    <div class="mx-head"><h2 class="mx-title" id="mxStripTitle" data-i18n="brand.explore_more">Explore More</h2></div>
+    <div class="mx-grid">
+        <a class="mx-card mx-card-board" data-mx-link="board" data-mx-source="recallduel.com" href="https://www.boardduel.com/?utm_source=recallduel.com&amp;utm_medium=cross_site&amp;utm_campaign=arena_discovery&amp;lang=en" rel="noopener">
+          <span class="mx-thumb" aria-hidden="true"><img src="/assets/matrix/boardduel-poster.svg" alt="" width="96" height="120" loading="eager" decoding="async"><span class="mx-badge" style="background:#2FC4C9"></span></span>
+          <span class="mx-body"><span class="mx-name">BoardDuel</span><span class="mx-desc" data-i18n="brand.board_desc">Real-time board game battles</span><span class="mx-cta"><span data-i18n="brand.explore_more">Explore More</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+        <a class="mx-card mx-card-math" data-mx-link="math" data-mx-source="recallduel.com" href="https://www.numeriduel.com/?utm_source=recallduel.com&amp;utm_medium=cross_site&amp;utm_campaign=arena_discovery&amp;lang=en" rel="noopener">
+          <span class="mx-thumb" aria-hidden="true"><img src="/assets/matrix/numeriduel-poster.svg" alt="" width="96" height="120" loading="eager" decoding="async"><span class="mx-badge" style="background:#F59E0B"></span></span>
+          <span class="mx-body"><span class="mx-name">NumeriDuel</span><span class="mx-desc" data-i18n="brand.math_desc">Math puzzle games</span><span class="mx-cta"><span data-i18n="brand.explore_more">Explore More</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+    </div>
+  </section>
+
+<!-- ═══════ HOW IT WORKS（复用 home_v2 三步键） ═══════ -->
+<section class="ar-section wrap" id="how" aria-label="How to play">
+  <div class="ar-sec-head">
+    <h2 data-i18n="home_v2.how_title">New here? Three steps.</h2>
+    <p class="ar-sec-sub" data-i18n="home_v3.how_sub">No account, no tutorial, no waiting room. You are playing in under ten seconds.</p>
+  </div>
+  <div class="ar-steps">
+    <article class="ar-step">
+      <span class="ar-step-n" data-i18n="home_v2.step1_n">Step 1</span>
+      <div class="ar-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17.5 14v7M14 17.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <h3 data-i18n="home_v2.step1_t">Pick a category</h3>
+      <p data-i18n="home_v2.step1_d">Science, history, movies — choose what you know best.</p>
+    </article>
+    <article class="ar-step">
+      <span class="ar-step-n" data-i18n="home_v2.step2_n">Step 2</span>
+      <div class="ar-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <h3 data-i18n="home_v2.step2_t">Start a duel</h3>
+      <p data-i18n="home_v2.step2_d">Face the AI, match a random player, or share a room code with a friend.</p>
+    </article>
+    <article class="ar-step">
+      <span class="ar-step-n" data-i18n="home_v2.step3_n">Step 3</span>
+      <div class="ar-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <h3 data-i18n="home_v2.step3_t">Answer first to win</h3>
+      <p data-i18n="home_v2.step3_d">Beat the clock and your rival. Climb the ladder, earn badges.</p>
+    </article>
+  </div>
+</section>
+
+<section class="ar-section wrap" id="quizzes" aria-label="Topic quizzes">
+  <div class="ar-sec-head">
+    <h2 data-i18n="home_v4.quiz_title">Practice by topic.</h2>
+    <p class="ar-sec-sub" data-i18n="home_v4.quiz_sub">174 topic quizzes with full answer keys: 18 hand-checked deep-dives of 20–24 questions (also available in German, Spanish, French, Chinese and Japanese) plus 156 quick quizzes of 11–15 questions, drawn from a six-language bank of over 410,000 questions.</p>
+  </div>
+  <div class="qz-entry">
+    <a class="qz-entry-card" href="/quiz/christmas/" data-i18n="home_v4.q_christmas">Christmas</a>
+    <a class="qz-entry-card" href="/quiz/movies/" data-i18n="home_v4.q_movies">Movies</a>
+    <a class="qz-entry-card" href="/quiz/countries/" data-i18n="home_v4.q_countries">Countries</a>
+    <a class="qz-entry-card" href="/quiz/flags/" data-i18n="home_v4.q_flags">Flags</a>
+    <a class="qz-entry-card" href="/quiz/marvel/" data-i18n="home_v4.q_marvel">Marvel</a>
+    <a class="qz-entry-card" href="/quiz/disney/" data-i18n="home_v4.q_disney">Disney</a>
+  </div>
+  <details class="qz-more">
+    <summary data-i18n="home_v3.qz_more">More topics</summary>
+    <div class="qz-entry">
+      <a class="qz-entry-card" href="/quiz/capitals/" data-i18n="home_v4.q_capitals">World capitals</a>
+      <a class="qz-entry-card" href="/quiz/harry-potter/" data-i18n="home_v4.q_harry_potter">Harry Potter</a>
+      <a class="qz-entry-card" href="/quiz/us-states/" data-i18n="home_v4.q_us_states">US states</a>
+      <a class="qz-entry-card" href="/quiz/sports/" data-i18n="home_v4.q_sports">Sports</a>
+      <a class="qz-entry-card" href="/quiz/music/" data-i18n="home_v4.q_music">Music</a>
+      <a class="qz-entry-card" href="/quiz/food/" data-i18n="home_v4.q_food">Food</a>
+    </div>
+  </details>
+  <a class="qz-entry-all" href="/quiz/" data-i18n="home_v4.quiz_all">Browse all 174 quizzes &rarr;</a>
+</section>
+
+<!-- P1-13 · 三模式区块已移除（2026-11-24）
+     原来这里有三张卡：vs AI / Online match / Private room，但它们**全部指向
+     /games/knowledge-duel/lobby/** —— 玩家要连点两次「选模式」（首页选一次，
+     大厅再选一次）。hero 里已经有「Start a duel」（直达 AI）和
+     「Play a friend with a room code」（进大厅）：模式选择统一在大厅完成。
+     🔴 删的是**重复入口**，不是功能：大厅的四种模式 + 每日挑战 + 分类/难度
+        全部保留，7 个已下线游戏的 301 落点也不变（仍指向大厅）。
+        ar-modes 的 CSS 留在共享皮肤 home-arena.css 里不动 —— 那个文件
+        三站共用，为一处已删区块去改全局皮肤，风险大于收益。 -->
+<!-- ═══════ LEADERBOARD（保留 #topRankList / #ecoCard 真实数据契约） ═══════ -->
+<section class="ar-section wrap ar-rank" id="globalTop" aria-label="Leaderboard">
+  <div class="ar-rank-grid">
+    <div class="ar-rank-copy">
+      <h2 data-i18n="home_v3.rank_title">The fastest minds on the board.</h2>
+      <p class="ar-sec-sub" data-i18n="home_v3.rank_sub">Earn weekly points in the Daily Challenge and Duel Challenges. Weekly points reset every Monday at 00:00 UTC — free to play, no account needed.</p>
+      <div class="ar-rank-copy-acts">
+        <a class="btn ar-btn-outline-dark" href="/train?cat=general&amp;mode=ai" data-track="start_duel" data-entry="home_rank_ai" data-mode="ai" data-i18n="home_v3.cta_main">Start a duel — it's free</a>
+        <a class="btn ar-btn-outline-dark" href="/me/" data-i18n="home_v2.scoring">How scoring works →</a>
+      </div>
+      <!-- W2-1：真实参与计数（读 /api/md/kdaily/today 的 players；0 时由 daily-teaser.mjs 隐藏，不留空态）。
+           方案 §5.4 的「今天全球已进行 X 局」需 Worker 新建全局局数计数器，未就绪前不编造局数，
+           只展示现有端点可证实的「今日每日挑战参与人数」，故文案据实标注而非「X 局」。 -->
+      <p class="ar-games-today" id="arGamesToday" hidden aria-live="polite"></p>
+    </div>
+    <div class="ar-board">
+      <div class="ar-board-head"><span id="lbBoardLabel" data-i18n="home_v3.board_weekly_label">This week's leaders</span><span data-i18n="home_v3.rank_score">Score</span></div>
+      <div class="rank-list" id="topRankList" aria-busy="true" aria-live="polite" aria-label="Top players"></div>
+      <!-- W0-3：空榜不再展示 "Be the first on the board / board is quiet" 文案。
+           无真实自定义昵称时由 home.ts 直接隐藏榜单与表头；真实对局计数待埋点上线后接入。 -->
+      <div class="ar-eco" id="ecoCard" aria-live="polite">
+        <div class="ar-eco-row">
+          <span class="ar-eco-balance"><span class="ar-eco-coin" aria-hidden="true"></span><span class="ar-eco-num" id="ecoNum">—</span></span>
+          <button class="ar-eco-checkin" id="ecoCheckin" type="button" data-i18n="home_v2.eco_checkin">Sign in</button>
+        </div>
+        <div class="ar-eco-sub" id="ecoSub" data-i18n="home_v2.eco_sub_earn">Sign in to sync your profile and login streak across devices.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FINAL CTA ═══════ -->
+<section class="ar-final" id="play-now">
+  <div class="wrap ar-final-in">
+    <h2 data-i18n-html="home_v3.final_title">Your first duel is<br>one tap away.</h2>
+    <p data-i18n="home_v3.final_sub">Pick a category. Ten questions. Somebody wins.</p>
+    <a class="btn ar-btn-gold big" href="/train?cat=general&amp;mode=ai" data-track="start_duel" data-entry="home_final_ai" data-mode="ai" data-i18n="home_v2.cta_start">Start a Duel</a>
+    <p class="ar-micro light" data-i18n="home_v3.final_micro">No sign-up required · Works on any device</p>
+  </div>
+</section>
+</main>
+
+<footer class="ar-footer">
+  <div class="wrap ar-foot-in">
+    <div>
+      <div class="foot-brand"><span class="mk"></span>RecallDuel</div>
+      <p class="foot-blurb" data-i18n="home_v2.footer_blurb">Knowledge battles, 5 minutes at a time. No ads during duels, private by default.</p>
+    </div>
+    <div class="sites">
+      <a href="https://boardduel.com"><span class="pip" style="background:#2FC4C9"></span>BoardDuel</a>
+      <a href="https://numeriduel.com"><span class="pip" style="background:#F59E0B"></span>NumeriDuel</a>
+      <a class="cur" href="https://www.recallduel.com"><span class="pip" style="background:#4F46E5"></span>RecallDuel</a>
+    </div>
+    <div class="foot-links">
+      <a href="/about/" data-i18n="nav.about">About</a><a href="/quiz/">Quizzes</a><a href="/contact/" data-i18n="nav.contact">Contact</a><a href="/privacy/" data-i18n="nav.privacy">Privacy</a><a href="/terms/" data-i18n="nav.terms">Terms</a><a href="/how-to-play/" data-i18n="home_v2.nav_how">How to play</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="home_v2.footer_copy">© 2026 RecallDuel · Explore the Duel family</div>
+</footer>
+
+<!-- P0-7：首页不做题且无 #catGrid，home.mjs 对 window.MemoryDuelQuiz 有完整早退保护，
+     彻底移除题库脚本（省约 6.4KB br）与惰性内联开关，首屏零题库脚本开销。 -->
+<script type="module" src="/assets/js/home.mjs"></script>
+<script type="module" src="/src/pages/home.ts"></script>
+<script type="module" src="/js/eco-home.mjs?v=1"></script>
+<!-- 竞技场首屏交互：倒计时 / 选项反馈（不触碰对战引擎） -->
+<script type="module" src="/js/home-arena.mjs?v=1"></script>
+<!-- W2-1：首页漏斗埋点（visit + start_duel；只走现有 /api/md/track，不在首页建会话） -->
+<script type="module" src="/js/home-funnel.mjs?v=2"></script>
+<!-- 每日挑战条状态回填（今日已交卷 / 连胜 / 未开始） -->
+<script type="module" src="/js/daily-teaser.mjs?v=1"></script>
+<!-- G1-1 / P0-7：首页战书入口懒加载（无挑战不下载 challenge-report.mjs，点击按钮或带 challenge 参数时才动态 import） -->
+<script type="module" src="/js/challenge-lazy.mjs?v=1"></script>
+<script src="/i18n/lang-switcher.js?v=40" defer></script>
+<script type="module" src="/shared/theme.js?v=1"></script>
+<!-- 🔴 2026-11-04：首页不再加载 /js/chrome-mem.js。
+     旧 chrome 会注入 body.mc-on（桌面右移 236px）、隐藏新顶栏，
+     并在侧栏继续展示 7 款已软下线的游戏。大厅页早已移除且验证正常。 -->
+<script src="/js/matrix-discovery.js?v=1" defer></script>
+</body>
+</html>

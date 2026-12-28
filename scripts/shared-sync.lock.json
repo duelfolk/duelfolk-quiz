@@ -1,0 +1,21 @@
+{
+  "site": "memoryduel",
+  "source": "eyetoolkit/fe-shared@main",
+  "updatedAt": "2026-12-28T12:46:45.801Z",
+  "files": {
+    "public/shared/sso-bridge.js": "2b728ccb679bdb9a4f117843dc6dd7f1150ae3911812c4bf0651bbf4319fcc0d",
+    "public/shared/icons.svg": "bf0409e2a0cc2d4951648f33fdd84e96755ef0bbdb138a519c719572d1dcdbac",
+    "public/shared/auth-extras.js": "69819d637217d767c22efbfad0da964ed118032d74d0d4d1ff7ea77e3deddea3",
+    "public/shared/identity.js": "07512ffe30e0304479dc49d15097d9e294f41238041e800f5d881f9e7c6614f8",
+    "public/shared/site-header.js": "844431dad2b06de36be88dacc2bf893d52ffafb091c119da4307fc6bacecc711",
+    "public/shared/coins.mjs": "605593ae72e2860a86c1f24c8c79a5186c5ed48fb2b6e88c01d0c95ce44f5c8b",
+    "public/shared/tokens.css": "219fa20c32c3ebde8c1e19bb7e64e9646791663780c00df7a1b80b68f22c50c0",
+    "public/shared/ui-kit.css": "b2093a5027458e2c21d96b7e74b1b2afc0ac2c8ca0fc872dff6053bc1d6271ff",
+    "public/shared/README.md": "5d01c3d114176a85af7309263947a2640b54f0f275bcd390eb36af447c0bb21e",
+    "public/shared/analytics.js": "f9b739ed348074dcd85adc40bd4d07460bb89001886cf4dd52511ad13a58b09e",
+    "public/shared/consent.css": "3b5b08a95b29d9b6062e7fc345a3b1acc7a0ebc729ffd6cb848751dde2ace441",
+    "public/shared/invite-card.mjs": "86e345d1f4d88d751d8d393a779cdf96b839f7bfac08721c9d66787be37f5b2d",
+    "public/shared/install-prompt-store.ts": "b441049a1d56913186111e95fe366670f05bd0b476b578b3a0cb5c9e0e12f2d3",
+    "public/shared/capabilities-core.ts": "d31e49799318b6703e4a053c3db65f622b42c3ec7743952e247c42e9fc57ff3e"
+  }
+}

@@ -1,0 +1,56 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /ws
+Disallow: /data/
+
+# AI crawlers — explicitly welcome
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+Sitemap: https://www.recallduel.com/sitemap.xml
+LLMs: https://www.recallduel.com/llms.txt
+LLMs-Full: https://www.recallduel.com/llms-full.txt
+AI: https://www.recallduel.com/ai.txt
+
+# /quiz/ 主题题库页（2026-11-28 新增，独立 sitemap，不动主 sitemap）
+Sitemap: https://www.recallduel.com/sitemap-quiz.xml
+
+# /daily/ 每日挑战归档页（2026-12-24 新增，独立 sitemap，不动主 sitemap）
+Sitemap: https://www.recallduel.com/sitemap-daily.xml

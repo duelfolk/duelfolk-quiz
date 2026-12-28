@@ -1,0 +1,459 @@
+/* ═══════════════════════════════════════════════════════════════
+   RecallDuel · Battle 页皮肤（M3 2026-10-01）
+   ────────────────────────────────────────────────────────────────
+   极简 — 2026-10-26 已对齐统一品牌：cool bg + Sora + indigo。
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bd-bg: #F4F5F9;
+  --bd-paper: #FFFFFF;
+  --bd-ink: #1E1B39;
+  --bd-muted: #5B6079;
+  --bd-line: #E3E6F0;
+  --bd-good: #0F766E;
+  --bd-bad: #B91C1C;
+  --bd-warn: #D97706;
+}
+
+* { box-sizing: border-box; }
+
+body.battle-v2 {
+  margin: 0;
+  background: var(--bd-bg);
+  color: var(--bd-ink);
+  font-family: 'Sora', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+}
+
+/* === Top bar === */
+.bd-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--bd-line);
+  background: var(--bd-paper);
+}
+
+.bd-back {
+  color: var(--bd-ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.bd-back:hover { text-decoration: underline; }
+
+.bd-meta {
+  display: flex;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: var(--bd-muted);
+}
+
+.bd-meta .bd-room {
+  font-weight: 600;
+  color: var(--bd-ink);
+}
+
+.bd-meta .bd-code {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+
+/* === Shell === */
+.bd-shell {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.bd-card {
+  background: var(--bd-paper);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.bd-center {
+  text-align: center;
+}
+
+.bd-card[hidden] { display: none; }
+
+/* === Loading === */
+.bd-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--bd-line);
+  border-top-color: var(--bd-good);
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  animation: bd-spin 0.8s linear infinite;
+}
+
+@keyframes bd-spin {
+  to { transform: rotate(360deg); }
+}
+
+.bd-hint {
+  color: var(--bd-muted);
+  margin: 0;
+}
+
+/* === Question stage === */
+.bd-qhead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--bd-muted);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.bd-progress { color: var(--bd-ink); }
+
+.bd-timer {
+  font-family: ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--bd-warn);
+}
+
+.bd-question {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+
+.bd-options {
+  display: grid;
+  gap: 10px;
+}
+
+.bd-opt {
+  width: 100%;
+  text-align: left;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--bd-line);
+  background: #fff;
+  color: var(--bd-ink);
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.bd-opt:hover:not([disabled]) {
+  background: #F5F2EB;
+  border-color: var(--bd-good);
+}
+
+.bd-opt[disabled] {
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* 2026-12-08：揭晓时标出正确项 / 玩家错选项 */
+.bd-opt.is-correct {
+  opacity: 1;
+  border-color: var(--bd-good);
+  background: #E7F6F4;
+  color: var(--bd-good);
+  font-weight: 700;
+}
+
+.bd-opt.is-wrong {
+  opacity: 1;
+  border-color: var(--bd-bad);
+  background: #FDF0EF;
+  color: var(--bd-bad);
+}
+
+.bd-feedback {
+  margin-top: 16px;
+  min-height: 1.5em;
+  font-weight: 700;
+  color: var(--bd-good);
+  text-align: center;
+}
+
+.bd-feedback.is-bad { color: var(--bd-bad); }
+
+.bd-fb-head { font-size: 1.05rem; }
+
+.bd-fb-answer {
+  margin-top: 6px;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--bd-ink);
+}
+
+.bd-fb-answer b { font-weight: 700; }
+
+.bd-fb-explain {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F4F5F9;
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--bd-muted);
+  text-align: left;
+}
+
+/* === 逐题复盘（2026-12-08） === */
+.bd-review {
+  margin: 18px auto 0;
+  max-width: 620px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.bd-review[hidden] { display: none; }
+
+.bd-review summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--bd-ink);
+  padding: 6px 0;
+}
+
+.bd-rv-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.bd-rv-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bd-line);
+}
+
+.bd-rv-q {
+  font-weight: 600;
+  color: var(--bd-ink);
+  line-height: 1.45;
+}
+
+.bd-rv-a,
+.bd-rv-right,
+.bd-rv-ex {
+  margin-top: 4px;
+  color: var(--bd-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.bd-rv-a b { color: var(--bd-ink); }
+.bd-rv-right b { color: var(--bd-good); }
+.bd-rv-miss { font-style: italic; }
+
+/* === Result === */
+.bd-result-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.bd-result-score {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--bd-good);
+}
+
+.bd-result-detail {
+  color: var(--bd-muted);
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.bd-result-acts {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bd-btn-prim {
+  display: inline-block;
+  padding: 12px 28px;
+  background: var(--bd-good);
+  color: #fff;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.15s;
+  /* 2026-10-14：bd-replay 改成 <button>，补浏览器默认样式复位 */
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.bd-btn-prim:hover {
+  background: #115e59;
+}
+
+/* 次要按钮：Return home（2026-10-14 随「Play again」一起加入） */
+.bd-btn-ghost {
+  display: inline-block;
+  padding: 12px 28px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  opacity: 0.75;
+  transition: opacity 0.15s;
+}
+
+.bd-btn-ghost:hover {
+  opacity: 1;
+}
+
+/* W0-5：复制战绩/分享卡反馈 */
+.bd-share-tip {
+  color: var(--bd-good);
+  font-size: 13px;
+  margin: 12px 0 0;
+  min-height: 18px;
+}
+
+/* === Responsive === */
+@media (max-width: 640px) {
+  .bd-shell { margin: 16px auto; padding: 0 12px; }
+  .bd-card { padding: 20px 16px; border-radius: 12px; }
+  .bd-question { font-size: 1.05rem; }
+  .bd-result-score { font-size: 2rem; }
+}
+
+/* === E1-02：原生深色空态与顶栏主题按钮归位 === */
+body.battle-v2 .bd-meta {
+  align-items: center;
+}
+
+body.battle-v2 .bd-meta .md-theme {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--bd-line);
+  background: var(--bd-paper);
+  color: var(--bd-ink);
+  cursor: pointer;
+  padding: 0;
+}
+
+/* 兜底：即便外部脚本仍把主题按钮直接塞进 body，也固定到右上角，绝不压返回按钮 */
+body.battle-v2 > .md-theme {
+  position: fixed !important;
+  left: auto !important;
+  right: 14px !important;
+  top: 10px !important;
+  bottom: auto !important;
+  width: 36px !important;
+  height: 36px !important;
+  z-index: 40 !important;
+  margin: 0 !important;
+}
+
+.bd-card.bd-empty {
+  background: #121830;
+  color: #E7E9F3;
+  border: 1px solid rgba(148, 163, 255, 0.2);
+  box-shadow: 0 18px 44px rgba(10, 14, 34, 0.28);
+  padding: 32px 24px 28px;
+}
+
+.bd-empty-title {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #F4F6FF;
+}
+
+.bd-empty-desc {
+  margin: 0 auto 24px;
+  max-width: 460px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #B9C2E2;
+}
+
+.bd-empty-acts,
+.bd-slow-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.bd-empty-acts {
+  margin-top: 0;
+}
+
+.bd-slow-acts[hidden] {
+  display: none !important;
+}
+
+.bd-card.bd-empty .bd-empty-link,
+.bd-slow-acts .bd-empty-link {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.bd-card.bd-empty .bd-btn-prim,
+.bd-slow-acts .bd-btn-prim {
+  background: #4F46E5;
+  color: #FFFFFF;
+  border: 1px solid #6366F1;
+}
+
+.bd-card.bd-empty .bd-btn-prim:hover,
+.bd-slow-acts .bd-btn-prim:hover {
+  background: #4338CA;
+}
+
+.bd-card.bd-empty .bd-btn-ghost,
+.bd-slow-acts .bd-btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: #E0E7FF;
+  border: 1px solid rgba(148, 163, 255, 0.38);
+  opacity: 1;
+}
+
+.bd-card.bd-empty .bd-btn-ghost:hover,
+.bd-slow-acts .bd-btn-ghost:hover {
+  background: rgba(99, 102, 241, 0.18);
+  opacity: 1;
+}
+
+.bd-spinner.bd-stalled {
+  animation: none !important;
+  border-top-color: var(--bd-line);
+}

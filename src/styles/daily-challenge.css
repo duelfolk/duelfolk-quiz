@@ -1,0 +1,866 @@
+/* ═══════════════════════════════════════════════════════════════
+   RecallDuel · 每日挑战游戏页 + 大厅页样式
+   ────────────────────────────────────────────────────────────────
+   品牌色：2026-10-26 已对齐统一品牌 → 靛蓝 #4F46E5 家族
+     主色 #4338CA / hover #3730A3 / light #818CF8 / accent #FBBF24
+   ⚠️ 与 boardduel 的区别：boardduel 是靛蓝 + cool 深底，
+      memoryduel 是 cool 浅底 + 靛蓝强调。三站同品牌，CSS 不通用。
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --dc-primary: #4338CA;
+  --dc-primary-dark: #3730A3;
+  --dc-primary-light: #818CF8;
+  --dc-accent: #FBBF24;
+  --dc-ink: #1E1B39;
+  --dc-paper: #F4F5F9;
+  --dc-surface: #FFFFFF;
+  --dc-line: #E3E6F0;
+  --dc-muted: #5B6079;
+}
+
+/* ═══════════ 大厅页 ═══════════ */
+
+.dc-hero {
+  padding: 52px 0 34px;
+  text-align: center;
+}
+
+.dc-hero .cover {
+  display: inline-flex;
+  width: 76px;
+  height: 76px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--dc-primary), var(--dc-accent));
+  font-size: 38px;
+  box-shadow: 0 10px 28px rgba(234, 88, 12, 0.28);
+  margin-bottom: 16px;
+}
+
+.dc-hero h1 {
+  margin: 0 0 10px;
+  font-family: var(--disp, system-ui, sans-serif);
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--dc-ink);
+}
+
+.dc-hero h1 em {
+  font-style: normal;
+  color: var(--dc-primary);
+}
+
+.dc-hero .sub {
+  max-width: 60ch;
+  margin: 0 auto;
+  color: var(--dc-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.dc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.dc-chips .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 1px solid var(--dc-line);
+  border-radius: 999px;
+  background: var(--dc-surface);
+  font-size: 13px;
+  color: var(--dc-muted);
+}
+
+.dc-chips .chip .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dc-primary);
+}
+
+/* 两栏：模式卡 + 侧栏 */
+.dc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 64px;
+}
+
+/* 🔴 同一断点内 grid-template-columns 只允许声明一次，
+   后声明会覆盖先声明。改布局时务必删掉旧断点里的同名属性。 */
+@media (max-width: 900px) {
+  .dc-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.dc-sec-h {
+  margin: 0 0 4px;
+  font-family: var(--disp, system-ui, sans-serif);
+  font-size: 22px;
+  color: var(--dc-ink);
+}
+
+.dc-sec-h small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--ui, system-ui, sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dc-muted);
+}
+
+.dc-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+@media (max-width: 620px) {
+  .dc-modes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ─── 模式卡 ─── */
+.dc-mode {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 16px;
+  border: 1px solid var(--dc-line);
+  border-radius: 16px;
+  background: var(--dc-surface);
+  text-decoration: none;
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+
+.dc-mode:hover {
+  transform: translateY(-2px);
+  border-color: var(--dc-primary-light);
+  box-shadow: 0 10px 24px rgba(28, 25, 23, 0.09);
+}
+
+.dc-mode:focus-visible {
+  outline: 3px solid var(--dc-primary);
+  outline-offset: 2px;
+}
+
+.dc-mode .mi {
+  display: flex;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--dc-primary), var(--dc-primary-light));
+  font-size: 22px;
+  line-height: 1;
+}
+
+.dc-mode .mt {
+  font-family: var(--disp, system-ui, sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dc-ink);
+}
+
+.dc-mode .md {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--dc-muted);
+}
+
+/* 主推卡：每日挑战 */
+.dc-mode.feat {
+  border-color: var(--dc-primary);
+  background: linear-gradient(135deg, rgba(234, 88, 12, .07), rgba(251, 191, 36, .10));
+}
+
+/* 🔴 未上线必须用 div 而非 <a>：<a> 即使灰态也能 Tab 到并跳转 */
+.dc-mode.ghost {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.dc-mode.ghost:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--dc-line);
+}
+
+.dc-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.dc-tag.is-live { background: #DCFCE7; color: #15803D; }
+.dc-tag.is-gold { background: #FEF3C7; color: #B45309; }
+/* 🔴 2026-10-14：#64748B 压 #F1F5F9 只有 4.34:1，差 AA 的 4.5:1 一线。
+   "Coming soon" 这类标签是唯一的对外状态提示，读不清就等于没提示。
+   同色系再深一档 #5B6675 → 5.32:1，色相不变，视觉差异几乎不可见。 */
+.dc-tag.is-mute { background: #F1F5F9; color: #5B6675; }
+
+/* ─── 侧栏 ─── */
+.dc-panel {
+  padding: 18px;
+  border: 1px solid var(--dc-line);
+  border-radius: 16px;
+  background: var(--dc-surface);
+}
+
+.dc-panel h3 {
+  margin: 0 0 4px;
+  font-family: var(--disp, system-ui, sans-serif);
+  font-size: 16px;
+  color: var(--dc-ink);
+}
+
+.dc-panel .pnote {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dc-muted);
+}
+
+/* 侧栏关卡列表 */
+.dc-side-list { display: grid; gap: 8px; }
+
+.dc-side-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--dc-paper);
+  font-size: 13.5px;
+}
+
+.dc-side-row .ico { font-size: 17px; }
+.dc-side-row .nm { flex: 1; color: var(--dc-ink); font-weight: 600; }
+.dc-side-row .sc { color: var(--dc-muted); font-variant-numeric: tabular-nums; }
+.dc-side-row.done { background: #F0FDF4; }
+
+/* ═══════════ 游戏页 ═══════════ */
+
+.dc-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--dc-paper);
+  color: var(--dc-ink);
+  font-family: var(--ui, system-ui, sans-serif);
+}
+
+.dc-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--dc-line);
+  background: var(--dc-surface);
+}
+
+.dc-top .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dc-muted);
+  text-decoration: none;
+  font-size: 14px;
+  /* 移动端触摸目标：实测原为 103x22，远低于 44pt 下限 */
+  min-height: 44px;
+  padding: 0 4px;
+  margin: -10px 0;
+  touch-action: manipulation;
+}
+
+.dc-top .back:hover { color: var(--dc-primary); }
+
+/* 标题语义化：2026-10-13 四页原本无任何 h1-h6，VoiceOver/读屏无法播报页面主题。
+   这里从 <span class="title"> 改为 <h1 class="title">，视觉样式由下方规则接管，
+   需显式清掉 h1 默认 margin，否则布局会被浏览器撑开。 */
+.dc-top .title {
+  font-family: var(--disp, system-ui, sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dc-ink);
+  margin: 0;
+}
+
+.dc-top .spacer { flex: 1; }
+
+/* 进度：三关
+   2026-10-13：英文态实测横向溢出（scrollW=484 > clientW=390），溢出元素正是
+   .dc-steps / .dc-step。原因是无换行约束，英文关卡名比中文长一截就撑破视口。
+   修法：允许换行 + 子项不收缩 + 长名允许断行。 */
+.dc-steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dc-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--dc-paper);
+  font-size: 12.5px;
+  color: var(--dc-muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dc-step .n {
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--dc-line);
+  color: var(--dc-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dc-step.on { background: rgba(234, 88, 12, .12); color: var(--dc-primary-dark); font-weight: 600; }
+.dc-step.on .n { background: var(--dc-primary); color: #fff; }
+.dc-step.ok { background: #DCFCE7; color: #15803D; }
+.dc-step.ok .n { background: #16A34A; color: #fff; }
+
+.dc-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 20px 40px;
+}
+
+.dc-card {
+  width: min(640px, 100%);
+  padding: 26px;
+  border: 1px solid var(--dc-line);
+  border-radius: 20px;
+  background: var(--dc-surface);
+  box-shadow: 0 4px 20px rgba(28, 25, 23, .05);
+}
+
+.dc-h2 {
+  margin: 0 0 6px;
+  font-family: var(--disp, system-ui, sans-serif);
+  font-size: 21px;
+  color: var(--dc-ink);
+}
+
+.dc-help {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dc-muted);
+}
+
+/* ─── Number Recall：数字闪现区 ─── */
+.dc-num-stage {
+  display: flex;
+  min-height: 132px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--dc-ink);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: clamp(34px, 8vw, 56px);
+  font-weight: 700;
+  letter-spacing: .22em;
+  color: #fff;
+  text-align: center;
+}
+
+.dc-num-stage.show { animation: dc-pop .28s ease; }
+.dc-num-stage.hide { color: transparent; }
+
+@keyframes dc-pop {
+  0% { transform: scale(.9); opacity: .4; }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.dc-input {
+  width: 100%;
+  padding: 15px 18px;
+  border: 2px solid var(--dc-line);
+  border-radius: 14px;
+  background: var(--dc-paper);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-align: center;
+  color: var(--dc-ink);
+}
+
+.dc-input:focus {
+  outline: none;
+  border-color: var(--dc-primary);
+  box-shadow: 0 0 0 4px rgba(234, 88, 12, .14);
+}
+
+/* ─── Sequence Memory：网格 ─── */
+.dc-seq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(340px, 100%);
+  margin: 0 auto 18px;
+}
+
+.dc-seq-cell {
+  aspect-ratio: 1;
+  border: 2px solid var(--dc-line);
+  border-radius: 14px;
+  background: var(--dc-paper);
+  transition: background .1s ease, transform .1s ease;
+}
+
+.dc-seq-cell.lit {
+  background: var(--dc-primary);
+  border-color: var(--dc-primary);
+  transform: scale(1.05);
+}
+
+.dc-seq-cell.wrong { background: #FEE2E2; border-color: #DC2626; }
+.dc-seq-cell:disabled { cursor: not-allowed; }
+
+/* ─── Color Recall：色块 + 色轮 ─── */
+.dc-color-row {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.dc-color-swatch {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  border: 1px solid rgba(28, 25, 23, .1);
+}
+
+.dc-color-target {
+  margin: 0 auto 10px;
+  border-radius: 15px;
+  border: 1px solid rgba(28, 25, 23, .1);
+}
+
+.dc-wheel {
+  position: relative;
+  width: min(272px, 84vw);
+  aspect-ratio: 1;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.dc-wheel-hint {
+  text-align: center;
+  font-size: 13px;
+  color: var(--dc-muted);
+  margin-top: -8px;
+}
+
+.dc-sliders { display: grid; gap: 12px; margin-bottom: 16px; }
+
+.dc-slider-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 42px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--dc-muted);
+}
+
+.dc-slider-row input[type=range] {
+  width: 100%;
+  accent-color: var(--dc-primary);
+}
+
+.dc-slider-row output {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--dc-ink);
+}
+
+/* ─── 按钮 ─── */
+.dc-btn {
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 14px;
+  background: var(--dc-primary);
+  color: #fff;
+  font-family: var(--disp, system-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .14s ease, transform .1s ease;
+}
+
+.dc-btn:hover { background: var(--dc-primary-dark); }
+.dc-btn:active { transform: scale(.985); }
+.dc-btn:disabled { background: var(--dc-line); color: var(--dc-muted); cursor: not-allowed; }
+
+.dc-btn.ghost {
+  background: transparent;
+  border: 1.5px solid var(--dc-line);
+  color: var(--dc-muted);
+}
+
+.dc-btn.ghost:hover { background: var(--dc-paper); color: var(--dc-ink); }
+
+/* ─── 结果页 ─── */
+.dc-result-score {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 54px;
+  font-weight: 800;
+  color: var(--dc-primary);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.dc-result-of {
+  text-align: center;
+  font-size: 14px;
+  color: var(--dc-muted);
+  margin-bottom: 18px;
+}
+
+.dc-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, .18);
+  color: #B45309;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 0 auto 18px;
+}
+
+.dc-rank {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.dc-rank-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: var(--dc-paper);
+  font-size: 13.5px;
+}
+
+.dc-rank-row .ico { font-size: 16px; }
+.dc-rank-row .nm { flex: 1; color: var(--dc-ink); }
+.dc-rank-row .sc { color: var(--dc-muted); font-variant-numeric: tabular-nums; }
+
+/* ─── 分享卡（P1-4）───
+   挂在终局卡末尾，视觉上属于「结果的一部分」但不是读成绩的必经之路。 */
+.dc-share {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--dc-line);
+}
+
+.dc-share-hint {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--dc-muted);
+  text-align: center;
+}
+
+.dc-share-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--dc-line);
+  background: var(--dc-paper);
+}
+
+.dc-share-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dc-share-text {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--dc-line);
+  background: var(--dc-paper);
+  color: var(--dc-ink);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+@media (max-width: 420px) {
+  .dc-share-actions { grid-template-columns: 1fr; }
+}
+
+/* 错误提示 */
+.dc-err {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #FEF2F2;
+  color: #B91C1C;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.dc-err[hidden] { display: none; }
+
+/* 加载态 */
+.dc-loading {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--dc-muted);
+  font-size: 14px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── P2 新增：Emoji Ghost / Chimp Test / Word Recall ───
+   🔴 触摸目标一律 ≥44px（移动端主战场，见 site-compliance 复查结论） */
+
+/* Emoji Ghost：集合闪现行 + 四选一 */
+.dc-emoji-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 22px 0;
+  min-height: 96px;
+  align-items: center;
+}
+
+.dc-emoji {
+  font-size: 38px;
+  line-height: 1;
+  animation: dc-pop .28s ease both;
+}
+
+@keyframes dc-pop {
+  from { transform: scale(.4); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.dc-emoji-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.dc-emoji-opt {
+  aspect-ratio: 1;
+  min-height: 64px;
+  border: 2px solid var(--dc-line);
+  border-radius: 16px;
+  background: var(--dc-surface);
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .1s ease, border-color .1s ease, background .1s ease;
+}
+
+.dc-emoji-opt.picked {
+  border-color: var(--dc-primary);
+  background: var(--brand-50, #EEF1FB);
+  transform: scale(1.06);
+}
+
+/* Chimp Test：5×5 网格 */
+.dc-chimp-grid {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.dc-chimp-cell {
+  aspect-ratio: 1;
+  min-height: 56px;
+  border: 2px solid var(--dc-line);
+  border-radius: 12px;
+  background: var(--dc-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--dc-ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dc-chimp-cell.lit { background: var(--dc-primary); border-color: var(--dc-primary); color: #fff; }
+.dc-chimp-cell.wrong { background: #FEE2E2; border-color: #DC2626; }
+
+/* Word Recall：逐词闪现 + 逐行判定 */
+.dc-word-stage {
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 0;
+}
+
+.dc-word-now {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--dc-primary);
+  min-height: 42px;
+  text-align: center;
+}
+
+.dc-word-prog { font-size: 13px; color: var(--dc-muted); }
+
+.dc-word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.dc-word-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--dc-line);
+  border-radius: 12px;
+  background: var(--dc-surface);
+}
+
+.dc-word-row.answered { border-color: var(--dc-primary-light); background: var(--brand-50, #EEF1FB); }
+.dc-word-row .w { font-size: 17px; font-weight: 600; }
+
+.dc-word-btn {
+  min-height: 44px;
+  min-width: 76px;
+  padding: 8px 14px;
+  border: 2px solid var(--dc-line);
+  border-radius: 10px;
+  background: var(--dc-paper);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dc-word-btn.on {
+  border-color: var(--dc-primary);
+  background: var(--dc-primary);
+  color: #fff;
+}
+
+@media (max-width: 420px) {
+  .dc-emoji { font-size: 30px; }
+  .dc-emoji-options { gap: 8px; }
+  .dc-chimp-cell { min-height: 46px; font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-num-stage.show { animation: none; }
+  .dc-mode, .dc-btn, .dc-seq-cell { transition: none; }
+  .dc-emoji { animation: none; }
+  .dc-emoji-opt { transition: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   暗色模式（2026-10-15 新增，此前完全没有）
+   ───────────────────────────────────────────────────────────────
+   🔴 为什么必须补：home.css 的暗色块只覆盖 --ink/--paper/--card/--orange-*
+      这一套令牌，**不认识**本文件的 --dc-* 命名空间。于是 daily 系列页面
+      在暗色下「卡片/页面底色变暗了，但 --dc-ink 仍是亮色主题的深色 #1C1917」
+      → 实测对比度 **1.08:1**，标题和正文等于隐形。
+      亮色全程 133/133 全绿，所以这类问题只在暗色暴露，且肉眼一扫很容易
+      被「页面整体看着挺暗挺协调」骗过去。
+
+   🔴 填充色与文字色必须分离（和 home.css 同一个坑）：
+      --dc-primary 在本文件里既当**文字色**（.dc-hero h1 em）
+      又当**.dc-btn 的填充色**（白字压上去）。暗色下若统一翻成亮橙
+      #F97316，白字压亮橙只剩 2.80:1。故拆出 --dc-fill / --dc-fill-hover
+      专供「实心底 + 白字」，--dc-primary 只管文字与点缀。
+   ═══════════════════════════════════════════════════════════════ */
+html[data-theme="dark"]{
+  --dc-paper:#12131F;
+  --dc-surface:#1A1B2E;
+  --dc-ink:#E8EAF4;
+  --dc-muted:#8B90A8;
+  --dc-line:#2D2F44;
+  /* 文字/点缀用亮靛蓝：压 #12131F = 7.42:1（#A5B4FC） */
+  --dc-primary:#A5B4FC;
+  --dc-primary-dark:#C7D2FE;
+  --dc-primary-light:#818CF8;
+  --dc-accent:#FBBF24;
+  /* 「实心底 + 白字」专用：#FFFFFF on #4338CA = 9.84:1 */
+  --dc-fill:#4338CA;
+  --dc-fill-hover:#3730A3;
+
+  /* 白字压填充色的三处，必须改走 --dc-fill。
+     🔴 必须 :not(.ghost)：.dc-btn.ghost 是「透明底 + --dc-muted 文字」，
+        不加 :not 会给幽灵按钮强塞填充底 → 对比度不达标。 */
+  .dc-btn:not(.ghost){ background:var(--dc-fill); }
+  .dc-btn:not(.ghost):hover{ background:var(--dc-fill-hover); }
+  .dc-step.on .n{ background:var(--dc-fill); }
+  .dc-chimp-cell.lit{ background:var(--dc-fill); border-color:var(--dc-primary); }
+
+  /* 硬编码浅底：暗色下翻掉 */
+  .dc-word-row.answered{ background:rgba(129,140,248,.14); }
+}

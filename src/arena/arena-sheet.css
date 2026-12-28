@@ -1,0 +1,63 @@
+[data-arena-sheet="root"] {
+  display: inline-block;
+  font-family: var(--ui, system-ui, sans-serif);
+  color: inherit;
+}
+[data-arena-sheet="root"] .arena-sheet-trigger {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 160, 0.45);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-arena-sheet="root"] .arena-sheet-panel {
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(128, 128, 160, 0.35);
+  background: var(--arena-panel-bg, #141a30);
+  color: var(--arena-panel-fg, #f4f5f9);
+}
+[data-arena-sheet="root"][data-sheet="closed"] .arena-sheet-panel {
+  display: none;
+}
+[data-arena-sheet="root"][data-sheet="open"] .arena-sheet-panel {
+  display: block;
+}
+[data-arena-sheet="root"] .arena-sheet-phase {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+[data-arena-sheet="root"] .arena-sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+[data-arena-sheet="root"] .arena-sheet-actions .arena-sheet-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 160, 0.45);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-arena-sheet="root"] [data-action="toggle-sound"][aria-pressed="true"] {
+  border-color: var(--arena-interactive, #4f46e5);
+  box-shadow: inset 0 0 0 1px var(--arena-interactive, #4f46e5);
+}
+[data-arena-sheet="root"][data-phase="loading"] .arena-sheet-phase {
+  color: #cbd5e1;
+}
+[data-arena-sheet="root"][data-phase="question"] .arena-sheet-phase {
+  color: #93c5fd;
+}
+[data-arena-sheet="root"][data-phase="reveal"] .arena-sheet-phase {
+  color: #6ee7b7;
+}

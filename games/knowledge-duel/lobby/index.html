@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-site="memory">
+<head>
+<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:95,fallback:"en"};</script>
+<script src="/js/md-handoff.js"></script>
+<script src="/i18n/i18n.js?v=84"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4F5F9">
+<!-- md-theme:early（防 FOUC）：与首页同源，必须在 theme-color 之后、CSS 之前 -->
+<script>(function(){try{var t=localStorage.getItem('md-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#12131F');}}catch(e){}})();</script>
+<title>Knowledge Battle — RecallDuel</title>
+<meta name="description" content="1v1 knowledge duel across 12 categories — science, history, geography and more. Ten questions, 15 seconds each. Face the AI, match a real player, or share a room code with a friend. No login required.">
+<link rel="canonical" href="https://www.recallduel.com/games/knowledge-duel/lobby/" />
+  <link rel="alternate" hreflang="en" href="https://www.recallduel.com/games/knowledge-duel/lobby/">
+  <link rel="alternate" hreflang="de" href="https://www.recallduel.com/de/games/knowledge-duel/lobby/">
+  <link rel="alternate" hreflang="es" href="https://www.recallduel.com/es/games/knowledge-duel/lobby/">
+  <link rel="alternate" hreflang="fr" href="https://www.recallduel.com/fr/games/knowledge-duel/lobby/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.recallduel.com/zh/games/knowledge-duel/lobby/">
+  <link rel="alternate" hreflang="ja" href="https://www.recallduel.com/ja/games/knowledge-duel/lobby/">
+  <link rel="alternate" hreflang="x-default" href="https://www.recallduel.com/games/knowledge-duel/lobby/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RecallDuel">
+<meta property="og:url" content="https://www.recallduel.com/games/knowledge-duel/lobby/" />
+<meta property="og:image" content="https://www.recallduel.com/og-default.jpg" />
+<meta property="og:title" content="Knowledge Battle — RecallDuel" />
+<meta property="og:description" content="Ten questions, 15 seconds each. Face the AI, match a real player, or duel a friend with a room code." />
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Knowledge Battle — RecallDuel" />
+<meta name="twitter:description" content="Ten questions, 15 seconds each. Face the AI, match a real player, or duel a friend with a room code." />
+<meta name="twitter:image" content="https://www.recallduel.com/og-default.jpg" />
+<link rel="manifest" href="/manifest.en.webmanifest">
+<link rel="stylesheet" href="/shared/tokens.css?v=v3">
+<link rel="stylesheet" href="/shared/ui-kit.css?v=v1">
+<link rel="stylesheet" href="/src/styles/home.css">
+<link rel="stylesheet" href="/src/styles/knowledge-lobby.css">
+<!-- 三站对齐层（与首页 / 对战页同一份） -->
+<link rel="stylesheet" href="/shared/align.css?v=1">
+<!-- 首屏关键字体预加载（CSP font-src 'self'，crossorigin 必须带） -->
+<link rel="preload" href="/fonts/space-grotesk-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="RecallDuel">
+<script src="/js/sw-register.js" defer></script>
+<!-- analytics-bootstrap (Phase0) -->
+<link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
+<link rel="stylesheet" href="/css/consent-md.css?v=md1">
+<script src="/shared/analytics.js?v=ph0-2" defer></script>
+<style data-vt-opt-in>
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation: none;
+  }
+}
+</style>
+</head>
+<body class="kb-page">
+
+<!-- ═══════════ 顶栏（复用首页 .nav：theme.js 自动注入 .md-theme 按钮） ═══════════ -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/"><span class="mk"></span>RecallDuel</a>
+    <span class="spacer"></span>
+    <div id="lang-switcher"></div>
+  </div>
+</header>
+
+<main class="kb-wrap">
+
+  <!-- ═══════════ P1-12 「战书」卡片（建房成功后出战，默认隐藏） ═══════════════
+       为什么要有这张卡：旧逻辑建房成功就 location.href 进 train.html，
+       房主连自己房间的 6 位码是什么都没看见 —— 「约人」这一步在 UI 上整个缺失。
+
+       🔴 静态写在 HTML 里、不靠 JS 拼：data-i18n 走的是 i18n 的首屏扫描
+          与 langchange 重扫，JS 拼出来的节点只能各自调 t()，六种语言迟早漏翻。
+       🔴 hidden 由 [hidden]{display:none} 兜住 —— 下面的 .kb-war 会设
+          display:flex，作者样式会盖掉浏览器对 [hidden] 的默认 display:none，
+          所以 CSS 里必须显式再写一条 .kb-war[hidden]{display:none}。 -->
+  <section class="kb-war" id="kbWar" hidden tabindex="-1" aria-labelledby="kbWarTitle">
+    <div class="kb-war-kicker" data-i18n="lobby_ui.kicker">Challenge</div>
+    <h2 class="kb-war-title" id="kbWarTitle" data-i18n="dl.war_title">Your challenge is ready</h2>
+    <p class="kb-war-sub" data-i18n="dl.war_sub">Send the code to a friend. You can start now — they join the same duel whenever they like.</p>
+
+    <div class="kb-war-ticket">
+      <span class="kb-war-cap" data-i18n="md.share_room_code">Room code</span>
+      <strong class="kb-war-code" id="kbWarCode">······</strong>
+      <span class="kb-war-link" id="kbWarLink"></span>
+    </div>
+
+    <div class="kb-war-acts">
+      <button class="kb-btn kb-war-act" id="kbWarCopy" type="button" data-i18n="md.share_copy">Copy</button>
+      <button class="kb-btn kb-war-act ghost" id="kbWarShare" type="button" hidden data-i18n="md.share_sys">Share</button>
+      <button class="kb-btn kb-war-act ghost" id="kbWarImg" type="button" data-i18n="md.share_save">Save Image</button>
+    </div>
+
+    <a class="kb-war-start" id="kbWarStart" href="/train">
+      <span data-i18n="duel.start">Start duel</span><span aria-hidden="true">→</span>
+    </a>
+
+    <p class="kb-war-wait" id="kbWarWait" role="status" aria-live="polite" hidden></p>
+    <p class="kb-war-msg" id="kbWarMsg" role="status" aria-live="polite" hidden></p>
+  </section>
+
+  <!-- ═══════════ 英雄区：VS 对半分割 + 一键快速匹配 ═══════════ -->
+  <section class="kb-hero">
+    <h1 id="kbH1"><span data-i18n="lobby_ui.h1_main">Knowledge Battle</span> <em data-i18n="dl.h1_em">Play your way.</em></h1>
+    <p class="sub" id="kbBlurb" data-i18n="lobby_ui.blurb">Ten questions, 15 seconds each. Answer first to take the point — against the AI, a matched player, or a friend on a room code.</p>
+    <p style="margin:2px 0 16px;font-size:14px;display:flex;gap:18px;flex-wrap:wrap"><a href="/play/" data-i18n="play.nav_quick">Quick-start view</a><a href="/how-to-play/" data-i18n="home_v2.nav_how">How to play</a></p>
+
+    <div class="kb-versus" aria-label="You versus a rival" data-i18n-aria-label="lobby_ui.versus_aria">
+      <div class="kb-pane you">
+        <span class="who" data-i18n="lobby_ui.you">You</span>
+        <span class="av">Y</span>
+        <span class="st" data-i18n="lobby_ui.ready">Ready to play</span>
+      </div>
+      <div class="kb-seam">
+        <span class="vs">VS</span>
+        <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>
+      </div>
+      <div class="kb-pane rival">
+        <span class="who" data-i18n="lobby_ui.rival">Rival</span>
+        <span class="av">?</span>
+        <span class="st" data-i18n="lobby_ui.matching">Matching…</span>
+      </div>
+    </div>
+
+    <!-- 🔴 一键快速匹配：复用 kbMatchBtn 的 startMatch()（真实 /api/md/match/join），
+         选中分类（默认 general）即开打，落入 train.html?room=CODE。 -->
+    <div class="kb-cta-row">
+      <button class="btn btn-primary kb-start" id="kbMatchBtn"><span class="bolt" aria-hidden="true" style="display:inline-flex;align-items:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke-width:1.75px;flex:none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span data-i18n="home_v2.cta_start">Start a Knowledge Duel</span></button>
+    </div>
+    <p class="kb-status" id="kbStatus" role="status" aria-live="polite" hidden></p>
+    <!-- W2-3：匹配兜底入口。后端 /api/md/match/poll 8s 无人已自动 AI 兜底；
+         此处在匹配开始即给出真实可选项，供用户随时改选，绝不空等。
+         影子对手(W10-1) / 生成战书(W3-1) 待后端就绪后再挂真入口，不放死按钮。 -->
+    <div class="kb-match-fallback" id="kbMatchFallback" hidden>
+      <span class="kb-match-fallback-h" data-i18n="lobby_ui.fb_hint">No opponent yet? Pick an option — no waiting:</span>
+      <div class="kb-match-fallback-acts">
+        <a class="kb-fb-btn" id="kbFbAi" href="/train?mode=ai&cat=general" data-i18n="lobby_ui.fb_ai">Play AI now</a>
+        <button class="kb-fb-btn" id="kbFbCreate" type="button" data-i18n="lobby_ui.fb_create">Duel a friend</button>
+        <button class="kb-fb-btn is-ghost" id="kbFbCancel" type="button" data-i18n="lobby_ui.fb_cancel">Cancel matching</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 分类选择（knowledge-lobby.ts 渲染 .cat 契约不变） ═══════════ -->
+  <section class="kb-panel" aria-labelledby="catTitle">
+    <h2 class="kb-sec-h" id="catTitle"><span data-i18n="home_v2.step1_t">Pick a category</span><small id="kbSelNote" data-i18n="lobby_ui.pick_cat">Pick a category to start</small></h2>
+    <div class="kb-catgrid" id="catGrid" role="radiogroup" aria-label="Category" data-i18n-aria-label="lobby_ui.cat_aria"></div>
+  </section>
+
+  <!-- ═══════════ 难度选择（2026-11-04：三档数值早在代码里，但一直没 UI 入口） ═══════════ -->
+  <section class="kb-panel" aria-labelledby="diffTitle">
+    <h2 class="kb-sec-h" id="diffTitle"><span data-i18n="dl.diff_h2">Choose your AI difficulty</span><small data-i18n="dl.diff_h2_small">AI practice only · never affects rating.</small></h2>
+    <div class="kb-diff" id="kbDiff" role="radiogroup" aria-label="AI difficulty">
+      <button type="button" class="kb-diff-btn" data-diff="easy" role="radio" aria-checked="false">
+        <b data-i18n="dl.diff_easy">Easy</b><small data-i18n="dl.diff_easy_d">Slower, gentler rival · unranked practice</small>
+      </button>
+      <button type="button" class="kb-diff-btn on" data-diff="normal" role="radio" aria-checked="true">
+        <b data-i18n="dl.diff_normal">Normal</b><small data-i18n="dl.diff_normal_d">Balanced rival · unranked practice</small>
+      </button>
+      <button type="button" class="kb-diff-btn" data-diff="hard" role="radio" aria-checked="false">
+        <b data-i18n="dl.diff_hard">Hard</b><small data-i18n="dl.diff_hard_d">Faster, sharper rival · unranked practice</small>
+      </button>
+    </div>
+    <p class="kb-diff-note" data-i18n="dl.diff_note">Difficulty only changes AI rival speed and accuracy — all AI duels are unranked practice. Rating moves in human-vs-human quiz rooms.</p>
+  </section>
+
+  <!-- ═══════════ 模式（W0-4：好友约战主推 + 每日 + AI 陪练 + 加房；在线匹配由英雄区一键覆盖） ═══════════
+       🔴 诚信铁律：四个模式全部真实可用（端点逐条核实，见 knowledge-lobby.ts）。 -->
+  <section class="kb-panel" aria-labelledby="modesTitle">
+    <h2 class="kb-sec-h" id="modesTitle"><span data-i18n="dl.modes_h2">Choose your duel</span><small data-i18n="dl.modes_h2_small">Tap a card to jump straight in.</small></h2>
+
+    <div class="kb-modes" id="modeGrid">
+
+      <!-- 01 · 建房邀友 —— W0-4：好友约战提到第一张卡（异步战书先行） -->
+      <button class="kb-mode feat" id="kbCreateBtn" type="button" data-mode="create">
+        <div class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke-width:1.75px;flex:none"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></div>
+        <div>
+          <div class="mt" data-i18n="dl.mt_create">Create a duel</div>
+          <div class="md" data-i18n="dl.md_create">Get a 6-character code, share it with a friend, and wait for them to finish. You can play in the meantime.</div>
+          <span class="kb-tag is-gold" data-i18n="lobby_ui.tag_friend">Duel a friend</span>
+        </div>
+      </button>
+
+      <!-- 02 · 每日挑战（P0-3，2026-11-24）：后端 /api/md/kdaily/* 同题同卷、服务端判分、
+           连胜 + 日榜，UTC 00:00 重置。是「每天都回来」的入口。 -->
+      <a class="kb-mode" id="kbDailyBtn" href="/daily/" data-mode="daily">
+        <div class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke-width:1.75px;flex:none"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div>
+          <div class="mt" data-i18n="dl.mt_daily">Daily challenge</div>
+          <div class="md" data-i18n="dl.md_daily">Ten questions, one attempt, the same set for everyone. Server-scored, with a streak and a daily board — new set at 00:00 UTC.</div>
+          <span class="kb-tag is-gold" data-i18n="dl.tag_daily">One a day</span>
+        </div>
+      </a>
+
+      <!-- 03 · AI 陪练 —— W0-4：不再冒充 rival / 主推；href 由 JS 按选中分类回填 -->
+      <a class="kb-mode" id="kbAiBtn" href="/train?mode=ai&cat=general" data-mode="ai">
+        <div class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke-width:1.75px;flex:none"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13" r=".6"/><circle cx="15" cy="13" r=".6"/><path d="M9 17h6"/></svg></div>
+        <div>
+          <div class="mt" data-i18n="home.feat_ai">AI Sparring</div>
+          <div class="md" data-i18n="dl.md_ai">Ten questions, 15s each. Correct answers score 5–15 by speed, final question ×2. Practice vs AI — never changes rating.</div>
+          <span class="kb-tag" data-i18n="lobby_ui.tag_practice">Warm-up</span>
+        </div>
+      </a>
+
+      <!-- 04 · 输码加入 -->
+      <div class="kb-mode" data-mode="join">
+        <div class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke-width:1.75px;flex:none"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l3 3"/></svg></div>
+        <div>
+          <div class="mt" data-i18n="dl.mt_join">Join with a code</div>
+          <div class="md" data-i18n="dl.md_join">Already have a code from someone else? Enter it and jump straight into their duel.</div>
+          <div class="kb-join">
+            <label class="sr-only" for="kbRoomInput" data-i18n="home_v2.room_code_label">Enter room code</label>
+            <input class="kb-room-in" id="kbRoomInput" maxlength="6" inputmode="latin"
+                   autocomplete="off" spellcheck="false" placeholder="ABC123"
+                   aria-label="Room code" data-i18n-aria-label="home_v2.room_code_label">
+            <button class="kb-btn" id="kbJoinBtn" type="button" data-i18n="home_v2.join_room">Join Room</button>
+          </div>
+          <p class="kb-err" id="kbRoomErr" role="alert" hidden data-i18n="home_v2.room_err">Room codes are 6 letters or digits.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ 规则（2026-11-04：AI 局与在线局已统一为同一套速度计分公式） ═══════════ -->
+  <aside class="kb-panel">
+    <h3 id="rulesTitle" data-i18n="dl.side_rules_title" style="font-family:var(--disp);font-weight:700;font-size:17px;margin:0 0 4px">How duels are scored</h3>
+    <p class="pnote" data-i18n="dl.side_rules_note">Questions, answers, scoring and results are all settled by the server, not your browser.</p>
+    <div class="kb-rules" id="kbRules"></div>
+  </aside>
+
+</main>
+
+<footer class="kb-foot">
+  <span data-i18n="lobby_ui.foot">Same questions for both sides. Sharper knowledge wins.</span>
+</footer>
+
+<!-- 题库（分类名 + 题量）；qd8 与 train.html 同源。置 MD_QUIZ_LAZY 关闭全量预取 -->
+<script>window.MD_QUIZ_LAZY = true;</script>
+<script src="/assets/quiz-data.v9.js" defer></script>
+<!-- P1-9 分品类段位：与 battle.html / train.html 共用同一份实现（/js/category-tiers.mjs）。
+     module 天然 defer，赶在 knowledge-lobby.ts 的 renderCategories() 首渲前挂好
+     window.CategoryTiers；万一被拦，徽章退化为空占位，不影响选分类。 -->
+<script type="module" src="/js/category-tiers.mjs?v=1"></script>
+<script type="module" src="/src/pages/knowledge-lobby.ts"></script>
+<script src="/i18n/lang-switcher.js?v=40" defer></script>
+<script type="module" src="/shared/theme.js?v=1"></script>
+</body>
+</html>

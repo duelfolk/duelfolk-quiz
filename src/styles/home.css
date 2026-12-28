@@ -1,0 +1,401 @@
+/* ═══════════════════════════════════════════════════════════════
+   RecallDuel 首页 · 三站统一品牌皮肤（2026-10-26 起靛蓝品牌）
+   ---------------------------------------------------------------------------
+   原 redesign-package 已对齐统一品牌：warm → cool、Inter → Sora、orange → indigo。
+   变量名保留 --orange/*（避免全文件改 44 处变量引用名导致回归风险），
+   值已换成靛蓝等价物。
+   红线：README §4 —— 保留 home.mjs/home.ts 全部 id 契约；
+        CSP font-src 'self' → 自托管 /fonts/（Space Grotesk + Sora +
+        JetBrains Mono，勿写 500/600 档）。
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 字体（自托管，CSP font-src 'self'） ──
+   Sora / Space Grotesk 已在 /shared/tokens.css (v3) 声明；
+   本页只按需补等宽 JetBrains Mono。 */
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/jetbrains-mono-latin-500.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/jetbrains-mono-latin-700.woff2') format('woff2'); }
+
+/* ── token（别名层）──
+   真相源：/shared/tokens.css (fe-shared v3)。历史短名保留作别名，全文件 44 处引用不动。 */
+:root{
+  --orange:var(--brand-600); --orange-deep:var(--brand-700); --orange-bright:var(--brand-400);
+  --orange-ink:var(--brand-700); --orange-ink-hover:var(--brand-800);
+  --paper:var(--bg); --card:var(--surface); --ink:var(--text); --mute:var(--text-muted); --line:var(--border);
+  --amber:var(--warning); --green:var(--success); --indigo-sig:var(--brand-600);
+  --r-sm:var(--r-xs);
+  --rd:var(--r-lg); --rt:var(--r-md);
+  /* 游戏图标 sprite 内部色（2026-10-29）：跟随主题，暗色作用域内覆写 */
+  --i-ink:#1E1B39; --i-card:#FFFFFF; --i-mut:#9AA0B5; --i-line:#C9CEDD;
+  --chip-bg:rgba(79,70,229,.07); --chip-line:rgba(79,70,229,.18);
+  --disp:var(--font-display); --ui:var(--font-sans); --mono:var(--font-mono);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ui); color:var(--ink); line-height:1.55; background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 18% 12%,rgba(79,70,229,.045) 0,transparent 42%),
+    radial-gradient(circle at 84% 78%,rgba(99,102,241,.035) 0,transparent 40%),
+    linear-gradient(rgba(79,70,229,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,70,229,.04) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,32px 32px,32px 32px;
+  background-attachment:fixed; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+/* 锚点跳转不被 sticky 顶栏盖住 */
+[id]{scroll-margin-top:76px}
+
+/* ── nav ── */
+.nav{position:sticky;top:0;z-index:30;background:rgba(244,245,249,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:22px}
+.logo{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo .mk{width:13px;height:13px;border-radius:4px;background:var(--orange);box-shadow:0 0 0 3px rgba(79,70,229,.18)}
+.nav-links{display:flex;gap:18px;font-size:14px;font-weight:600;color:var(--mute)}
+.nav-links a:hover{color:var(--orange-deep)}
+.nav .spacer{flex:1}
+
+/* ── skip-link（A2）：默认视觉隐藏，键盘 Tab 聚焦时滑入左上角 ── */
+.skip-link{
+  position:fixed; top:-100px; left:12px; z-index:200;
+  background:var(--orange-ink); color:#fff; font-weight:700; font-size:14px;
+  padding:10px 16px; border-radius:var(--r-sm);
+  transition:top .12s;
+}
+.skip-link:focus{ top:12px; }
+
+/* ── 汉堡按钮 + 移动抽屉（C1 · 2026-10-14） ──
+   639px 以下 .nav-links 被隐藏，此前 Play/How to play/Features/Leaderboard
+   四个锚点在移动端完全失联。桌面端 display:none，不占位。 */
+.nav-burger{
+  display:none; flex:none; align-items:center; justify-content:center;
+  width:44px; height:44px; padding:0; cursor:pointer;
+  background:transparent; color:var(--ink);
+  border:1px solid var(--line); border-radius:var(--r-sm);
+  touch-action:manipulation;
+}
+.nav-burger:hover{ border-color:var(--orange); color:var(--orange-deep); }
+.nav-burger:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; }
+
+.nav-drawer{
+  position:fixed; inset:0; z-index:40;
+  background:var(--paper);
+  padding:76px 20px 24px;
+  overflow-y:auto;
+}
+.nav-drawer-in{display:flex;flex-direction:column;gap:4px}
+.nav-drawer-in a{
+  display:flex; align-items:center; min-height:52px;
+  font-family:var(--disp); font-weight:700; font-size:19px;
+  color:var(--ink); border-bottom:1px solid var(--line);
+  touch-action:manipulation;
+}
+.nav-drawer-in a:hover{ color:var(--orange-deep); }
+.nav-drawer-in a:focus-visible{ outline:2px solid var(--orange); outline-offset:2px; }
+
+.btn{border:0;font-family:var(--ui);font-weight:700;cursor:pointer;border-radius:11px;font-size:14px;padding:10px 16px;transition:transform .12s,background .12s;display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:44px}
+.btn-primary{background:var(--orange-ink);color:#fff}
+/* 🔴 hover 必须走专用令牌，不能吃 --orange-deep：
+   暗色下 --orange-deep 提亮为 --brand-text(#A5B4FC)，白字压上去对比度不足。 */
+.btn-primary:hover{background:var(--orange-ink-hover);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange-deep)}
+.lang{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+
+/* ── layout ── */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:54px 24px 30px}
+.hero>*{min-width:0}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--orange-deep);background:rgba(79,70,229,.1);padding:6px 12px;border-radius:999px}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 14px}
+h1 em{font-style:normal;color:var(--orange)}
+.sub{font-size:16.5px;color:var(--mute);max-width:40ch}
+.cta-row{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;font-size:13px;color:var(--mute);font-weight:600}
+.chips span{display:inline-flex;align-items:center;gap:6px}
+.chips b{color:var(--orange-deep)}
+
+/* ── hero 实战预览卡（装饰） ── */
+.preview{background:var(--card);border:1px solid var(--line);border-radius:var(--rd);padding:20px;box-shadow:0 18px 40px rgba(120,70,20,.10)}
+.pv-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mute)}
+.pv-tag{background:var(--orange-ink);color:#fff;padding:3px 9px;border-radius:var(--r-sm);font-size:11px}
+.timer{font-family:var(--mono);color:var(--orange-deep);display:flex;align-items:center;gap:6px}
+.timer .bar{width:70px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.timer .bar i{display:block;height:100%;width:62%;background:var(--amber)}
+.pv-q{font-family:var(--disp);font-weight:700;font-size:18px;margin:14px 0 4px}
+.pv-cat{font-size:12px;color:var(--mute);font-weight:600;margin-bottom:14px}
+.pv-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pv-opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600;background:#fff}
+.pv-opt.ok{background:rgba(34,197,94,.14);border-color:var(--green);color:#15803D}
+.pv-foot{display:flex;justify-content:space-between;margin-top:14px;font-size:12px;font-weight:700;color:var(--mute)}
+.pv-foot .you{color:var(--orange-deep)} .pv-foot .ai{color:var(--indigo-sig)}
+
+/* ── 双面板 ── */
+.duo{display:grid;grid-template-columns:5fr 3fr;gap:22px;padding:10px 24px 30px;align-items:start}
+.duo>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--rd);padding:22px}
+.panel+.panel{margin-top:18px}
+.sec-ttl{font-family:var(--disp);font-weight:700;font-size:18px;margin-bottom:4px}
+.sec-sub{font-size:13px;color:var(--mute);margin-bottom:16px}
+
+/* ── 模式 tab ── */
+.tabs{display:flex;gap:6px;background:rgba(79,70,229,.07);padding:5px;border-radius:13px;margin-bottom:18px}
+.tab{border:0;background:transparent;flex:1;padding:10px;border-radius:9px;font-weight:700;font-size:14px;color:var(--orange-deep);cursor:pointer;font-family:var(--ui);min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.tab.on{background:#fff;color:var(--orange-deep);box-shadow:0 1px 3px rgba(0,0,0,.07)}
+
+/* ── 分类网格（home.mjs 契约：.cat/.ci/.cn/.cq + disabled=加载中/无题） ── */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+/* 🔴 color:var(--ink) 不能省：`<button>` 默认继承 UA 的 `buttontext`（纯黑），
+   不会跟着 --ink 走 —— 暗色下就成了黑字压 #151C2B 卡面 = 1.23:1，等于看不见。
+   亮色下黑字白卡全绿，所以这条只在暗色暴露。 */
+.cat{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:13px;padding:12px 8px;cursor:pointer;text-align:center;font-family:var(--ui);transition:transform .12s,border-color .12s;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.cat:hover:not(:disabled){transform:translateY(-2px)}
+.cat .ci{font-size:22px;line-height:1}
+.cat .cn{font-size:12.5px;font-weight:700}
+.cat .cq{font-size:10.5px;color:var(--mute);font-weight:600}
+.cat.on{border-color:var(--orange);background:#EEF1FB;color:var(--orange-deep)}
+.cat.locked,.cat:disabled{opacity:.5;cursor:not-allowed}
+.sel-note{font-size:12.5px;color:var(--mute);font-weight:600;margin:14px 0 16px}
+.sel-note b{color:var(--orange-deep)}
+.solo-link{display:inline-flex;align-items:center;margin-top:12px;font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:9px 14px;transition:border-color .12s,color .12s;min-height:44px}
+.solo-link:hover{border-color:var(--orange);color:var(--orange-deep)}
+
+/* ── Online 面板 ── */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:7px}
+.room-in{width:100%;font-family:var(--mono);letter-spacing:.18em;font-size:18px;text-align:center;text-transform:uppercase;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.room-in::placeholder{letter-spacing:normal;text-transform:none;color:#bbb;font-size:14px}
+.row2{display:flex;gap:10px}
+.row2 .btn{flex:1}
+.match-status{font-size:13px;font-weight:700;color:var(--orange-deep);margin-top:10px;min-height:18px}
+.room-err{font-size:12.5px;color:var(--mute);font-weight:600;margin-top:8px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;font-weight:700;margin:16px 0 12px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ── 排行榜（home.ts 契约：.rank-row/.rank-no/.rank-av/.rank-nm/.rank-pt） ── */
+.rank-list{display:flex;flex-direction:column}
+.rank-row{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line)}
+.rank-row:last-child{border-bottom:0}
+.rank-no{font-family:var(--mono);font-weight:700;width:22px;color:var(--mute)}
+.rank-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px;background:var(--orange-ink);flex:none}
+.rank-nm{flex:1;font-weight:700;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-pt{font-family:var(--mono);font-weight:700;color:var(--orange-deep)}
+.rank-empty{font-size:13px;color:var(--mute);padding:12px 0}
+.rank-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;font-weight:600}
+.rank-foot a{color:var(--orange-deep);min-height:44px;display:inline-flex;align-items:center;touch-action:manipulation}
+.rank-foot a:hover{text-decoration:underline}
+.ladder{display:flex;gap:6px;margin-top:16px;align-items:flex-end}
+.ladder .seg{flex:1;background:rgba(79,70,229,.1);border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--orange-deep);padding-top:6px}
+.ladder .seg.hi{background:var(--orange-ink);color:#fff}
+
+/* ── 特性（左面板内） ── */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.feat{text-align:center;padding:6px;min-width:0}
+.feat .fi{font-size:26px}
+.feat h4{font-family:var(--disp);font-weight:700;font-size:14px;margin:8px 0 4px}
+.feat p{font-size:12.5px;color:var(--mute)}
+
+/* ── 三步上手 ── */
+.block{padding:36px 24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--rd);padding:20px;min-width:0}
+/* Step 标签原用 --orange(#EA580C) 压米纸底仅 3.31:1，15px 文字不达 AA 4.5:1。
+   改走 --orange-deep（4.28:1）。h1 em 保留亮橙 —— 那是 34–52px 大字，AA 大字阈值 3:1 已过。 */
+.step .n{font-family:var(--disp);font-weight:700;color:var(--orange-deep);font-size:15px}
+.step h3{font-family:var(--disp);font-weight:700;font-size:16px;margin:6px 0}
+.step p{font-size:13.5px;color:var(--mute)}
+.how-ttl{text-align:center;font-family:var(--disp);font-weight:700;font-size:24px}
+
+/* ═════════════════════════════════════════════════════════════
+   游戏矩阵（多游戏平台 · memoryduel P0-5 · 2026-10-12）
+   ----------------------------------------------------------------
+   平台化后首页要回答「这里有哪些游戏」，所以在 duel 面板之上
+   放一张游戏矩阵卡：一卡 = 一个可玩入口。
+   🔴 每日挑战卡的 href 必须紧跟 data-stage="live"（中间无空白外的
+      其他属性），scripts/filter-sitemap.mjs 靠
+      /href="\/games\/([a-z0-9-]+)\/"\s+data-stage="live"/ 抽取
+      上线游戏列表并据此过滤 sitemap —— 属性顺序或写法一变，
+      生产构建就会把对应游戏从 sitemap 里删掉。
+   ═════════════════════════════════════════════════════════════ */
+.games-block{padding:40px 24px 8px}
+.games-ttl{font-family:var(--disp);font-weight:700;font-size:24px;text-align:center}
+.games-sub{text-align:center;font-size:13.5px;color:var(--mute);margin-top:6px;max-width:56ch;margin-left:auto;margin-right:auto}
+.games-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:22px}
+.gcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--rd);padding:20px;min-width:0;position:relative;transition:transform .14s,border-color .14s,box-shadow .14s;cursor:pointer;touch-action:manipulation;flex:0 1 400px;max-width:400px}
+.gcard:hover{transform:translateY(-3px);border-color:var(--orange);box-shadow:0 8px 22px rgba(79,70,229,.13)}
+.gcard:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+/* 游戏图标 chip（2026-10-29）：56px 容器 + 40px SVG（sprite use）。
+   旧版是裸 emoji font-size:30px；SVG 内部颜色走 --i-* 变量，随主题切换。 */
+.gcard-icon{width:56px;height:56px;border-radius:16px;background:var(--chip-bg);border:1px solid var(--chip-line);display:flex;align-items:center;justify-content:center}
+.gcard-icon svg{width:40px;height:40px;display:block}
+.gcard-title{font-family:var(--disp);font-weight:700;font-size:17px;margin:10px 0 5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gcard-desc{font-size:13px;color:var(--mute);line-height:1.55}
+.gcard-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.gcard-tag{font-size:11px;font-weight:700;letter-spacing:.02em;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:rgba(155,142,124,.08)}
+.gcard-tag.live{color:var(--orange-deep);border-color:rgba(79,70,229,.4);background:rgba(79,70,229,.1)}
+.gcard-tag.new{color:#fff;border-color:transparent;background:var(--orange-ink)}
+.gcard-cta{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-family:var(--ui);font-weight:700;font-size:13px;color:var(--orange-deep)}
+.gcard.ghost{opacity:.62;cursor:default;background:transparent}
+.gcard.ghost:hover{transform:none;border-color:var(--line);box-shadow:none}
+
+/* ── 页脚 ── */
+footer{background:var(--ink);color:#fff;margin-top:20px;padding:36px 24px}
+.foot-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+.foot-brand{font-family:var(--disp);font-weight:700;font-size:17px;display:flex;align-items:center;gap:9px}
+.foot-brand .mk{width:12px;height:12px;border-radius:4px;background:var(--orange)}
+.foot-blurb{color:rgba(255,255,255,.55);font-size:13px;margin-top:10px;max-width:30ch}
+.sites{display:flex;gap:18px;font-size:13px;font-weight:700;align-items:center}
+.sites .pip{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.sites .cur{color:#fff;border-bottom:2px solid var(--orange)}
+/* iOS 44pt 触摸目标兜底：页脚站点互链（P2 · 2026-10-11） */
+.sites a{min-height:44px;display:inline-flex;align-items:center;touch-action:manipulation}
+.foot-links{display:flex;gap:16px;font-size:13px;color:rgba(255,255,255,.6);flex-wrap:wrap;align-items:center}
+.foot-links a:hover{color:#fff}
+/* iOS 44pt 触摸目标兜底：页脚文字链接（P2 · 2026-10-11） */
+.foot-links a{min-height:44px;display:inline-flex;align-items:center;touch-action:manipulation}
+.copy{width:100%;text-align:center;color:rgba(255,255,255,.45);font-size:12px;margin-top:24px}
+
+/* ── 断点（原 spec：>979 双列；≤979 单列；≤639 收紧） ── */
+@media(max-width:979px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .duo{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .games-grid{flex-direction:column;align-items:stretch}.gcard{flex:1 1 auto;max-width:none}
+}
+@media(max-width:639px){
+  .nav-in{padding:12px 14px;gap:10px}
+  .nav-links{display:none}
+  /* 🔴 2026-10-14 C1：汉堡按钮只在移动断点出现，与抽屉配对 */
+  .nav-burger{display:inline-flex}
+  /* 🔴 2026-10-14 C5：移动端 background-attachment:fixed 会让 4 层渐变在滚动
+     每帧重绘（iOS Safari 尤其明显）。降级为 scroll，桌面端保留 fixed 视差。 */
+  body{ background-attachment:scroll; }
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .pv-opts{grid-template-columns:1fr}
+  .feats{grid-template-columns:1fr}
+  .hero{padding-left:18px;padding-right:18px}
+  .duo{padding-left:14px;padding-right:14px}
+  .row2{flex-direction:column}
+  .cta-row .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ═══════════════════════════════════════════════════════════════
+   iOS 原生 APP 手感层（2026-10-11）
+   ---------------------------------------------------------------------------
+   首页由 /shared/tokens.css?v=v3 提供令牌（本文件只留首页皮肤与别名），
+   所以手感层必须在这里再写一份 —— 2026-10-11 首轮只改 tokens.css 后，
+   线上真机复测首页 computed style 仍是浏览器默认值：
+     tap-highlight rgba(51,181,229,.4) / overscroll-y auto / touch-action auto
+   而 train.html、privacy 页因为直接引 tokens.css 已修复。
+
+     ① 点击闪 rgba(51,181,229,.4) 蓝色蒙层（约 100ms）
+     ② 长按弹 iOS Callout（拷贝 / 查询 / 翻译）并整块选中文案
+     ③ 下拉触发 pull-to-refresh（首页 body overflowY:auto 实测可触发）
+     ④ 快速连点被判双击 → 整页缩放
+
+   ⚠️ 必须保住可复制文本 —— 分享文案、邀请码靠这个复制。
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ① 点击不再闪蓝框 */
+html, body, button, a, [role="button"], label, summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ② 长按不弹系统 Callout */
+html, body { -webkit-touch-callout: none; }
+
+/* 卡片 / 控件区禁选中 */
+body, .card, .memory-card, .tile, .grid, .board,
+.btn, .tab, .chip, .mc-grid, .mt-card {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ⚠️ 回退层：这些必须能选中 / 能弹拷贝菜单 */
+input, textarea, select, [contenteditable], [data-copyable],
+.invite-code, .room-code, .shared-text {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* ③ 禁下拉刷新 / 橡皮筋 */
+html { overscroll-behavior-y: none; }
+.chat-log, [data-scroll-area] { overscroll-behavior: contain; }
+
+/* ④ 禁双击缩放（保留 pan / pinch） */
+body { touch-action: manipulation; }
+
+/* ── 主题切换按钮（深色皮肤专项 · 2026-10-11） ──
+   用首页自身 token 回退链；内容页复用同一类名，样式在 ui-kit.css / md-skin.css 内（共享 --border/--surface/--text）。
+   🔴 2026-10-14：这里是首页 .md-theme 定义（内容页在 md-skin.css），
+   两者原本都是 38px。只改 tokens.css 不够 —— 凡是加载了 home.css 的页面（首页、
+   daily-challenge 等）会以本文件为准，尺寸必须同步改，否则改了一处另一处照旧。 */
+.md-theme{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;flex:none;border-radius:50%;padding:0;
+  border:1px solid var(--line, #EAD9C7);
+  background:var(--card, #fff);
+  color:var(--ink, #1C1408);
+  cursor:pointer;touch-action:manipulation;
+}
+.md-theme:hover{border-color:var(--orange)}
+.md-theme:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* ═════════════════════════════════════════════════════════════
+   深色皮肤（2026-10-11 建 · 2026-10-14 无障碍整改）
+   ----------------------------------------------------------------
+   🔴 2026-10-14 修复（实测发现，原设计注释「对比度全部 ≥3:1」不成立）：
+   旧版把 --orange-deep 固定为深橙 #C2410C，而暗色底是 #151C2B，
+   两者的相对亮度都低 → 同一批标签在**亮色下达标、暗色下失守**：
+
+     .gcard-tag.live   亮色 4.58:1  →  暗色 2.98:1   ❌
+     .tab 未选中        亮色 5.18:1  →  暗色 2.84:1   ❌
+
+   修法：在暗色作用域内把「文字色令牌」换成亮橙，而不是逐个元素打补丁。
+     --orange-deep → #F97316  压 #151C2B = 6.08:1，压 #0B1120 = 6.72:1 ✅
+     --orange-ink  → #7C2D12  （实心底 + 白字 = 9.37:1，比亮色下的 #C2410C 更稳）
+   ⚠️ 一处改动全局生效：所有 var(--orange-deep) 的消费者自动跟着走。
+
+   🔴 2026-12-20 回归修复：fe-shared v3 迁移后 :root 映射改回 var(--brand-600/700)，
+   暗色块漏写文字别名 → --orange-deep 变 #4338CA（压暗底 2.14–2.33:1）。
+   现于下方暗色块用 --brand-text 覆写 --orange-deep / --indigo-sig（实测 8.5–9.3:1）。
+   ═════════════════════════════════════════════════════════════ */
+html[data-theme="dark"]{
+  /* 中性 / 品牌文字色已由 /shared/tokens.css 暗色块统一覆写，别名自动跟随；
+     但 home.css 的 --orange-deep / --indigo-sig 直接映射 brand-600/700，需在暗色提亮 */
+  --orange-deep: var(--brand-text);
+  --indigo-sig: var(--brand-text);
+  /* 图标 sprite 内部色（暗色） */
+  --i-ink:#E8EAF4; --i-card:#1A1B2E; --i-mut:#6B7188; --i-line:#3A3D58;
+  --chip-bg:rgba(129,140,248,.12); --chip-line:rgba(129,140,248,.28);
+
+  body{ background-color:var(--paper); background-image:none; }
+
+  .nav{ background:rgba(18,19,31,.85); border-bottom-color:var(--line); }
+
+  /* footer 固定暗底 */
+  footer{ background:#0B0C14; }
+
+  .cat{ background:var(--card); }
+  .cat.on{ background:rgba(129,140,248,.16); }
+  .pv-opt{ background:var(--card); }
+  .pv-opt.ok{ background:rgba(34,197,94,.16); }
+  .room-in{ background:var(--card); color:var(--ink); }
+  .room-in::placeholder{ color:#6B7280; }
+
+  /* 选中 tab 白底亮片 */
+  .tab.on{ background:#fff; color:var(--orange-ink); }
+  .btn-ghost{ color:var(--ink); }
+  .solo-link{ color:var(--mute); }
+
+  .gcard-tag.new{ color:#fff; background:var(--orange-ink); }
+  .gcard-cta{ color:var(--orange-bright); }
+
+  /* 焦点环在暗底上用亮靛蓝 */
+  :focus-visible{ outline-color:var(--orange-bright); }
+
+  /* 装饰性靛蓝保留原色，不参与文字可读性 */
+}
