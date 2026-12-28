@@ -1,12 +1,12 @@
 {
   "site": "memoryduel",
   "source": "eyetoolkit/fe-shared@main",
-  "updatedAt": "2026-12-28T12:38:54.242Z",
+  "updatedAt": "2026-12-28T12:46:45.801Z",
   "files": {
     "public/shared/sso-bridge.js": "2b728ccb679bdb9a4f117843dc6dd7f1150ae3911812c4bf0651bbf4319fcc0d",
     "public/shared/icons.svg": "bf0409e2a0cc2d4951648f33fdd84e96755ef0bbdb138a519c719572d1dcdbac",
     "public/shared/auth-extras.js": "69819d637217d767c22efbfad0da964ed118032d74d0d4d1ff7ea77e3deddea3",
-    "public/shared/identity.js": "88f3b12707569a640ce5fb1d9e5846de92bac87e409a60414ea1c1ad5fe29a30",
+    "public/shared/identity.js": "07512ffe30e0304479dc49d15097d9e294f41238041e800f5d881f9e7c6614f8",
     "public/shared/site-header.js": "844431dad2b06de36be88dacc2bf893d52ffafb091c119da4307fc6bacecc711",
     "public/shared/coins.mjs": "605593ae72e2860a86c1f24c8c79a5186c5ed48fb2b6e88c01d0c95ce44f5c8b",
     "public/shared/tokens.css": "219fa20c32c3ebde8c1e19bb7e64e9646791663780c00df7a1b80b68f22c50c0",
