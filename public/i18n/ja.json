@@ -508,7 +508,8 @@
   "brand": {
     "board_desc": "Real-時間 board game battles",
     "math_desc": "算数 パズル games",
-    "memory_desc": "知識クイズバトル",
+    "memory_desc": "記憶力トレーニングゲーム",
+    "recall_desc": "知識クイズバトル",
     "math_line": "算数 デュエル",
     "board_line": "Board デュエル",
     "memory_line": "メモリー デュエル",

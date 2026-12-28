@@ -508,7 +508,8 @@
   "brand": {
     "board_desc": "Echtzeit Brettspiel-Kämpfe",
     "math_desc": "Mathematik-Puzzle-Spiele",
-    "memory_desc": "Wissens-Quiz-Kämpfe",
+    "memory_desc": "Gedächtnistrainings-Spiele",
+    "recall_desc": "Wissens-Quiz-Kämpfe",
     "math_line": "Numeri Duel",
     "board_line": "Board Duel",
     "memory_line": "RecallDuel",

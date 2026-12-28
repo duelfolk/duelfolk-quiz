@@ -508,7 +508,8 @@
   "brand": {
     "board_desc": "Batallas de juegos de mesa en tiempo real",
     "math_desc": "Juegos de rompecabezas matemáticos",
-    "memory_desc": "Batallas de trivia de conocimiento",
+    "memory_desc": "Juegos de entrenamiento de memoria",
+    "recall_desc": "Batallas de trivia de conocimiento",
     "math_line": "Numeri Duel",
     "board_line": "Board Duel",
     "memory_line": "RecallDuel",
