@@ -1,0 +1,117 @@
+# RecallDuel (记忆对决) — 完整说明
+
+> 在线知识对决与专题测验站：1v1 知识问答、每日挑战、174 个带解析的专题测验、六语种约 41.4 万道题。
+> 更新时间：2026-12-19
+
+## 1. 这是什么
+
+RecallDuel（https://www.recallduel.com/ ，中文名「记忆对决」）是一个免费、无需登录即可开始的在线知识问答对战平台。核心体验来自「知识对决（Knowledge Battle）」：两名玩家回答同一组 10 道四选一知识题，每题限时 15 秒，答对越快得分越高，最后一题双倍计分；对局结果由服务端结算。站点另提供全球统一的每日挑战与 174 个可独立阅读和作答的专题测验。
+
+站点早期曾提供翻牌配对、数字闪记等记忆力小游戏，这些旧玩法已下线，旧链接 301 到知识对决大厅（`/games/knowledge-duel/lobby/`）。`/how-to-play/` 是玩法与计分规则的规范页（旧地址 `/how-to-play/memory-match/` 301 至此）；`/blog/memory-training-games/` 是保留的历史文章 URL；品牌名「RecallDuel / 记忆对决」保留，但当前产品是知识问答对决，不是翻牌记忆游戏。
+
+## 2. 核心玩法与规则
+
+### 2.1 知识对决（1v1 / 课堂多人）
+
+- 入口：大厅 `/games/knowledge-duel/lobby/`，对局页 `/train`，落地与结果页 `/battle`
+- 每局 10 题，每题 15 秒，四选一
+- 计分：答对得 5–15 分（按响应速度），答错不得分；第 10 题（FINAL）双倍
+- 出题顺序与得分由服务端判定；同一局双方题目相同
+- 模式：
+  - **vs AI**：三档难度（Easy / Normal / Hard），影响 AI 速度与评分变化
+  - **随机匹配**：真人玩家配对（`/api/md/match/join`，随后轮询匹配状态）
+  - **房间码**：创建 6 位房间码，通过链接/分享/二维码邀请好友；支持多人房间
+- 对局后可查看逐题回顾与解析；结果支持分享卡片
+
+### 2.2 每日挑战
+
+- 入口：`/daily/`
+- 每天一套 10 题，全球同一套题，UTC 00:00 重置
+- 每天一次计分机会，服务端结算，刷新不能重选题目
+- 记录连胜与每日榜；登录用户完成可得 15–60 金币（参与 15 + 每题 2 + 全对额外 25）
+
+### 2.3 专题测验
+
+- 索引：`/quiz/`；单篇示例：`/quiz/flags/`、`/quiz/geography/`、`/quiz/harry-potter/`
+- 174 个英文主题页，每页通常 15–24 题（商业类主题为 20–24 题），带难度分布、答案键、逐题解析、覆盖范围、FAQ 与相关测验推荐
+- 支持交互作答（点击选项看解析，支持键盘数字键 / A–D），无 JavaScript 时可直接阅读答案键
+- 结构化数据：`Quiz`、`BreadcrumbList`、`FAQPage`
+- 本地化专题页：德语、西班牙语、法语、简体中文各 105 篇、日本語 95 篇（共 515 篇；路径 `/de/quiz/<slug>/`、`/es/quiz/<slug>/`、`/fr/quiz/<slug>/`、`/zh/quiz/<slug>/`、`/ja/quiz/<slug>/`），同一主题 6 个语言版本（en、de、es、fr、zh-CN、ja）通过 hreflang 与 x-default 互链
+- 站内搜索：`/search/`，可搜索专题与题干（当前索引覆盖已发布的专题页题干，不是完整题库）
+
+## 3. 题库与语言覆盖
+
+- 12 个分类：science（科学）、history（历史）、geography（地理）、sports（体育）、movies（影视）、tech（科技）、culture（文化）、general（综合）、games（游戏）、music（音乐）、nature（自然）、arts（艺术）
+- 题量（2026-12-19 实测 `/api/md/quiz/counts?lang=xx`）：
+
+| 语言 | 题量 |
+|---|---:|
+| English (en) | 68,271 |
+| 简体中文 (zh) | 67,127 |
+| 日本語 (ja) | 59,192 |
+| Deutsch (de) | 67,610 |
+| Español (es) | 67,127 |
+| Français (fr) | 67,458 |
+
+合计约 41.4 万道（六语合计，各语言版本独立成题）。题目以四选一为主，带正确答案索引与解析文本。
+
+- 界面与页面语言：6 种。核心 13 页（`/`、`/train`、`/battle`、`/daily/`、`/games/knowledge-duel/lobby/`、`/me/`、`/about/`、`/contact/`、`/privacy/`、`/terms/`、`/how-to-play/`、`/blog/memory-training-games/`、`/quiz/`）在 `/zh/`、`/ja/`、`/de/`、`/es/`、`/fr/` 下有真实本地化静态页（同路径后缀），英文默认无前缀；页面 `<head>` hreflang 环与 sitemap 的 `xhtml:link` 均为 en/de/es/fr/zh-CN/ja + x-default。旧链接 `?lang=xx` 仍由客户端 i18n 兼容。
+- 内容语言：英文 174 篇专题 + de/es/fr/zh 各 105 篇、ja 95 篇本地化专题页（共 515 篇）。
+
+## 4. 账号、金币、段位与隐私
+
+- **免登录**：匿名对局通过浏览器本地会话（localStorage）即可开始；每日挑战与专题测验无需账号。
+- **账号**：可选注册；支持邮箱 + 密码、Google OAuth、GitHub OAuth；登录后跨设备同步金币、任务、排行榜等；NumeriDuel、BoardDuel、RecallDuel 三站支持一次性 token 单点登录。
+- **积分与个人空间（W9-2 金币降级）**：历史积分仅作展示，对局提示（hint）暂仍消耗 20 积分，待后端下线后退出；「注册赠 100 金币」「邀请得 500 金币」裂变、加成卡购买与金币兑换广告免费均已下线，不再出售金币。`/me/` 是个人空间（账号、快捷入口与 Duel Plus 预览），完全免费，**没有付费会员、订阅或广告**。旧 `/membership/` 301 跳转到 `/me/`。
+- **段位与排行榜**：Bronze、Silver、Gold、Platinum、Diamond（按评分划分）；全站排行榜按 rating 排序，无周赛重置。
+- **隐私与追踪**：无广告；分析统计在用户同意后启用（`/shared/analytics.js` + 同意横幅）；具体见 `/privacy/` 与 `/terms/`。
+- **PWA**：6 种语言 manifest、Service Worker 缓存静态壳与字体、离线回退页；题目来自在线 API，未提供完整离线开局。
+
+## 5. 主要页面清单
+
+| 路径 | 说明 |
+|---|---|
+| `/` | 首页（三步入坑、专题入口、排行榜、每日挑战预告） |
+| `/games/knowledge-duel/lobby/` | 知识对决大厅：分类、AI 难度、快速匹配、创建/加入房间 |
+| `/train` | 对局页（AI 或房间对局引擎） |
+| `/battle` | 知识对决落地页与结果页 |
+| `/daily/` | 每日挑战 |
+| `/quiz/` | 全部专题测验索引（`/de|/es|/fr|/zh|/ja/quiz/` 为本地化索引） |
+| `/quiz/<slug>/` | 英文专题测验（例 `/quiz/flags/`） |
+| `/de/quiz/<slug>/` 等 | 德语/西语/法语本地化专题 |
+| `/zh/`、`/ja/`、`/de/`、`/es/`、`/fr/` 及其同后缀路径 | 核心页本地化版本（14 页 × 5 语言，构建期生成；含本地化题库索引 `/zh/quiz/` 等） |
+| `/search/` | 站内搜索（noindex） |
+| `/me/` | 个人空间（账号/快捷入口/Duel Plus 预览，免费） |
+| `/membership/` | 301 跳转到 `/me/` |
+| `/about/`、`/contact/`、`/privacy/`、`/terms/` | 站点信息页 |
+| `/how-to-play/` | 规范玩法与计分说明页（旧 `/how-to-play/memory-match/` 301 至此） |
+| `/blog/memory-training-games/` | 历史文章：脑力/记忆训练游戏 |
+| `/llms.txt`、`/llms-full.txt`、`/ai.txt` | 供 AI 系统读取的站点说明 |
+
+已被 301 重定向的旧游戏路径：`/games/chimp-test*`、`/games/color-recall*`、`/games/daily-challenge*`、`/games/emoji-ghost*`、`/games/number-recall*`、`/games/sequence-memory*`、`/games/word-recall*` → `/games/knowledge-duel/lobby/`。
+语言路径（2026-12-19 起）：`/zh/`、`/ja/`、`/de/`、`/es/`、`/fr/` 下是真实的本地化核心页与本地化专题页（`/zh/quiz/<slug>/` 等），不再跳转；英文为默认语言、无前缀；`/en/` 与 `/en/*` 301 到去掉前缀的英文 URL（`/` 与 `/*`）。`?lang=xx` 仅作为旧链接的客户端兼容参数保留。
+
+## 6. 技术栈
+
+- 前端：静态 HTML / CSS / 原生 JavaScript，部分入口由 Vite 构建（`index.html`、`battle.html`、`src/pages/*`）
+- 托管：Cloudflare Pages；全球边缘缓存、HTTP/3、HSTS、CSP（`public/_headers`）
+- API：Cloudflare Workers，前缀 `/api/md/*`（会话、对局、房间、匹配、每日挑战、排行榜、题库、搜索索引、埋点）、`/api/auth/*`（账号与 SSO）、`/api/coins/*`（金币与任务）
+- 静态资源：自托管字体（Sora / Space Grotesk 等）
+- 站点地图：`/sitemap.xml`（核心 14 页 × 6 语言 = 84 条，每条带 7 行 `xhtml:link` 语言互链）、`/sitemap-quiz.xml`（专题页，含本地化版本；`/quiz/` 索引在主 sitemap 中）
+
+## 7. AI 与爬虫说明
+
+- `robots.txt` 显式允许搜索引擎与主流 AI 爬虫（GPTBot、OAI-SearchBot、ChatGPT-User、ClaudeBot、PerplexityBot、Google-Extended、CCBot 等）。
+- 禁止抓取：`/api/`、`/ws`、`/data/`。
+- 若引用本站内容：玩法与计分以本文件与页面当前显示为准；题量等数字以 `/api/md/quiz/counts` 或页面标注为准。
+- 内容纠错、题目反馈与合作：`/contact/`。
+
+## 8. 链接
+
+- 主页：https://www.recallduel.com/
+- 知识对决大厅：https://www.recallduel.com/games/knowledge-duel/lobby/
+- 每日挑战：https://www.recallduel.com/daily/
+- 专题测验：https://www.recallduel.com/quiz/
+- 关于：https://www.recallduel.com/about/
+- Sitemap：https://www.recallduel.com/sitemap.xml ；https://www.recallduel.com/sitemap-quiz.xml
+- AI 精简版：https://www.recallduel.com/llms.txt

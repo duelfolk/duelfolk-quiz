@@ -1,0 +1,116 @@
+# Cloudflare Pages _headers file
+# 安全头和缓存策略 - 记忆对决 RecallDuel 纯静态站点
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+ Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+
+# HTML 短缓存 1 分钟 + 5 分钟 SWR（2026-10-29：600→60；2026-12-26 B12：去掉 must-revalidate，
+# 保留 60s 新鲜期，过期后允许边缘/浏览器先复用旧副本并后台回源刷新，减少首屏等待）
+/
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+
+# PWA manifest 短期缓存
+/manifest*.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=86400
+
+# sitemap / llms / ai / robots 短缓存
+/sitemap*.xml
+  Cache-Control: public, max-age=3600
+/llms*.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+/ai.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+/robots.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# sw.js 永不缓存控制（线上注册的 SW；2026-10-21 删除了从未注册的 service-worker.js 规则）
+/sw.js
+  Cache-Control: no-cache, must-revalidate
+  Service-Worker-Allowed: /
+
+# 阻止 .git 暴露（防御性，CF Pages 不暴露 .git）
+/.git/*
+  X-Robots-Tag: noindex
+
+# 站内搜索页（2026-11-28）
+# 工具页，本身不该跟 166 个 quiz 页抢排名：content 里写 noindex，这里再兜一层，
+# 防止以后有人改页面属性时忘了。索引 JSON 同路径，一并 noindex 无害。
+/search/*
+  X-Robots-Tag: noindex, follow
+
+# Battle / train HTML: short edge cache so quiz-data ?v= bumps land fast
+# P0-5（2026-12-25）：规范地址统一为 /train，200 页面本体命中 60s 短缓存（原先只写 /train.html，
+# 请求 /train 只拿到 CF 默认 max-age=0）。/train.html 规则保留供兼容重定向及旧引用使用。
+/train
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/train/
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/train.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/battle
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+/battle/
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+
+# service worker 永不缓存（浏览器拿到旧 SW 会锁死更新，必须每次回源）
+/sw.js
+  Cache-Control: no-cache, must-revalidate
+  Service-Worker-Allowed: /
+
+# 共享主题 / UI 层（2026-12-20 接入）
+# 272 个页面均以 /shared/tokens.css?v=v3、ui-kit.css?v=v1、md-skin.css?v=v3、
+# theme.js?v=1 引用，改文件必须同步 bump 版本串；给 1 天缓存 + 7 天 SWR，
+# 替代 CF Pages 默认 7200s。
+/shared/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# ── G2-2 Embed Widget：仅 /embed/daily/ 精确允许第三方 iframe（2026-12-24）──
+# 绝不改 /* 的 X-Frame-Options: SAMEORIGIN 与 frame-ancestors 'self'，
+# 防止整站 clickjacking；/embed/ 站长说明页仍不可被嵌入。
+# CSP 其余指令与 /* 完全一致，仅把 frame-ancestors 放给 '*'。
+/embed/daily
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: ALLOWALL
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; frame-ancestors *; base-uri 'self'; form-action 'self'
+  X-Robots-Tag: noindex, follow
+/embed/daily/
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: ALLOWALL
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; frame-ancestors *; base-uri 'self'; form-action 'self'
+  X-Robots-Tag: noindex, follow
+
+# B11A（2026-12-26）资产缓存分级：
+# - Vite 带内容 hash 的 JS/CSS 与 /assets/train/* 全部 immutable 长缓存（文件名随内容变化，更新即换名）；
+#   实测缺失资源返回 404 + Cache-Control: no-store + cf-cache-status: BYPASS，不会被 immutable 固化。
+# - 非 hash 文件（quiz-data.v9.js、js/home.mjs、icons.svg、img/*）必须在宽泛规则之后显式覆盖，
+#   且先写 "! Cache-Control" 再写新值——Cloudflare Pages 对多条匹配规则的同名头默认逗号拼接而非覆盖，
+#   不加 "!" 会产生两个冲突 max-age。具体规则放后面，确保最后生效的是短缓存。
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/assets/train/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# /assets 下非 hash 文件短缓存覆盖（切勿移到上面 /assets/* 之前）
+/assets/quiz-data.v9.js
+  ! Cache-Control
+  Cache-Control: public, max-age=300, must-revalidate
+/assets/js/home.mjs
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, must-revalidate
+/assets/icons.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+/assets/img/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400

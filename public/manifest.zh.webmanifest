@@ -1,0 +1,33 @@
+{
+  "name": "记忆对决 RecallDuel - 知识竞速对战",
+  "short_name": "记忆对决",
+  "description": "1v1 知识竞速对决：10 题 × 15 秒，答得越快分越高。支持 AI 陪练、每日挑战与专题题库，免登录、无广告。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/?lang=zh",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F5F9",
+  "theme_color": "#F4F5F9",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

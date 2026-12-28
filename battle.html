@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-site="memory" data-build="%VITE_SHOW_BETA%">
+<head>
+<!-- md-theme:early -->
+<script>(function(){try{var t=localStorage.getItem('md-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:95,fallback:"en"};</script>
+<script src="/js/md-handoff.js"></script>
+<script>
+  /* QW-1: knowledge-duel entry (from=kd) switches branding; canonical unchanged */
+  (function(){
+    try {
+      if (new URLSearchParams(location.search).get('from') !== 'kd') return;
+      document.documentElement.setAttribute('data-brand','kd');
+      /* battle.html 的 <title> 本就是 "Knowledge Battle"（已是正确品牌），
+         这里把结果页标题与返回文案也切到 kd_battle 键，确保全程品牌一致。 */
+      var sw = { 'bd.complete':'kd_battle.complete' };
+      window.__MD_I18N_KEYMAP__ = sw;
+      document.addEventListener('DOMContentLoaded', function(){
+        document.querySelectorAll('[data-i18n]').forEach(function(n){
+          var k = n.getAttribute('data-i18n');
+          if (k && sw[k]) n.setAttribute('data-i18n', sw[k]);
+        });
+        if (window.i18n && window.i18n.applyToDOM) window.i18n.applyToDOM(document);
+      });
+    } catch(e) {}
+  })();
+  </script>
+<script src="/i18n/i18n.js?v=84"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#F4F5F9">
+<title>Knowledge Battle · 10 Questions, 15 Seconds Each · RecallDuel</title>
+<meta name="description" content="Free 1v1 knowledge battle. Ten questions, 15 seconds each, first correct answer takes the point. Science, history, geography, sport, movies and more. No login, no install, no ads during duels.">
+<!-- 2026-10-14：/battle/ 已是公开可玩入口（无房码也能直接开打），从 noindex 放行收录，
+     配合 canonical 指向无参 /battle/，教师带 ?c= 的邀请链接不会重复收录 -->
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="/favicon.ico">
+<link rel="canonical" href="https://www.recallduel.com/battle">
+  <link rel="alternate" hreflang="en" href="https://www.recallduel.com/battle">
+  <link rel="alternate" hreflang="de" href="https://www.recallduel.com/de/battle">
+  <link rel="alternate" hreflang="es" href="https://www.recallduel.com/es/battle">
+  <link rel="alternate" hreflang="fr" href="https://www.recallduel.com/fr/battle">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.recallduel.com/zh/battle">
+  <link rel="alternate" hreflang="ja" href="https://www.recallduel.com/ja/battle">
+  <link rel="alternate" hreflang="x-default" href="https://www.recallduel.com/battle">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RecallDuel">
+<meta property="og:url" content="https://www.recallduel.com/battle">
+<meta property="og:title" content="Knowledge Battle · 10 Questions, 15 Seconds Each · RecallDuel">
+<meta property="og:description" content="Free 1v1 knowledge battle. Ten questions, 15 seconds each, first correct answer takes the point. Science, history, geography, sport, movies and more.">
+<meta property="og:image" content="https://www.recallduel.com/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="632">
+<link rel="stylesheet" href="/shared/tokens.css?v=v3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="RecallDuel">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="/splash-750x1334.png">
+<script src="/js/sw-register.js" defer></script>
+<!-- analytics-bootstrap (Phase0) -->
+<link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
+<link rel="stylesheet" href="/css/consent-md.css?v=md1">
+<script src="/shared/analytics.js?v=ph0-2" defer></script>
+  <link rel="stylesheet" href="/shared/ui-kit.css?v=v1">
+  <link rel="stylesheet" href="/css/shared/md-skin.css?v=v3">
+</head>
+<body class="battle-v2">
+
+<!-- 简洁顶部（无侧栏 / 无 beta 入口） -->
+<header class="bd-top">
+  <a class="bd-back" href="/" aria-label="Back to home" data-i18n-aria-label="bd.back_aria" data-i18n="bd.back">← Back</a>
+  <div class="bd-meta">
+    <span class="bd-room" id="bd-room" data-i18n="bd.room_label">Room — </span>
+    <span class="bd-code" id="bd-code">—</span>
+    <button type="button" class="md-theme" aria-label="Switch to dark" title="Switch to dark"></button>
+  </div>
+</header>
+
+<main class="bd-shell">
+
+  <!-- 加载/题目阶段 -->
+  <section id="bd-loading" class="bd-card bd-center">
+    <div class="bd-spinner"></div>
+    <p class="bd-hint" data-i18n="bd.loading">Loading questions…</p>
+    <div class="bd-slow-acts" id="bd-slow-acts" hidden>
+      <a class="bd-btn-prim bd-empty-link" id="bd-slow-lobby" href="/games/knowledge-duel/lobby/">进入知识对战大厅</a>
+      <a class="bd-btn-ghost bd-empty-link" id="bd-slow-train" href="/train?mode=ai">单人 AI 练习</a>
+    </div>
+  </section>
+
+  <!-- E1-02：无房号 / 无效房号原生深色空态（不启动题库加载，杜绝无限 spinner） -->
+  <section id="bd-empty" class="bd-card bd-center bd-empty" hidden>
+    <h1 class="bd-empty-title" id="bd-empty-title">房间号缺失或已结束</h1>
+    <p class="bd-empty-desc" id="bd-empty-desc">请从课堂邀请链接进入，或前往知识对战大厅开始新一局。</p>
+    <div class="bd-empty-acts">
+      <a class="bd-btn-prim bd-empty-link" id="bd-empty-lobby" href="/games/knowledge-duel/lobby/">进入知识对战大厅</a>
+      <a class="bd-btn-ghost bd-empty-link" id="bd-empty-train" href="/train?mode=ai">单人 AI 练习</a>
+    </div>
+  </section>
+
+  <!-- 答题阶段 -->
+  <section id="bd-stage" class="bd-card" hidden>
+    <div class="bd-qhead">
+      <span class="bd-progress" id="bd-progress" data-i18n="bd.progress" data-i18n-vars='{"n":1,"total":10}'>Q 1 / 10</span>
+      <span class="bd-timer" id="bd-timer">15s</span>
+    </div>
+    <h2 class="bd-question" id="bd-question">—</h2>
+    <div class="bd-options" id="bd-options"></div>
+    <div class="bd-feedback" id="bd-feedback" aria-live="polite"></div>
+  </section>
+
+  <!-- 终局 -->
+  <section id="bd-result" class="bd-card bd-center" hidden>
+    <h1 class="bd-result-title" data-i18n="bd.complete">Battle complete</h1>
+    <p class="bd-result-score" id="bd-result-score">—</p>
+    <p class="bd-result-detail" id="bd-result-detail">—</p>
+    <details class="bd-review" id="bd-review" hidden>
+      <summary data-i18n="bd.review">Review all questions</summary>
+      <ul class="bd-rv-list"></ul>
+    </details>
+    <div class="bd-result-acts">
+      <button class="bd-btn-prim" id="bd-replay" type="button" data-i18n="bd.play_again">Play again</button>
+      <button class="bd-btn-ghost" id="bd-share-copy" type="button" data-i18n="bd.share_copy">Copy result & challenge link</button>
+      <button class="bd-btn-ghost" id="bd-share-card" type="button" data-i18n="bd.share_card">Save result card</button>
+      <button class="bd-btn-ghost" id="bd-challenge" type="button" data-i18n="challenge.create">Send a challenge</button>
+      <a class="bd-btn-ghost" href="/" data-i18n="bd.home">Return home</a>
+    </div>
+    <p class="bd-share-tip" id="bd-share-tip" role="status" aria-live="polite" hidden></p>
+  </section>
+
+</main>
+
+<script src="/assets/quiz-data.v9.js"></script>
+<!-- P1-9 分品类段位：模块与 lobby/train.html 共用同一份（见 /js/category-tiers.mjs）。
+     必须排在 battle.ts 之前 —— 同为 type="module"，按文档顺序执行；
+     battle.ts 只在 finish() 用 window.CategoryTiers，即使顺序反了也只是跳过段位，不会报错。 -->
+<script type="module" src="/js/category-tiers.mjs?v=1"></script>
+<!-- W0-5：复用三站共享分享卡引擎（普通 script 先于 module） -->
+<script src="/shared/share-card.js?v=3"></script>
+<script type="module" src="/js/funnel-track.mjs?v=1"></script>
+<script type="module" src="/js/home-funnel.mjs?v=2"></script>
+<script type="module" src="/js/challenge-report.mjs?v=1"></script>
+<script type="module" src="/src/pages/battle.ts"></script>
+<!-- md-theme:module -->
+<script type="module" src="/shared/theme.js?v=1"></script>
+<script>
+/* 2026-11-04 P2：本页既没有 #site-header .sh-actions 也没有 .nav，
+   theme.js 的 ensureButton() 会走 1.2s 重试兜底把按钮塞进 body，
+   而 paint() 早已在此之前执行完 —— 结果是一个既无图标也无 aria-label
+   的空按钮（深度复查实测 btnNoName=1）。补齐可访问名与图标。
+   不改 /shared/theme.js：它是三站共享文件，本地单站改动会被漂移同步覆盖。 */
+(function () {
+  var MOON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg>';
+  function fix() {
+    var b = document.querySelector('button.md-theme');
+    if (!b) return false;
+    if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'Switch to dark');
+    if (!b.getAttribute('title')) b.setAttribute('title', 'Switch to dark');
+    if (!b.innerHTML.trim()) b.innerHTML = MOON;
+    return true;
+  }
+  if (fix()) return;
+  var mo = new MutationObserver(function () { if (fix()) mo.disconnect(); });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 5000);
+})();
+</script>
+</body>
+</html>

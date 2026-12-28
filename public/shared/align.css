@@ -1,0 +1,62 @@
+/* ============================================================
+ * RecallDuel · 三站对齐层 / Alignment Bridge (2026-12-20 v3)
+ * ------------------------------------------------------------
+ * 真相源：fe-shared /shared/tokens.css (v3)
+ * 本层现在只做两件事：
+ *   1) 把历史 --md-* 别名指向 v3 令牌（值不再复制，改一处三站跟随）
+ *   2) 保留 RecallDuel 专属常量（--md-rival / 导航高度 / 舞台上限 / 阴影）
+ *
+ * 加载顺序：tokens.css → ui-kit.css → 站点皮肤 → align.css（只定义 --md-*，无副作用）
+ * 红线：本文件不写死任何品牌/中性色值；由 tests/align-tokens.test.mjs 守卫。
+ * ============================================================ */
+
+:root {
+  /* ── 面 / 线 / 字（v3 正式名别名） ── */
+  --md-page-bg:      var(--bg);
+  --md-surface:      var(--surface);
+  --md-surface-2:    var(--bg-subtle);
+  --md-line:         var(--border);
+  --md-line-strong:  var(--border-strong);
+  --md-text:         var(--text);
+  --md-text-mute:    var(--text-muted);
+  --md-text-mute-2:  var(--text-muted);
+
+  /* ── 品牌 / 语义 ── */
+  --md-brand:        var(--brand-600);
+  --md-brand-strong: var(--brand-700);
+  --md-brand-soft:   var(--brand-50);
+  --md-brand-ring:   var(--brand-ring);
+  --md-on-brand:     var(--on-brand);
+  --md-ember:        var(--ember);
+  --md-ember-soft:   var(--ember-soft);
+  --md-success:      var(--success);
+  --md-danger:       var(--danger);
+  --md-rival:        #FF6B5C;  /* 对手方语义色（RecallDuel 专属，收敛不扩散） */
+
+  /* ── 字阶 ── */
+  --md-disp: var(--font-display);
+  --md-ui:   var(--font-sans);
+
+  /* ── 形状 / 高度 ── */
+  --md-r-card:   var(--r-card);
+  --md-r-btn:    var(--r-btn);
+  --md-nav-h:    69px;  /* 三页导航统一高度 */
+  --md-cta-h:    52px;  /* 三页主 CTA 统一高度 */
+  --md-band-max: 40vh;  /* 首页深色舞台带的占比硬上限（真浏览器探针守卫） */
+
+  /* ── 阴影（页面级，暗色另给） ── */
+  --md-shadow-card:  0 1px 2px rgba(16, 20, 45, .04), 0 8px 28px rgba(16, 20, 45, .06);
+  --md-shadow-float: 0 14px 38px rgba(16, 20, 45, .12);
+}
+
+html[data-theme="dark"] {
+  /* 暗底主 CTA 用提亮档 + 深字（对比度 ≥ 8:1） */
+  --md-brand:        var(--brand-text);
+  --md-brand-strong: var(--brand-text);
+  --md-brand-soft:   var(--brand-100);
+  --md-brand-ring:   var(--brand-ring);
+  --md-on-brand:     #0E1026;
+
+  --md-shadow-card:  0 1px 2px rgba(0, 0, 0, .20), 0 8px 28px rgba(0, 0, 0, .28);
+  --md-shadow-float: 0 14px 38px rgba(0, 0, 0, .42);
+}

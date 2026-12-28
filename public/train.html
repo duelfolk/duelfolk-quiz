@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-site="memory">
+<head>
+  <script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:95,fallback:"en"};</script>
+  <script>
+  /* QW-1: knowledge-duel entry (from=kd) switches branding keys; canonical unchanged */
+  (function(){
+    try {
+      if (new URLSearchParams(location.search).get('from') !== 'kd') return;
+      document.documentElement.setAttribute('data-brand','kd');
+      var sw = {
+        'train.title':'kd_battle.title',
+        'train.meta_desc':'kd_battle.meta_desc',
+        'train.og_title':'kd_battle.og_title',
+        'train.og_desc':'kd_battle.og_desc',
+        'train.og_image_alt':'kd_battle.og_image_alt',
+        'train.twitter_title':'kd_battle.twitter_title',
+        'train.twitter_desc':'kd_battle.twitter_desc'
+      };
+      document.addEventListener('DOMContentLoaded', function(){
+        document.querySelectorAll('[data-i18n],[data-i18n-title]').forEach(function(n){
+          var k = n.hasAttribute('data-i18n-title') ? n.getAttribute('data-i18n-title') : n.getAttribute('data-i18n');
+          var attr = n.hasAttribute('data-i18n-title') ? 'data-i18n-title' : 'data-i18n';
+          if (k && sw[k]) n.setAttribute(attr, sw[k]);
+        });
+        if (window.i18n && window.i18n.applyToDOM) window.i18n.applyToDOM(document);
+      });
+    } catch(e) {}
+  })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- standalone 下 iOS 状态栏取 theme-color；2026-11-05 方案 A 全站统一冷纸底 -->
+  <meta name="theme-color" content="#F4F5F9">
+  <!-- md-theme:early（防 FOUC）：必须在 theme-color 之后、所有 CSS 之前 -->
+  <script>(function(){try{var t=localStorage.getItem('md-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#12131F');}}catch(e){}})();(function(){try{var sup=["en","zh","ja","es","fr","de"],cands=[];try{var q=new URLSearchParams(window.location.search).get("lang");if(q)cands.push(q);}catch(e){}try{var m=window.location.pathname.match(/^\/(zh|en|ja|es|fr|de)(\/|$)/);if(m)cands.push(m[1]);}catch(e){}try{var s=localStorage.getItem("memoryduel_lang");if(s)cands.push(s);var g=localStorage.getItem("lang");if(g)cands.push(g);}catch(e){}try{var n=(navigator.language||navigator.userLanguage||"").slice(0,2).toLowerCase();if(n)cands.push(n);}catch(e){}var lang="en";for(var i=0;i<cands.length;i++){var c=String(cands[i]).slice(0,2).toLowerCase();if(sup.indexOf(c)>=0){lang=c;break;}}if(lang==="zh"||lang==="ja")return;var urls=["/fonts/sora-latin.woff2","/fonts/space-grotesk-latin-700.woff2"];for(var j=0;j<urls.length;j++){var l=document.createElement("link");l.setAttribute("rel","preload");l.setAttribute("as","font");l.setAttribute("type","font/woff2");l.setAttribute("href",urls[j]);l.setAttribute("crossorigin","");document.head.appendChild(l);}}catch(e){}})();</script>
+  <title data-i18n-title="train.title">Knowledge Battle · 10 Questions, 15 Seconds Each · RecallDuel</title>
+  <meta name="description" data-i18n="train.meta_desc" content="RecallDuel Knowledge Battle — a free 1v1 trivia duel: ten questions, 15 seconds each, against an AI rival or a friend via room code. Answer fast to score. No login, no ads.">
+  <meta name="keywords" content="Knowledge Battle,Knowledge Duel,AI Battle,trivia,quiz,general knowledge">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+
+  <!-- SEO: Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RecallDuel" />
+  <meta property="og:title" data-i18n="train.og_title" content="🧠 RecallDuel · AI Battle" />
+  <meta property="og:description" data-i18n="train.og_desc" content="Ten questions, 15 seconds each, against an AI rival. Answer fast and score by speed. Free to play, no login, no ads." />
+  <meta property="og:url" content="https://www.recallduel.com/train" />
+  <meta property="og:image" content="https://www.recallduel.com/og-default.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="632" />
+  <meta property="og:image:alt" data-i18n="train.og_image_alt" content="RecallDuel AI Battle" />
+
+  <!-- SEO: Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" data-i18n="train.twitter_title" content="🧠 RecallDuel · AI Battle" />
+  <meta name="twitter:description" data-i18n="train.twitter_desc" content="Ten questions, 15 seconds each, against an AI rival · Free, no login, no ads" />
+  <meta name="twitter:image" content="https://www.recallduel.com/og-default.jpg" />
+
+  <!-- SEO: Canonical -->
+  <link rel="canonical" href="https://www.recallduel.com/train" />
+  <link rel="alternate" hreflang="en" href="https://www.recallduel.com/train">
+  <link rel="alternate" hreflang="de" href="https://www.recallduel.com/de/train">
+  <link rel="alternate" hreflang="es" href="https://www.recallduel.com/es/train">
+  <link rel="alternate" hreflang="fr" href="https://www.recallduel.com/fr/train">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.recallduel.com/zh/train">
+  <link rel="alternate" hreflang="ja" href="https://www.recallduel.com/ja/train">
+  <link rel="alternate" hreflang="x-default" href="https://www.recallduel.com/train">
+
+  
+  
+
+    <style>
+  /* ═══════════════════════════════════════════════════════════════
+     RecallDuel 对战页 · 重设计皮肤（redesign-package 落地版）
+     ---------------------------------------------------------------
+     真源依据：design/memoryduel-game.html（重设计交付包）
+     落地约束（README §4）：CSP font-src 'self' → 字体走 tokens.css 自托管
+       （Space Grotesk 400/700 · Sora 400/700 可变 · JetBrains Mono 500/700）；
+       VS 语言：你方靛蓝 #4F46E5 / 对手珊瑚 #FF6B5C / 点睛琥珀 var(--md-ember)（只用于计时/得分/胜利）。
+     红线：JS 对战引擎（battle IIFE）一行未动，所有 id/class 契约保留。
+     ═══════════════════════════════════════════════════════════════ */
+  /* Sora（正文）— 对齐知识对决大厅；可变单文件，font-weight 轴取用 */
+  @font-face{font-family:'Sora';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/sora-latin.woff2') format('woff2')}
+  @font-face{font-family:'Sora';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/sora-latin.woff2') format('woff2')}
+  :root{
+    /* 中性色跟随 tokens.css（<link> 后加载）：暗色自动翻亮，并修复此前暗色下文字不翻的 bug */
+    --paper:var(--bg);
+    --card:var(--surface);
+    --ink:var(--text);
+    --mute:var(--text-muted);
+    --line:var(--border);
+    /* VS 语言：你方靛蓝 / 对手珊瑚 / 点睛金 —— 与知识对决大厅一致 */
+    --indigo:#4F46E5; --indigo-deep:#4338CA; --indigo-soft:rgba(79,70,229,.10);
+    --rival:#FF6B5C; --rival-deep:#E2493B; --rival-ink:#4338ca; --rival-soft:rgba(255,107,92,.10);
+    --gold:var(--md-ember); --gold-soft:var(--md-ember-soft);
+    --green:#22C55E; --red:#DC2626;
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --ui:'Sora',system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --rd:var(--md-r-card);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  :focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
+
+  /* ===== 对战舞台：冷靛蓝纸 + 网格（2026-11-04 与首页/大厅统一） ===== */
+  /* [2026-10-09 沉浸增强] safe-area + 动态视口高度：避免刘海/灵动岛/Home Indicator
+     遮挡内容；min-height:100dvh（带 100vh 回退）让移动端工具栏收起后仍占满屏。 */
+  .battle-stage{
+    position:fixed; inset:0; z-index:1000; display:none;
+    /* 画布不再走 tokens.css 的 --bg（#FAF6F1 暖纸）；显式冷底 + Sora，
+       与首页 Arena / 知识对决大厅的视觉语言一致。只动 style 层。 */
+    background-color:#F4F5F9;
+    font-family:var(--ui);
+    background-image:
+      radial-gradient(circle at 16% 12%,rgba(79,70,229,.07) 0,transparent 42%),
+      radial-gradient(circle at 86% 80%,rgba(99,102,241,.05) 0,transparent 40%),
+      linear-gradient(rgba(27,26,46,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(27,26,46,.04) 1px,transparent 1px);
+    background-size:100% 100%,100% 100%,32px 32px,32px 32px;
+    background-attachment:fixed;
+    overflow-y:auto; -webkit-font-smoothing:antialiased; color:var(--ink);
+    /* 安全区：左右/底部留出，桌面端 env() 取 0 不占空间 */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .battle-stage.active{display:flex; flex-direction:column; align-items:center; min-height:100vh; min-height:100dvh}
+
+  /* 顶栏：返回 / 模式 / 回合 / 计时 */
+  .battle-top{
+    position:sticky; top:0; width:100%; max-width:720px;
+    display:flex; align-items:center; gap:12px;
+    /* [2026-10-09 沉浸增强] 顶部安全区：贴着刘海/灵动岛下沿，不进内容 */
+    padding:calc(12px + env(safe-area-inset-top)) 18px 12px;
+    background:rgba(255,255,255,.80); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); z-index:2;
+  }
+  .battle-back{font-size:24px; font-weight:700; color:var(--mute); text-decoration:none; padding:2px 10px; border-radius:10px; line-height:1}
+  .battle-back:hover{color:var(--indigo-deep); background:var(--indigo-soft)}
+  .battle-pill{font-weight:700; font-size:13px; background:var(--indigo-soft); color:var(--indigo-deep); padding:6px 13px; border-radius:999px; border:1px solid rgba(79,70,229,.28); font-family:var(--disp); white-space:nowrap}
+  .battle-spacer{flex:1}
+  .battle-round{font-family:var(--mono); font-weight:700; font-size:13px; color:var(--mute); white-space:nowrap}
+  .battle-round b{color:var(--indigo-deep); font-size:15px}
+  /* 末题双倍徽章（P0-2）：只在第 10 题出现，用脉冲描边抢注意力，
+     让玩家临到最后一题就知道「这题值两倍」 */
+  .battle-final{
+    display:none; font-family:var(--mono); font-weight:800; font-size:11px;
+    letter-spacing:.06em; color:#fff; padding:5px 10px; border-radius:999px;
+    white-space:nowrap; background:linear-gradient(135deg,var(--gold),var(--red));
+    animation:finalPulse 1.5s ease-out infinite;
+  }
+  .battle-final.on{display:inline-block}
+  @keyframes finalPulse{
+    0%   {box-shadow:0 0 0 0 rgba(239,68,68,.55)}
+    70%  {box-shadow:0 0 0 9px rgba(239,68,68,0)}
+    100% {box-shadow:0 0 0 0 rgba(239,68,68,0)}
+  }
+  @media (prefers-reduced-motion: reduce){ .battle-final{animation:none} }
+  .battle-timer{display:flex; align-items:center; gap:9px}
+  .battle-timer .timer-val{font-family:var(--mono); font-weight:700; font-size:14px; color:var(--indigo-deep); min-width:26px; text-align:right}
+  .battle-timer .timer-bar{width:84px; height:8px; border-radius:999px; background:var(--line); overflow:hidden}
+  .battle-timer .timer-fill{display:block; height:100%; width:100%; background:var(--gold); transition:width .2s linear}
+  .battle-timer .timer-fill.warn{background:var(--red)}
+
+  /* 主卡 */
+  .battle-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--rd);
+    box-shadow:var(--md-shadow-card);
+    max-width:720px; width:100%; padding:24px; margin:20px auto 40px;
+  }
+
+  /* 记分板 */
+  .battle-scores{display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; margin-bottom:18px}
+  .score-card{display:flex; align-items:center; gap:11px; background:rgba(27,26,46,.04); border:1px solid var(--line); border-radius:16px; padding:12px 14px}
+  .score-card.you{background:var(--indigo-soft); border-color:rgba(79,70,229,.32)}
+  .score-card.bot{background:var(--rival-soft); border-color:rgba(255,107,92,.32)}
+  .score-card.bot{flex-direction:row-reverse; text-align:right}
+  .score-card .av{width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff; font-size:16px; font-family:var(--disp); flex:none}
+  .score-card .av.you{background:var(--indigo)}
+  .score-card .av.ai{background:rgba(56,189,248,.14); color:#7DD3FC; font-size:20px; border:1px solid rgba(56,189,248,.38)}
+  .score-card .av.ai svg{width:22px; height:22px; display:block}
+  .bot-think-dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:#38BDF8; margin-right:8px; vertical-align:middle}
+  .score-meta{min-width:0}
+  .score-name{font-size:13px; color:var(--mute); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .score-val{font-family:var(--mono); font-weight:700; font-size:24px; color:var(--ink); line-height:1.1}
+  .vs-badge{position:relative; background:var(--md-brand); color:var(--md-on-brand); padding:9px 15px; border-radius:999px; font-size:13px; font-weight:700; font-family:var(--md-disp)}
+  .vs-badge .sp{position:absolute; width:6px; height:6px; border-radius:50%; background:var(--md-ember); box-shadow:0 0 8px 2px var(--md-ember-soft)}
+  .vs-badge .sp.s1{left:-8px; top:-5px}
+  .vs-badge .sp.s2{right:-9px; bottom:-4px; animation-delay:.3s}
+
+  /* 题干 */
+  .battle-question{font-family:var(--disp); font-weight:700; font-size:clamp(19px,3.2vw,26px); line-height:1.22; letter-spacing:-.01em; margin:6px 0 20px; min-height:54px}
+
+  /* 选项 */
+  .battle-options{display:grid; grid-template-columns:1fr 1fr; gap:11px}
+  .battle-opt{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    border:2px solid var(--line); background:var(--card); border-radius:14px;
+    padding:14px 16px; font-size:15px; font-weight:600; color:var(--ink); cursor:pointer;
+    font-family:var(--ui); transition:transform .1s,border-color .1s,background .1s;
+  }
+  .battle-opt:hover:not(:disabled){transform:translateY(-1px); border-color:var(--indigo); background:var(--indigo-soft)}
+  .battle-opt:disabled{cursor:default; opacity:.92}
+  .battle-opt .opt-letter{width:28px; height:28px; border-radius:50%; background:var(--indigo-soft); color:var(--indigo-deep); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; font-family:var(--mono); flex:none}
+  .battle-opt.correct{border-color:var(--green); background:rgba(34,197,94,.14)}
+  .battle-opt.correct .opt-letter{background:var(--green); color:#fff}
+  .battle-opt.wrong{border-color:var(--red); background:rgba(220,38,38,.08)}
+  .battle-opt.wrong .opt-letter{background:var(--red); color:#fff}
+  /* 2026-11-04 服务端权威对决：逐题不泄题，只标「你的选择 / 对手选择」 */
+  .battle-opt.picked{border-color:var(--indigo); background:var(--indigo-soft)}
+  .battle-opt.bot-pick{border:1.5px dashed rgba(56,189,248,.85); background:rgba(14,165,233,.10); box-shadow:none}
+  .bot-pick-tag{position:absolute; top:-8px; right:10px; z-index:2; display:inline-flex; align-items:center; font:800 10px/1 var(--mono, monospace); letter-spacing:.05em; color:#7DD3FC; background:#0B2B40; border:1px dashed rgba(56,189,248,.75); border-radius:6px; padding:4px 6px; pointer-events:none}
+  .battle-opt.hint-excluded{opacity:.38; text-decoration:line-through}
+  .battle-hint{min-height:44px; background:transparent; color:var(--indigo-deep); border:1px solid var(--indigo); border-radius:12px; font-size:13px; padding:6px 14px}
+  .battle-hint:focus-visible{outline:3px solid var(--indigo); outline-offset:2px}
+  .battle-hint-copy{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; line-height:1.15}
+  .battle-hint-main{font-weight:700}
+  .battle-hint-sub{font-size:10.5px; font-weight:600; opacity:.85}
+  .battle-hint:disabled{opacity:.45; cursor:default}
+  .battle-result .res-meta{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:12px 0}
+  .battle-result .res-chip{background:var(--indigo-soft); color:var(--indigo-deep); border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700}
+  /* P0-2：完局复盘四要素（题干 / 你的答案 / 正确答案 / 解析），默认展开 */
+  .battle-result .res-review{text-align:left; margin:18px auto 0; max-width:680px; max-height:440px; overflow:auto; font-size:13px}
+  .battle-result .res-review summary{cursor:pointer; color:var(--indigo-deep); font-weight:700; padding:4px 0}
+  .battle-result .rv-list{list-style:none; margin:8px 0 0; padding:0}
+  .battle-result .rv-item{padding:11px 12px; border:1px solid var(--line); border-radius:12px; margin-bottom:9px; color:var(--ink); background:var(--card)}
+  .battle-result .rv-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:var(--mute); margin-bottom:6px}
+  .battle-result .rv-no{font-family:var(--mono); font-weight:700}
+  .battle-result .rv-badge{font-weight:700; padding:1px 7px; border-radius:999px}
+  .battle-result .rv-badge.ok{color:var(--green); background:rgba(34,197,94,.12)}
+  .battle-result .rv-badge.bad{color:var(--red); background:rgba(220,38,38,.10)}
+  .battle-result .rv-pts{margin-left:auto}
+  .battle-result .rv-q{font-weight:700; line-height:1.45; margin-bottom:6px; color:var(--ink)}
+  .battle-result .rv-row{font-size:12.5px; line-height:1.5; color:var(--mute); word-break:break-word}
+  .battle-result .rv-row b{font-weight:700; color:var(--ink)}
+  .battle-result .rv-row.is-bad b{color:var(--red)}
+  .battle-result .rv-row.rv-ans b{color:var(--green)}
+  .battle-result .rv-ex{margin-top:6px; padding-top:6px; border-top:1px dashed var(--line); font-size:12.5px; line-height:1.6; color:var(--mute)}
+  .battle-result .res-share-note{margin:8px auto 0; max-width:680px; font-size:12.5px; color:var(--indigo-deep); text-align:center; min-height:18px}
+
+  /* P0-2：战绩卡预览弹窗（复用 /shared/share-card.js） */
+  .battle-result [hidden]{display:none!important}
+  .res-card-modal{position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; padding:16px}
+  .res-card-modal[hidden]{display:none}
+  .res-card-modal .rcm-backdrop{position:absolute; inset:0; background:rgba(15,23,42,.68)}
+  .res-card-modal .rcm-box{position:relative; z-index:1; background:var(--card); color:var(--ink); border-radius:16px; padding:18px; max-width:640px; width:100%; box-shadow:var(--md-shadow-card)}
+  .res-card-modal .rcm-img{display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--line)}
+  .res-card-modal .rcm-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px}
+
+  /* 解释 / 思考 / 操作 */
+  .battle-explain{margin-top:14px; padding:12px 14px; background:var(--indigo-soft); border-radius:12px; font-size:13px; color:var(--mute); line-height:1.5; display:none}
+  .battle-explain.show{display:block}
+  .battle-explain b{color:var(--indigo-deep)}
+  /* 2026-11-23 逐题揭晓：对错色条 + 解释正文 */
+  .battle-explain b.ex-ok{color:var(--green)}
+  .battle-explain b.ex-bad{color:var(--red)}
+  .battle-explain .ex-text{margin-top:6px; color:var(--text-strong); font-size:13.5px; line-height:1.6}
+  /* 末题倍率标记：跟在「答对」后面，强调这是双倍题 */
+  .battle-explain .ex-x2{font-style:normal; font-weight:800; font-size:11px; letter-spacing:.04em;
+    color:#fff; background:var(--red); padding:1px 6px; border-radius:999px; margin-left:4px; vertical-align:1px}
+  /* P1-10：连击倍率用橙色，和末题的红色 ×2 区分开 */
+  .battle-explain .ex-streak, .res-review .ex-streak{font-style:normal; font-weight:800; font-size:11px;
+    letter-spacing:.04em; color:#fff; background:#4f46e5; padding:1px 6px;
+    border-radius:999px; margin-left:4px; vertical-align:1px; white-space:nowrap}
+  /* 连对 3 题起的飘火提示：固定在中上部，不挡答题区，pointer-events:none */
+  .streak-toast{position:fixed; left:50%; top:22%; transform:translateX(-50%);
+    z-index:60; pointer-events:none; padding:10px 18px; border-radius:999px;
+    background:linear-gradient(135deg,#4f46e5,#DC2626); color:#fff;
+    font-size:15px; font-weight:800; letter-spacing:.02em;
+    box-shadow:0 8px 24px rgba(220,38,38,.32);
+    animation:streak-pop 1.4s ease-out forwards}
+  @keyframes streak-pop{
+    0%{opacity:0; transform:translate(-50%,14px) scale(.86)}
+    18%{opacity:1; transform:translate(-50%,0) scale(1.06)}
+    32%{transform:translate(-50%,0) scale(1)}
+    75%{opacity:1}
+    100%{opacity:0; transform:translate(-50%,-18px) scale(.98)}
+  }
+  html[data-theme="dark"] .streak-toast{box-shadow:0 8px 28px rgba(0,0,0,.5)}
+  .battle-bot-thinking{text-align:center; padding:12px; color:var(--mute); font-size:13px; font-style:italic}
+  .battle-actions{display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap}
+
+  /* 结算（JS 注入：.battle-result .win/.lose/.draw） */
+  .battle-result{text-align:center; padding:8px 4px}
+  .battle-result h2{font-family:var(--disp); font-weight:700; font-size:30px; margin-bottom:10px}
+  .battle-result.win h2{color:var(--green)}
+  .battle-result.lose h2{color:var(--red)}
+  .battle-result.draw h2{color:var(--mute)}
+  .battle-result .score-big{font-family:var(--mono); font-weight:900; font-size:48px; color:var(--text-strong); margin:14px 0}
+  .battle-result p{color:var(--mute); font-size:14px; margin-top:6px}
+
+  /* 按钮（与首页一致：.btn=实心琥珀主按钮，.btn.ghost=描边次按钮） */
+  /* 主按钮与首页 / 大厅同一套 token：亮色 #4F46E5+白字 6.29:1，
+     暗色 #818CF8+深字 6.28:1，两态均 ≥ WCAG AA */
+  .btn{border:0; font-family:var(--md-ui); font-weight:700; cursor:pointer; border-radius:var(--md-r-btn); font-size:15px; padding:12px 20px; min-height:44px; transition:transform .12s,background .12s; display:inline-flex; align-items:center; gap:8px; justify-content:center; background:var(--md-brand); color:var(--md-on-brand)}
+  .btn:hover{background:var(--md-brand-strong); color:var(--md-on-brand); transform:translateY(-1px)}
+  .btn.ghost,.btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
+  .btn.ghost:hover,.btn-ghost:hover{background:transparent; border-color:var(--indigo); color:var(--indigo-deep); transform:none}
+
+  @media(max-width:560px){
+    /* [2026-10-09 沉浸增强] 移动端顶栏同样保留安全区上沿 */
+    .battle-top{padding:calc(10px + env(safe-area-inset-top)) 14px 10px; gap:8px}
+    .battle-round{font-size:12px}
+    /* 卡片撑满：移动端去掉左右留白，贴齐安全区（stage 已留 safe-area） */
+    .battle-card{padding:18px 16px; margin:14px auto 24px; max-width:none}
+    .battle-options{grid-template-columns:1fr}
+    .battle-question{font-size:19px}
+    .score-val{font-size:20px}
+    .score-card{padding:10px}
+    .score-card .av{width:36px; height:36px; font-size:13px}
+    .score-card .av.ai{font-size:16px}
+  }
+  /* ── 入场编排（stage 显示时触发一次）+ VS 火花呼吸；尊重 reduced-motion ── */
+  @media(prefers-reduced-motion:no-preference){
+    .battle-stage.active .score-card.you{animation:md-in-l .4s cubic-bezier(.2,.8,.3,1) both}
+    .battle-stage.active .score-card.bot{animation:md-in-r .4s cubic-bezier(.2,.8,.3,1) both}
+    .battle-stage.active .vs-badge{animation:md-vs-pop .45s cubic-bezier(.2,1.4,.4,1) both .15s}
+    .vs-badge .sp{animation:md-spark 2.2s ease-in-out infinite}
+    @keyframes md-in-l{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+    @keyframes md-in-r{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+    @keyframes md-vs-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+    @keyframes md-spark{0%,100%{opacity:.35;transform:scale(.6)}45%{opacity:1;transform:scale(1.15)}}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.battle-timer .timer-fill{transition:none!important}}
+
+  /* ── 暗色：VS 变量翻暗 + 背景/顶栏/卡片阴影适配（中性色由 tokens.css 暗块接管）── */
+  html[data-theme="dark"]{
+    --indigo-soft:rgba(99,102,241,.16);
+    --rival-soft:rgba(255,107,92,.16);
+    --rival-ink:#FF8A7E;
+    --gold-soft:var(--md-ember-soft);
+  }
+  html[data-theme="dark"] .battle-stage{
+    background-color:#12131F;
+    background-image:
+      radial-gradient(circle at 16% 12%,rgba(99,102,241,.10) 0,transparent 42%),
+      radial-gradient(circle at 86% 80%,rgba(129,140,248,.08) 0,transparent 40%),
+      linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  }
+  html[data-theme="dark"] .battle-top{background:rgba(15,23,42,.82)}
+  html[data-theme="dark"] .battle-card{box-shadow:var(--md-shadow-card)}
+  html[data-theme="dark"] .score-card.you{background:var(--indigo-soft)}
+  html[data-theme="dark"] .score-card.bot{background:var(--rival-soft)}
+  html[data-theme="dark"] .battle-result .score-big{color:var(--text)}
+  /* P0 SEO/a11y：页面唯一 H1 仅供读屏与爬虫，不干扰全屏对战舞台 */
+  .md-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+  <link rel="stylesheet" href="/shared/tokens.css?v=v3">
+  <link rel="stylesheet" href="/css/shared/brand-ds2.css?v=ds2-23">
+  <style>
+  /* 2026-11-04 P1-4：390px 视口实测 scrollWidth=399（9px 横向滚动）。
+     越界元素是 identity.js 注入到 .sh-me 的 .idt-bar（宽 167px，left 419），
+     把整条 .sh-in 撑破。窄屏隐藏身份条并收紧间距，身份功能仍可在桌面使用。 */
+  @media (max-width: 640px){
+    html[data-site="memory"] #site-header .sh-me{display:none!important}
+    html[data-site="memory"] #site-header .sh-in{gap:8px}
+    html[data-site="memory"] #site-header .sh-actions{gap:4px}
+    /* cookie 横幅改为 60px 单行条后仍会 fixed 遮挡底部，给对战区留出滚动余量 */
+    html[data-site="memory"] body:has(.duel-consent){padding-bottom:68px}
+  }
+  </style>
+  <link rel="stylesheet" href="/shared/align.css?v=1">
+  <link rel="manifest" href="/manifest.en.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="RecallDuel">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="/splash-750x1334.png">
+<script src="/js/sw-register.js" defer></script>
+<!-- analytics-bootstrap (Phase0) -->
+<link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
+<link rel="stylesheet" href="/css/consent-md.css?v=md1">
+  <link rel="stylesheet" href="/shared/ui-kit.css?v=v1">
+  <link rel="stylesheet" href="/css/shared/md-skin.css?v=v3">
+  <link rel="stylesheet" href="/css/arena-train.css?v=t7-1">
+  <style>
+  /* P1-4：键盘快捷键角标与 ? 帮助弹层 */
+  .battle-opt .opt-num{order:2;margin-left:auto;flex:none;font:700 12px var(--mono);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 7px;line-height:1.2;background:transparent}
+  .kbd-help-btn{flex:none;width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--indigo-deep);font-weight:700;font-size:16px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .kbd-help-btn:hover{border-color:var(--indigo);background:var(--indigo-soft)}
+  .kbd-help-btn:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+  .kbd-help-modal{position:fixed;inset:0;z-index:2200;display:flex;align-items:center;justify-content:center;padding:20px}
+  .kbd-help-modal[hidden]{display:none!important}
+  .kbd-help-backdrop{position:absolute;inset:0;background:rgba(18,19,31,.55)}
+  .kbd-help-box{position:relative;width:100%;max-width:480px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 24px 64px rgba(15,23,42,.28)}
+  .kbd-help-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .kbd-help-head h2{margin:0;font-size:20px;font-weight:700;color:var(--ink)}
+  .kbd-help-close{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+  .kbd-help-close:hover{border-color:var(--indigo);color:var(--indigo-deep)}
+  .kbd-help-close:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+  .kbd-help-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .kbd-help-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--ink);padding:9px 0;border-bottom:1px solid var(--line)}
+  .kbd-help-list li:last-child{border-bottom:none}
+  .kbd-help-list li>span:last-child{text-align:right;color:var(--ink)}
+  .kbd-keys{flex:none;white-space:nowrap;font-size:12px;color:var(--ink)}
+  .kbd-keys em{font-style:normal;margin:0 2px;color:var(--ink)}
+  .kbd-keys kbd{display:inline-block;min-width:26px;padding:3px 7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:700 12px var(--mono);text-align:center;box-shadow:0 1px 0 var(--line)}
+  .kbd-help-foot{margin:12px 0 0;font-size:12px;line-height:1.5;color:#5B6079}
+  html[data-theme="dark"] .kbd-help-foot{color:var(--ink)}
+  /* P1-4 对局/复盘对错徽标对比度：--green(#22C55E) 在浅底仅 ~2.2:1，--red(#DC2626) 在浅靛/浅红底 <4.5；分主题用深/浅字保证 >=5:1 */
+  .battle-explain b.ex-ok{color:#166534}
+  .battle-explain b.ex-bad{color:#B91C1C}
+  .battle-result .rv-badge.ok{color:#166534}
+  .battle-result .rv-badge.bad{color:#B91C1C}
+  .battle-result .rv-row.is-bad b{color:#B91C1C}
+  .battle-result .rv-row.rv-ans b{color:#166534}
+  .battle-result.win h2{color:#166534}
+  .battle-result.lose h2{color:#B91C1C}
+  html[data-theme="dark"] .battle-explain b.ex-ok,html[data-theme="dark"] .battle-result .rv-badge.ok,html[data-theme="dark"] .battle-result .rv-row.rv-ans b,html[data-theme="dark"] .battle-result.win h2{color:#4ADE80}
+  html[data-theme="dark"] .battle-explain b.ex-bad,html[data-theme="dark"] .battle-result .rv-badge.bad,html[data-theme="dark"] .battle-result .rv-row.is-bad b,html[data-theme="dark"] .battle-result.lose h2{color:#F87171}
+  html[data-theme="dark"] .battle-result .res-chip,html[data-theme="dark"] .battle-result .res-review summary{color:#A5B4FC}
+</style>
+  <style>
+  /* E5-02 横屏紧凑舞台（844x390 / 640x360 等矮横屏）：#battleCard 左右两栏（左题干 >=14px、右 2x2 选项），不新增 arena-train.css 的 !important */
+  @media (max-height: 520px) and (orientation: landscape) {
+    body.md-arena-on #battleStage .battle-top{margin:4px auto 0;width:calc(100% - 16px);padding:3px 10px;border-radius:14px;top:4px;gap:6px}
+    body.md-arena-on #battleStage .battle-top .battle-back,
+    body.md-arena-on #battleStage .battle-top #kbdHelpBtn,
+    body.md-arena-on #battleStage .battle-top #arenaSfxBtn,
+    body.md-arena-on #battleStage .battle-top #arenaMoreBtn{width:40px;height:40px;min-height:40px}
+    body.md-arena-on #arenaHintSlot.arena-hint-slot{height:44px !important;min-height:44px;margin:2px 0 0;padding:0 8px;justify-content:flex-end}
+    body.md-arena-on #arenaHintSlot .battle-hint{min-height:40px;height:40px;padding:6px 14px}
+    body.md-arena-on #battleCard.battle-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:10px;row-gap:4px;align-items:start;width:calc(100% - 16px);max-width:none;margin:4px auto 8px;padding:8px 10px;border-radius:16px}
+    body.md-arena-on #battleCard .battle-scores{grid-column:1;grid-row:1;margin:0;gap:6px}
+    body.md-arena-on #battleCard .battle-scores .score-card{padding:4px 8px;gap:4px}
+    body.md-arena-on #battleCard .battle-scores .av{width:22px;height:22px;font-size:12px}
+    body.md-arena-on #battleCard .battle-scores .score-val{font-size:15px}
+    body.md-arena-on #battleQuestion.battle-question{grid-column:1;grid-row:2;height:auto;min-height:0;max-height:60px;margin:0;font-size:15px;line-height:1.25}
+    body.md-arena-on #battleCard #battleBotThinking.battle-bot-thinking{grid-column:1;grid-row:3;height:20px;min-height:20px;padding:2px 4px;font-size:11px;line-height:1.2}
+    body.md-arena-on #battleOptions.battle-options{grid-column:2;grid-row:1 / span 3;gap:6px;align-self:start}
+    body.md-arena-on #battleOptions .battle-opt{height:48px;min-height:48px;padding:4px 8px;border-radius:12px;font-size:13px;gap:6px}
+    body.md-arena-on #battleCard #battleExplain{grid-column:1 / -1;grid-row:4;margin:0}
+    body.md-arena-on #battleCard #battleActions{grid-column:1 / -1;grid-row:5;margin:0}
+  }
+  </style>
+</head>
+<body>
+
+<div id="site-header" style="min-height:69px"
+     data-brand-a="Memory" data-brand-b="Duel" data-mark="duel-brain"
+     data-nav='[{"label":"Home","href":"/","i18n":"nav.home"}]'
+     data-cta-label="Home" data-cta-href="/" data-cta-i18n="nav.home"></div>
+
+  <h1 class="md-sr-only" data-i18n="train.h1">Knowledge Battle — 10 Questions, 15 Seconds Each</h1>
+
+  <!-- Battle Stage (AI / Online duel) -->
+  <div class="battle-stage" id="battleStage">
+    <div class="battle-top">
+      <a class="battle-back" href="/" aria-label="Back to lobby" data-i18n-aria-label="train.back_aria">‹</a>
+      <span class="battle-pill" id="classroomPill" hidden data-i18n="md_teacher.classroom_pill">Classroom</span>
+      <span class="battle-pill" id="battleTitle"><span data-i18n="train.ai_battle">AI Battle</span></span>
+      <span class="battle-spacer"></span>
+      <button type="button" class="kbd-help-btn" id="kbdHelpBtn" aria-haspopup="dialog" aria-keyshortcuts="?"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M17 10h.01M7 14h10"/></svg></button>
+      <span class="battle-final" id="battleFinalBadge" data-i18n="train.final_badge">FINAL · 2×</span>
+      <span class="battle-round"><span data-i18n="train.round">Round</span> <b id="battleCur">1</b> / <span id="battleTotal">10</span></span>
+      <span class="battle-timer">
+        <span class="timer-val" id="battleTimerVal">15</span>
+        <span class="timer-bar"><i class="timer-fill" id="battleTimerFill"></i></span>
+      </span>
+    </div>
+    <!-- T7：提示按钮专用宿主，位于 #battleCard 外（重开 innerHTML 还原不销毁），远离 2×2 选项防误触 -->
+    <div class="arena-hint-slot" id="arenaHintSlot" hidden></div>
+    <div class="battle-card is-skeleton" id="battleCard" aria-busy="true">
+      <div class="battle-scores">
+        <div class="score-card you">
+          <span class="av you">Y</span>
+          <div class="score-meta">
+            <div class="score-name" id="battleYouName" data-i18n="mm_train_4">You</div>
+            <div class="score-val" id="battleYouScore">0</div>
+          </div>
+        </div>
+        <div class="vs-badge">VS<span class="sp s1"></span><span class="sp s2"></span></div>
+        <div class="score-card bot">
+          <div class="score-meta">
+            <div class="score-name" id="battleBotName">AI</div>
+            <div class="score-val" id="battleBotScore">0</div>
+          </div>
+          <span class="av ai" aria-hidden="true"><svg class="ai-avatar-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3.5"/><path d="M12 7V3.5M9 3.5h6M8.5 13h.01M15.5 13h.01M9.5 16.5h5"/></svg></span>
+        </div>
+      </div>
+      <div class="battle-question" id="battleQuestion"><span class="sk-qline"></span><span class="sk-qline"></span><span class="sk-qline sk-w60"></span></div>
+      <div class="battle-options" id="battleOptions"><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">1</kbd><span class="sk-opt-text"></span></button><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">2</kbd><span class="sk-opt-text"></span></button><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">3</kbd><span class="sk-opt-text"></span></button><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">4</kbd><span class="sk-opt-text"></span></button></div>
+      <div class="battle-explain" id="battleExplain" role="status" aria-live="polite"></div>
+      <div class="battle-bot-thinking" id="battleBotThinking"><span class="bot-think-dot" aria-hidden="true"></span><span class="bot-think-label" id="battleBotThinkingText">Bot is thinking…</span></div>
+      <div class="battle-actions" id="battleActions"></div>
+    </div>
+  </div>
+
+<!-- Shared JS (load order: i18n -> quiz-data -> battle engine) -->
+<script src="/i18n/i18n.js?v=84" defer></script>
+<!-- P0-1：主 AI 开局走服务端权威 /duel/start，本地降级只按需 fetchBundle 单分类；禁止后台预取 12 分类全量题库 -->
+<script>window.MD_QUIZ_LAZY = true;(function(){var urls=["/shared/analytics.js?v=ph0-2","/js/toast.js?v=p3","/shared/sso-bridge.js?v=1","/js/md-handoff.js"];function run(){for(var i=0;i<urls.length;i++){(function(u){var s=document.createElement("script");s.src=u;s.defer=true;document.body.appendChild(s);})(urls[i]);}}if(document.readyState==="complete"){setTimeout(run,0);}else{window.addEventListener("load",function(){setTimeout(run,0);},{once:true});}})();</script>
+<script src="/assets/quiz-data.v9.js" defer></script>
+<!-- P1-9 分品类段位：与大厅页 / /battle/ 共用同一份实现（/js/category-tiers.mjs）。
+     module 天然 defer，本页内联引擎只在结算时才读 window.CategoryTiers，
+     时序上永远够；被拦/离线时 flushTiers() 直接静默跳过，不影响结算。 -->
+<script type="module" src="/js/category-tiers.mjs?v=1"></script>
+<script type="module" src="/js/duel-result.mjs?v=1"></script>
+
+<!-- Battle Engine: P1-1 模块化引擎（src/train/main.ts），构建期由 prepare-train-engine.mjs 注入带 hash 的 module script -->
+<!-- TRAIN_ENGINE_MODULE -->
+  <script src="/shared/site-header.js?v=ds2-13" defer></script>
+  <script src="/js/coins-bar.js?v=20260924" defer></script>
+<div id="lang-switcher"></div>
+<script src="/i18n/lang-switcher.js?v=40" defer></script>
+<!-- md-theme:module -->
+<script type="module" src="/shared/theme.js?v=1"></script>
+<script type="module" src="/js/funnel-track.mjs?v=1"></script>
+<script type="module" src="/js/home-funnel.mjs?v=2"></script>
+</body>
+</html>

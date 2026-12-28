@@ -1,0 +1,60 @@
+/* ============================================================
+ * RecallDuel site skin (2026-12-20 v3)
+ * ------------------------------------------------------------
+ * Shared tokens: /shared/tokens.css (v3, fe-shared truth)
+ * Shared components: /shared/ui-kit.css (v1, fe-shared truth)
+ * This file keeps RecallDuel-only material:
+ *   1) JetBrains Mono @font-face (mono is on-demand per site)
+ *   2) body paper texture (32px indigo grid + two soft glows)
+ *   3) .md-theme 44px theme toggle button
+ * Rule: do not redeclare brand/neutral token values here.
+ * ============================================================ */
+
+/* 1) mono font (on-demand) */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal; font-weight: 500; font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal; font-weight: 700; font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-700.woff2') format('woff2');
+}
+
+/* 2) paper texture */
+body {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(79, 70, 229, .045) 0, transparent 42%),
+    radial-gradient(circle at 84% 78%, rgba(99, 102, 241, .035) 0, transparent 40%),
+    linear-gradient(rgba(79, 70, 229, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 70, 229, .04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  background-attachment: fixed;
+}
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(129, 140, 248, .07) 0, transparent 42%),
+    radial-gradient(circle at 84% 78%, rgba(99, 102, 241, .05) 0, transparent 40%),
+    linear-gradient(rgba(129, 140, 248, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, .05) 1px, transparent 1px);
+}
+
+/* 3) theme toggle button (44px touch target) */
+.md-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  padding: 0;
+  border: 1px solid var(--border, #E3E6F0);
+  background: var(--surface, #FFFFFF);
+  color: var(--text, #1E1B39);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.md-theme:hover { border-color: var(--brand, #4F46E5); }
+.md-theme:focus-visible { outline: 2px solid var(--brand, #4F46E5); outline-offset: 2px; }

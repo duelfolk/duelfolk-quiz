@@ -1,0 +1,139 @@
+# 构建门禁（Phase 2.3，2026-10-06）
+#
+# 本仓库此前**完全没有 CI** —— tsc 与 vite build 只在我本机跑过，
+# 类型错误、构建失败可以直接推到 main 并自动上 Pages。
+# 后端 tri-sites 从建库起 CI 红了 120 次，本仓库连门禁都没有；
+# 两者一起说明「绿灯」在这里从来没有被真正验证过。
+#
+# 本 workflow 只做一件事：`pnpm build`。四个仓库的 build 脚本都是
+#   tsc --noEmit && vite build && <copy-legacy / filter-sitemap>
+# 所以这一条命令就同时覆盖了类型检查与生产构建，不需要额外的 typecheck 步骤。
+#
+# 注意：本 workflow 不部署 —— Pages 由 push main 自动部署。
+# 它的价值是**在部署之前**把类型/构建错误挡住，避免坏包上线路。
+
+name: build-gate
+
+on:
+  # 手动触发兜底：2026-10-21 发现经 GitHub Git Data API 推送的 commit 不触发
+  # Actions（git push 正常触发），网络只通 API 时用它手动跑门禁。
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'index.html'
+      - 'games/**'
+      - 'battle.html'
+      - 'tests/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'vite.config.ts'
+      - 'tsconfig.json'
+      - '.github/workflows/build-gate.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'index.html'
+      - 'games/**'
+      - 'battle.html'
+      - 'tests/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'vite.config.ts'
+      - 'tsconfig.json'
+      - '.github/workflows/build-gate.yml'
+
+# 同一分支的新 push 直接取消在跑的旧构建，省 CI 配额
+concurrency:
+  group: build-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # 版本从 package.json 的 packageManager 字段读取（四个仓库都是 pnpm@10.11.1）
+      - uses: pnpm/action-setup@v4
+
+      # engines 声明 ">=20.0.0 <23"，故固定 22
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # shared 契约漂移门禁（2026-10-22，收敛阶段4）：public/shared/ 里的跨站
+      # 契约文件必须与 eyetoolkit/fe-shared 真相源逐字节一致。直接改本站契约
+      # 文件会在此被拦——正确流程是 fe-shared 改 → npm run sync:shared → commit。
+      # 数据源 raw.githubusercontent.com（免鉴权，脚本内 3 次退避重试）。
+      - name: Shared contract sync check
+        run: pnpm sync:shared:check
+
+      # tsc --noEmit + vite build + 产物后处理，一步到位
+      - name: Type check + build
+        run: pnpm build
+
+      # E1-02：/battle 空态与入口收敛真实 Chromium 门禁（默认内置静态服务本地 dist、CDP 拦截 /api/md/*，不打生产；
+      # 浏览器路径自动探测 google-chrome-stable / chromium 及 CHROME_BIN / CHROMIUM_PATH）。
+      - name: Battle empty-state & entry browser gate (E1-02)
+        run: pnpm check:battle-e2e
+
+      # E0-03：真实 Chromium CDP 冷启动语言一致性 + CLS(<=0.1) + 核心热区(>=44px) 门禁。
+      # 脚本内置动态空闲端口静态服务 dist（避免固定 preview 端口冲突），自动探测
+      # CHROME_BIN / google-chrome-stable / chromium（ubuntu-latest 预装 Chrome）。
+      # 无论通过或失败均落盘 e2e-report.json，并由下一步上传 artifact。
+      - name: Arena cold-start browser gate (E0-03)
+        run: node scripts/check-arena-e2e.mjs --out=e2e-report.json
+
+      - name: Blur area budget browser gate (E3-02)
+        run: node scripts/check-blur-budget.mjs --out=blur-budget-report.json
+
+      - name: Upload e2e-report.json (E0-03)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: e2e-report.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload blur-budget-report.json (E3-02)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blur-budget-report
+          path: blur-budget-report.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Touch targets browser gate (E2-14)
+        run: node scripts/check-arena-e2e.mjs --check-touch-targets --out=touch-targets-report.json
+
+      - name: Font-scale & landscape stress gate (E5-02)
+        run: node scripts/check-arena-e2e.mjs --suite=font-scale-landscape --out=font-scale-landscape-report.json
+
+      - name: Event-level audio & haptics gate (E5-03)
+        run: node scripts/check-arena-feedback.mjs --site=md
+
+      - name: i18n chrome gate (E1-04)
+        run: node scripts/check-i18n-chrome.mjs
+
+      # 分层单测（E1-02 浏览器门禁走上方显式 CI step，不在此重复执行；不含 live 生产探针：已迁至 scripts/live-probe-battle-page.mjs，
+      # 登记于 LIVE_PROBE_EXCLUDE，仅本地手动 `pnpm probe:live:battle` 执行，直连线上会因网络抖动假红 CI；
+      # 红线 RULES-FE-G「假失败比真 bug 费时间」）
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Arena component contract gate (E4-07)
+        run: node scripts/check-arena-component-contract.mjs

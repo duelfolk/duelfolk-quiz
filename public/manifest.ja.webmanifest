@@ -1,0 +1,33 @@
+{
+  "name": "RecallDuel - 知識デュエルクイズ",
+  "short_name": "メモリデュエル",
+  "description": "10問×15秒の1v1知識デュエル。早く答えるほど高得点。AI対戦、デイリーチャレンジ、トピック別クイズ。ログイン不要・広告なし。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/?lang=ja",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F5F9",
+  "theme_color": "#F4F5F9",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
