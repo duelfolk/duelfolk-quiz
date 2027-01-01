@@ -44,13 +44,13 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://www.recallduel.com/sitemap.xml
-LLMs: https://www.recallduel.com/llms.txt
-LLMs-Full: https://www.recallduel.com/llms-full.txt
-AI: https://www.recallduel.com/ai.txt
+Sitemap: https://quiz.duelfolk.com/sitemap.xml
+LLMs: https://quiz.duelfolk.com/llms.txt
+LLMs-Full: https://quiz.duelfolk.com/llms-full.txt
+AI: https://quiz.duelfolk.com/ai.txt
 
 # /quiz/ 主题题库页（2026-11-28 新增，独立 sitemap，不动主 sitemap）
-Sitemap: https://www.recallduel.com/sitemap-quiz.xml
+Sitemap: https://quiz.duelfolk.com/sitemap-quiz.xml
 
 # /daily/ 每日挑战归档页（2026-12-24 新增，独立 sitemap，不动主 sitemap）
-Sitemap: https://www.recallduel.com/sitemap-daily.xml
+Sitemap: https://quiz.duelfolk.com/sitemap-daily.xml
