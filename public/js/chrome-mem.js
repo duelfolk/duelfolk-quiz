@@ -178,7 +178,7 @@
 
     aside.innerHTML = ''
       + '<button class="mc-collapse" id="mcCollapse" type="button" title="Collapse" aria-label="Collapse sidebar">«</button>'
-      + '<a class="mc-brand" href="/"><span class="mk"></span>Memory<b>Duel</b></a>'
+      + '<a class="mc-brand" href="https://duelfolk.com/"><span class="mk"></span>Memory<b>Duel</b></a>'
       + '<div class="mc-toprow">'
       + '  <a class="mc-play" href="/games/knowledge-duel/lobby/">' + t('play') + '</a>'
       + '  <button class="mc-theme" type="button" aria-label="Toggle theme">' + (isDark() ? '☀️' : '🌙') + '</button>'

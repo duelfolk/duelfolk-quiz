@@ -10,12 +10,12 @@ const LANGS = ['en', 'zh', 'ja', 'es', 'fr', 'de'];
 const TARGETS = ["board","math","memory"];
 const SOURCE = "recallduel.com";
 const ORIGINS = {
-  "board": "https://www.boardduel.com/",
-  "math": "https://www.numeriduel.com/",
-  "memory": "https://www.memoryduel.com/",
-  "recall": "https://www.recallduel.com/"
+  "board": "https://duelfolk.com/board/",
+  "math": "https://duelfolk.com/math/",
+  "memory": "https://duelfolk.com/memory/",
+  "recall": "https://duelfolk.com/quiz/"
 };
-const HOSTS = {"board":"www.boardduel.com","math":"www.numeriduel.com","memory":"www.memoryduel.com","recall":"www.recallduel.com"};
+const HOSTS = {"board":"duelfolk.com","math":"duelfolk.com","memory":"duelfolk.com","recall":"duelfolk.com"};
 
 function extractTag(html, tag, marker) {
   const markerIdx = html.indexOf(marker);
@@ -32,7 +32,7 @@ function extractTag(html, tag, marker) {
   throw new Error('unclosed tag ' + tag);
 }
 
-test('E5-01: homepage has inline SSR discovery strip with all three sister-site cards and full UTM/lang', () => {
+test('E5-01: homepage has inline SSR discovery strip with all three sister-site cards pointing to localized main-portal category hubs', () => {
   const html = read('index.html');
   const strip = extractTag(html, 'section', 'data-mx-strip');
   assert.equal((strip.match(/data-mx-link="/g) || []).length, 3);
@@ -43,10 +43,7 @@ test('E5-01: homepage has inline SSR discovery strip with all three sister-site 
     const u = new URL(href);
     assert.equal(u.origin + u.pathname, ORIGINS[tk]);
     assert.equal(u.hostname, HOSTS[tk]);
-    assert.equal(u.searchParams.get('utm_source'), SOURCE);
-    assert.equal(u.searchParams.get('utm_medium'), 'cross_site');
-    assert.equal(u.searchParams.get('utm_campaign'), 'arena_discovery');
-    assert.ok(u.searchParams.get('lang'));
+    assert.equal(u.search, '', 'clean category URL without query params');
     assert.ok(m[0].includes('rel="noopener"'));
   }
   assert.ok(strip.includes('data-i18n="brand.' + (TARGETS[0] === 'board' ? 'board' : TARGETS[0]) + '_desc"') || strip.includes('data-i18n="brand.'));
@@ -82,7 +79,7 @@ test('E5-01: all six-language copy keys exist in dict JSON without bumping dictV
   assert.ok(read('public/train.html').includes('arena-train.css?v=t7-1'), 'arena-train.css?v=t7-1 unchanged');
 });
 
-test('E5-01: shared link-sync script only rewrites lang query on a[data-mx-link] and never injects UI', () => {
+test('E5-01: shared link-sync script maps a[data-mx-link] to portal category hubs by language and never injects UI', () => {
   const js = read('public/js/matrix-discovery.js');
   assert.ok(!js.includes('createElement'));
   assert.ok(!js.includes('innerHTML'));

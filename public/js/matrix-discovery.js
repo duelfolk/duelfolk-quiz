@@ -1,7 +1,9 @@
-/* E5-01 cross-site matrix link language sync (links only; no popups, overlays or DOM injection) */
+/* E5-01 cross-site matrix link language sync: maps sister cards to localized DuelFolk portal category hubs */
 (function () {
   'use strict';
   var SUPPORTED = { en: 1, zh: 1, ja: 1, es: 1, fr: 1, de: 1 };
+  var CAT_SLUG = { math: 'math', board: 'board', memory: 'memory', recall: 'quiz' };
+  var PORTAL_ORIGIN = 'https://duelfolk.com';
   function normLang(v) {
     if (!v) return '';
     var l = String(v).trim().slice(0, 2).toLowerCase();
@@ -20,6 +22,11 @@
     } catch (e) {}
     return normLang(document.documentElement.getAttribute('lang')) || 'en';
   }
+  function portalHref(key, lang) {
+    var slug = CAT_SLUG[key];
+    if (!slug) return '';
+    return lang === 'en' ? PORTAL_ORIGIN + '/' + slug + '/' : PORTAL_ORIGIN + '/' + lang + '/' + slug + '/';
+  }
   function syncLinks(evtLang) {
     var nodes = document.querySelectorAll('a[data-mx-link]');
     if (!nodes.length) return;
@@ -27,10 +34,8 @@
     for (var i = 0; i < nodes.length; i++) {
       var a = nodes[i];
       try {
-        var u = new URL(a.getAttribute('href'), window.location.origin);
-        if (u.searchParams.get('lang') === lang) continue;
-        u.searchParams.set('lang', lang);
-        a.setAttribute('href', u.toString());
+        var target = portalHref(a.getAttribute('data-mx-link'), lang);
+        if (target && a.getAttribute('href') !== target) a.setAttribute('href', target);
       } catch (e) {}
     }
   }

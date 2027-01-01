@@ -131,7 +131,7 @@ function root() {
   return el;
 }
 function header() {
-  return `<div class="ch-top"><a class="ch-brand" href="/">${esc(t('challenge.home'))}</a></div>`;
+  return `<div class="ch-top"><a class="ch-brand" href="https://duelfolk.com/">${esc(t('challenge.home'))}</a></div>`;
 }
 
 function renderBoard(results, players, mePid) {
