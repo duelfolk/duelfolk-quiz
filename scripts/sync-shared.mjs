@@ -37,6 +37,17 @@ const DERIVED = {
   mathduel: [['vendor/tri-design-system/src/styles/tokens.css', 'tokens.css']],
 };
 
+// Quiz local overrides: production-critical patches kept in this repo only (not yet upstreamed to
+// eyetoolkit/fe-shared so other sites' byte-exact checks stay green).
+// - identity.js: adds the quizduel (quiz.duelfolk.com) domain entry using /api/md/* + md_session.
+// - site-header.js: bumps identity.js?v=3 -> ?v=4 cache-buster paired with the local identity.js patch.
+// --check skips upstream byte comparison for these (still requires the local file to exist);
+// write-mode sync preserves existing local files and records their local sha in the lock file.
+const LOCAL_OVERRIDES = {
+  'identity.js': 'quizduel domain config for quiz.duelfolk.com (/api/md/*)',
+  'site-header.js': 'identity.js?v=4 cache-buster for local quizduel identity patch',
+};
+
 const sha = (s) => createHash('sha256').update(s.replace(/\r\n/g, '\n')).digest('hex');
 const norm = (s) => s.replace(/\r\n/g, '\n');
 const readSafe = (p) => (existsSync(p) ? readFileSync(p, 'utf8') : null);
@@ -63,6 +74,12 @@ function checkByLock() {
   let drift = 0;
   for (const [rel, hash] of Object.entries(lock.files || {})) {
     const local = readSafe(join(root, rel));
+    const fName = rel.startsWith('public/shared/') ? rel.slice('public/shared/'.length) : null;
+    if (fName && LOCAL_OVERRIDES[fName]) {
+      if (local === null) { console.error('DRIFT ' + rel + ': missing locally (quiz local override)'); drift++; }
+      else console.log('ok ' + rel + ' (quiz local override, lock check)');
+      continue;
+    }
     if (local === null) { console.error('DRIFT ' + rel + ': missing locally (lock check)'); drift++; continue; }
     if (sha(local) !== hash) { console.error('DRIFT ' + rel + ': hash differs from lock - run npm run sync:shared'); drift++; }
     else console.log('ok ' + rel + ' (lock)');
@@ -78,11 +95,16 @@ if (!checkMode) {
   if (!Array.isArray(files)) { console.error('manifest has no list for site: ' + site); process.exit(2); }
   const fetched = new Map();
   for (const f of files) {
+    const localPath = join(outDir, f);
+    if (LOCAL_OVERRIDES[f] && existsSync(localPath)) {
+      console.log('kept local override ' + f + ' (' + LOCAL_OVERRIDES[f] + ')');
+      continue;
+    }
     const text = await fetchText(RAW_BASE + '/shared/' + f);
     if (text === null) { console.error('FAIL ' + f + ': missing in truth source'); drift++; continue; }
     fetched.set(f, text);
     mkdirSync(outDir, { recursive: true });
-    writeFileSync(join(outDir, f), text);
+    writeFileSync(localPath, text);
     console.log('synced ' + f);
   }
   for (const [destRel, srcKey] of (DERIVED[site] || [])) {
@@ -125,6 +147,12 @@ if (!checkMode) {
     if (!Array.isArray(files)) { console.error('manifest has no list for site: ' + site); process.exit(2); }
     const fetched = new Map();
     for (const f of files) {
+      if (LOCAL_OVERRIDES[f]) {
+        const local = readSafe(join(outDir, f));
+        if (local === null) { console.error('DRIFT ' + f + ': missing locally (quiz local override)'); drift++; }
+        else console.log('ok ' + f + ' (quiz local override: ' + LOCAL_OVERRIDES[f] + ')');
+        continue;
+      }
       let text = null;
       try { text = await fetchText(RAW_BASE + '/shared/' + f, 2); }
       catch (e) { remoteOk = false; console.warn('[check] remote fetch failed (' + f + '): ' + e.message + ', falling back to lock file'); break; }

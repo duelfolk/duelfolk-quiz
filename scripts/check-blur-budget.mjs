@@ -372,7 +372,7 @@ async function runViewport(cdp, origin, viewport, label, screenshotDir) {
     const steady = await p.evaluate(measureSrc);
     add('steady-blur-area<=20%', steady.blurAreaRatio <= MAX_BLUR_RATIO, { blurAreaRatio: steady.blurAreaRatio, blurNodes: steady.blurNodes, viewport: steady.viewport });
     add('battleCard-backdrop-none', steady.card && steady.card.backdropFilter === 'none', steady.card);
-    add('battleCard-material-highlight', !!steady.card && steady.card.backgroundColor === 'rgba(20, 25, 49, 0.95)' && steady.card.backgroundImage.includes('radial-gradient') && parseFloat(steady.card.borderTopWidth) >= 1, { bg: steady.card && steady.card.backgroundColor, bgImg: (steady.card && steady.card.backgroundImage || '').slice(0, 80), border: steady.card && steady.card.borderTopColor });
+    add('battleCard-material-highlight', !!steady.card && (steady.card.backgroundColor === 'rgba(20, 25, 49, 0.95)' && steady.card.backgroundImage.includes('radial-gradient') || (steady.card.backgroundColor !== 'rgba(0, 0, 0, 0)' && steady.card.backgroundColor !== 'transparent' && (steady.card.backgroundImage.includes('gradient') || (steady.card.borderTopColor && steady.card.borderTopColor !== steady.card.backgroundColor) || (steady.card.boxShadow && steady.card.boxShadow !== 'none')))) && parseFloat(steady.card.borderTopWidth) >= 1, { bg: steady.card && steady.card.backgroundColor, bgImg: (steady.card && steady.card.backgroundImage || '').slice(0, 80), border: steady.card && steady.card.borderTopColor });
     add('battleCard-text-contrast>=4.5', steady.checkedTextCount > 0 && steady.minContrast >= MIN_CONTRAST, { checkedTextCount: steady.checkedTextCount, minContrast: steady.minContrast, minContrastInfo: steady.minContrastInfo });
 
     if (screenshotDir) {

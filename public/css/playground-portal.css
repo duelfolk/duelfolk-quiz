@@ -1333,6 +1333,11 @@ html body.pg-shell .lang-switcher .lsw-opt { color: #002b50 !important; backgrou
 html body.pg-shell .lang-switcher .lsw-opt:hover { background: #f2f8ff !important; }
 html body.pg-shell .lang-switcher .lsw-opt[aria-selected="true"] { background: #d5f8f2 !important; color: #002b50 !important; }
 
+/* E2-14 touch target >=44x44: keep visual glyph sizes, enlarge clickable hit box */
+html body.pg-shell .top-pill .brand { min-height: 44px; }
+html body.pg-shell .top-pill .icon-btn { min-width: 44px; min-height: 44px; }
+html body.pg-shell .top-pill .pg-play-cta { min-height: 44px; }
+
 html body.pg-shell .pg-play-cta {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   height: 42px; padding: 0 18px; border-radius: 999px; border: 0;
@@ -1355,9 +1360,9 @@ html body.pg-shell .pg-play-cta span { color: #ffffff !important; }
   html body.pg-shell .top-pill { padding: 8px 10px 8px 14px; border-radius: 20px; min-height: 56px; gap: 8px; }
   html body.pg-shell .top-pill .brand-word { font-size: 22px; }
   html body.pg-shell .top-pill .brand-mark { width: 28px; height: 28px; }
-  html body.pg-shell .top-pill .icon-btn { width: 36px; height: 36px; }
-  html body.pg-shell .top-pill .lang-switcher .lsw-btn { width: 36px; height: 36px; }
-  html body.pg-shell .top-pill .pg-play-cta { height: 36px; padding: 0 13px; font-size: 13px; }
+  html body.pg-shell .top-pill .icon-btn { width: 44px; height: 44px; }
+  html body.pg-shell .top-pill .lang-switcher .lsw-btn { width: 44px; height: 44px; }
+  html body.pg-shell .top-pill .pg-play-cta { height: 44px; padding: 0 14px; font-size: 13px; }
 }
 @media (max-width: 380px) {
   html body.pg-shell .top-pill .pg-play-cta { display: none; }
