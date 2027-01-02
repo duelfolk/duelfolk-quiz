@@ -248,7 +248,7 @@
       if (window.Identity) bootIdt();
       else {
         var idtScript = document.createElement("script");
-        idtScript.src = "/shared/identity.js?v=3";
+        idtScript.src = "/shared/identity.js?v=4";
         idtScript.onload = bootIdt;
         document.head.appendChild(idtScript);
       }

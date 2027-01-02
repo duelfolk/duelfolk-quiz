@@ -258,3 +258,36 @@ test('Wave 2 行为：identity.js 的 ensureSession 等移交落地，不抢先�
   assert.equal(readCall.headers['X-Player-ID'], 'p_hand', '读名字必须用受让的 pid');
   assert.equal(readCall.headers['X-Player-Token'], 't_hand');
 });
+
+test('Wave 2 行为：identity.js 在 quiz.duelfolk.com 走 /api/md/* 身份端点而非 /api/account/me', async () => {
+  const dom = mkDom('https://quiz.duelfolk.com/games/knowledge-duel/lobby/');
+  const { w, calls } = harness(dom, (rec) => {
+    if (rec.url === '/api/md/session') return Promise.resolve({ status: 200, body: { data: { pid: 'p_qz', token: 't_qz' } } });
+    if (rec.url === '/api/md/me') return Promise.resolve({ status: 200, body: { data: { name: 'QuizPlayer', pid: 'p_qz' } } });
+    if (rec.url === '/api/md/me/rename') return Promise.resolve({ status: 200, body: { data: { name: rec.body.name } } });
+    return Promise.resolve({ status: 404, body: {} });
+  });
+  w.eval(read('public/shared/identity.js'));
+  assert.equal(w.Identity.site, 'quizduel');
+  const meP = w.Identity.me();
+  await settle(null);
+  await settle(null);
+  await settle(null);
+  const me = await meP;
+  assert.equal(me.name, 'QuizPlayer');
+  assert.equal(me.where, 'server');
+  assert.ok(!calls.some((c) => c.url.indexOf('/api/account/') === 0), '不得请求 /api/account/*');
+  const readCall = calls.find((c) => c.url === '/api/md/me');
+  assert.ok(readCall, '应请求 /api/md/me');
+  assert.equal(readCall.headers['X-Player-ID'], 'p_qz');
+  assert.equal(readCall.headers['X-Player-Token'], 't_qz');
+
+  const saved = await settle(w.Identity.save('NewQz'));
+  await settle(null);
+  assert.equal(saved.where, 'server');
+  assert.equal(w.localStorage.getItem('mm_name'), 'NewQz', '本机昵称键必须是 quiz 使用的 mm_name');
+  assert.ok(!w.localStorage.getItem('mp_name'), '不得再写 mathduel 的 mp_name');
+  const writeCall = calls.find((c) => c.url === '/api/md/me/rename');
+  assert.ok(writeCall, '写昵称必须走 /api/md/me/rename');
+  assert.deepEqual(writeCall.body, { name: 'NewQz' });
+});

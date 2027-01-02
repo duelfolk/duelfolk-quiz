@@ -64,6 +64,21 @@
         var p = (d && d.data) || {};
         return { name: p.name || null, avatar: null };
       }
+    },
+    {
+      // QuizDuel（quiz.duelfolk.com）：与 RecallDuel 同一套 /api/md/* 后端与 md_session。
+      // 原先未收录该域会回落 SITES[0]（mathduel），误读 /api/account/me（404 HTML）并用错 mp_name 键。
+      id: 'quizduel',
+      host: /(^|\.)quiz\.duelfolk\.com$/,
+      read: '/api/md/me',
+      write: '/api/md/me/rename',
+      field: 'name',
+      ls: 'mm_name',
+      session: '/api/md/session',
+      unwrap: function (d) {
+        var p = (d && d.data) || {};
+        return { name: p.name || null, avatar: null };
+      }
     }
   ];
 
