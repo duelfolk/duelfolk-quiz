@@ -32,7 +32,7 @@ const ROOT = process.cwd();
 const TOPICS = path.resolve(ROOT, 'data/quiz-topics.csv');
 const QUIZ_DIR = path.resolve(ROOT, 'public/quiz');
 const SITEMAP = path.resolve(ROOT, 'public/sitemap-quiz.xml');
-const SITE = 'https://www.recallduel.com';
+const SITE = 'https://quiz.duelfolk.com';
 const TODAY = arg('date', new Date().toISOString().slice(0, 10));
 
 // 与 worker/src/sites/memoryduel/stores/quiz.js 的 CATS 保持一致（单一真相源的镜像）。

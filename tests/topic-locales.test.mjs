@@ -53,7 +53,7 @@ for (const lang of LANGS) {
     const alts = (h.match(/rel="alternate" hreflang=/g) || []).length;
     assert.ok(alts >= 7, `${lang}/${slug} hreflang 环不完整（${alts}）`);
     assert.ok(h.includes('"@type":"Quiz"'), `${lang}/${slug} 缺 Quiz JSON-LD`);
-    assert.ok(h.includes(`<link rel="canonical" href="https://www.recallduel.com/${lang}/quiz/${slug}/">`), `${lang}/${slug} canonical 错误`);
+    assert.ok(h.includes(`<link rel="canonical" href="https://quiz.duelfolk.com/${lang}/quiz/${slug}/">`), `${lang}/${slug} canonical 错误`);
   }
 }
 
@@ -68,13 +68,13 @@ for (const slug of PILOT) {
 const sm = read('public/sitemap-quiz.xml');
 for (const lang of LANGS) {
   for (const slug of PILOT) {
-    const loc = `https://www.recallduel.com/${lang}/quiz/${slug}/`;
+    const loc = `https://quiz.duelfolk.com/${lang}/quiz/${slug}/`;
     assert.ok(sm.includes(`<loc>${loc}</loc>`), `sitemap 缺 ${loc}`);
   }
 }
 
 // 7) 未本地化普通 topic 页不应带 xhtml:link
-const th = sm.split('\n').find((ln) => ln.includes('<loc>https://www.recallduel.com/quiz/20th-century/</loc>'));
+const th = sm.split('\n').find((ln) => ln.includes('<loc>https://quiz.duelfolk.com/quiz/20th-century/</loc>'));
 assert.ok(!th || !th.includes('xhtml:link'), '未本地化 topic 页不应带 xhtml:link');
 
 console.log('topic-locales contract: all checks passed');

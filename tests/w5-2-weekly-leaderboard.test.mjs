@@ -26,7 +26,7 @@ const tick = () => new Promise((r) => setTimeout(r, 10));
 test('W5-2: /leaderboard/ 页面结构与诚实边界', () => {
   const html = read('public/leaderboard/index.html');
   assert.match(html, /<meta name="robots" content="noindex, follow">/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/www\.recallduel\.com\/leaderboard\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/quiz\.duelfolk\.com\/leaderboard\/">/);
   assert.match(html, /\/shared\/tokens\.css\?v=v3/);
   assert.match(html, /\/shared\/ui-kit\.css\?v=v1/);
   assert.match(html, /\/shared\/align\.css\?v=1/);

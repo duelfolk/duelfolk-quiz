@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const exists = (p) => fs.existsSync(path.join(ROOT, p));
 
-const ORIGIN = 'https://www.recallduel.com';
+const ORIGIN = 'https://quiz.duelfolk.com';
 const RING = [
   ['en', ''], ['de', '/de'], ['es', '/es'], ['fr', '/fr'],
   ['zh-CN', '/zh'], ['ja', '/ja'], ['x-default', ''],

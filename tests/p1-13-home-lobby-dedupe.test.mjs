@@ -111,7 +111,7 @@ test('7 个下线记忆游戏的 301 已按决策 1 甲/4 乙撤除（不再跳�
 });
 
 test('sitemap 仍收录大厅（首页删区块不改变页面索引）', () => {
-  assert.ok(SITEMAP.includes('https://www.recallduel.com/games/knowledge-duel/lobby/'),
+  assert.ok(SITEMAP.includes('https://quiz.duelfolk.com/games/knowledge-duel/lobby/'),
     'sitemap 里大厅 URL 丢了 —— 首页的入口少了，再不收录就真的找不到了');
 });
 

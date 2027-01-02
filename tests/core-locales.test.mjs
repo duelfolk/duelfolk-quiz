@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ORIGIN = 'https://www.recallduel.com';
+const ORIGIN = 'https://quiz.duelfolk.com';
 const LANGS = ['en', 'zh', 'ja', 'de', 'es', 'fr'];
 
 /** 12 个核心页：源码路径 + 英文 URL 路径 + dist 内相对路径（RecallDuel 纯知识问答站，2026-12-28 移除 blog/memory-training-games；教师端已下线移除 /teacher/） */

@@ -29,7 +29,7 @@ function arg(name, dflt) {
 const ROOT = process.cwd();
 const L10N = path.resolve(ROOT, arg('src', 'data/quiz-l10n'));
 const PUBLIC = path.resolve(ROOT, arg('out', 'public'));
-const SITE = 'https://www.recallduel.com';
+const SITE = 'https://quiz.duelfolk.com';
 const TODAY = arg('date', new Date().toISOString().slice(0, 10));
 const LANGS = arg('langs', 'de,es,fr,zh,ja').split(',').map((s) => s.trim()).filter(Boolean);
 const ALL_LANGS = ['en', ...LANGS];

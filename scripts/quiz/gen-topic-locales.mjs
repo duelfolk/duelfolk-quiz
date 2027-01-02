@@ -26,7 +26,7 @@ const ROOT = process.cwd();
 const CORPUS = path.resolve(ROOT, arg('corpus', '/tmp/quiz-corpus-l10n.json'));
 const PUBLIC = path.resolve(ROOT, arg('out', 'public'));
 const COPY_DIR = path.resolve(ROOT, arg('copy', 'data/quiz-topic-copy'));
-const SITE = 'https://www.recallduel.com';
+const SITE = 'https://quiz.duelfolk.com';
 const TODAY = arg('date', new Date().toISOString().slice(0, 10));
 const LANGS = arg('langs', 'de,es,fr,zh,ja').split(',').map((s) => s.trim()).filter(Boolean);
 const ALL_LANGS = ['en', ...LANGS];
