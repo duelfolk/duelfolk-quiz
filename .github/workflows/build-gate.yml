@@ -9,8 +9,8 @@
 #   tsc --noEmit && vite build && <copy-legacy / filter-sitemap>
 # 所以这一条命令就同时覆盖了类型检查与生产构建，不需要额外的 typecheck 步骤。
 #
-# 注意：本 workflow 不部署 —— Pages 由 push main 自动部署。
-# 它的价值是**在部署之前**把类型/构建错误挡住，避免坏包上线路。
+# 注意：本 workflow 不部署 —— 5 个 Pages 均为 source=null（Direct Upload 手动发布）。
+# 它的价值是**在合入与手动部署之前**把类型/构建/测试错误挡住，避免坏包合入 main。
 
 name: build-gate
 
@@ -38,6 +38,16 @@ on:
     paths:
       - 'src/**'
       - 'public/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'index.html'
+      - 'games/**'
+      - 'battle.html'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'vite.config.ts'
+      - 'tsconfig.json'
+      - '.github/workflows/build-gate.yml'
       - 'scripts/**'
       - 'index.html'
       - 'games/**'

@@ -103,7 +103,7 @@ test('W7-2: 独立 sitemap 每条 <loc> 均有产物，robots.txt 已声明', ()
     assert.ok(fs.existsSync(path.join(ROOT, rel)), `sitemap 死链: ${rel}`);
   }
   assert.ok(!read('public/sitemap.xml').includes('/daily/2026-'), '主 sitemap 78 条锁不动');
-  assert.ok(read('public/robots.txt').includes('Sitemap: https://www.recallduel.com/sitemap-daily.xml'));
+  assert.ok(read('public/robots.txt').includes('Sitemap: https://quiz.duelfolk.com/sitemap-daily.xml'));
   assert.ok(read('scripts/filter-sitemap.mjs').includes('sitemap-daily.xml'), '构建期产物校验应覆盖归档 sitemap');
 });
 
