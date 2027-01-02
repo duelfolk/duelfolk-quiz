@@ -1,6 +1,7 @@
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { playgroundQuizShell } from './scripts/playground-html';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -50,7 +51,7 @@ function stripEnvPlaceholders() {
  * 各下线目录仅保留 lobby/index.html 供大厅契约测试引用，由 _redirects 统一 301 到大厅。
  */
 export default defineConfig({
-  plugins: [filterStage(), stripEnvPlaceholders()],
+  plugins: [filterStage(), stripEnvPlaceholders(), playgroundQuizShell()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

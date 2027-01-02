@@ -668,3 +668,127 @@ html[data-theme="dark"] .qz-sample strong { color: var(--text, #e7e9f5); }
    excluded from CLS by spec. */
 #qz-app { min-height: 360px; }
 @media (max-width: 560px) { #qz-app { min-height: 440px; } }
+
+/* ==== PLAYGROUND QZ SKIN (appended; overrides topic + /quiz/ pages) ==== */
+html body {
+  background-color: #fff4f8 !important;
+  background-image: radial-gradient(#f7d6e4 2.4px, transparent 2.6px) !important;
+  background-size: 30px 30px !important;
+  color: #1f2f5c !important;
+  --font-display: "Fredoka", "Sora", system-ui, sans-serif;
+  --font-body: "Sora", system-ui, sans-serif;
+}
+html body .qz-nav {
+  background: #ffffff !important;
+  border-bottom: 3px solid #002b50 !important;
+  color: #002b50 !important;
+  padding: 12px 22px !important;
+  position: relative !important;
+  box-shadow: 0 4px 0 rgba(0, 43, 80, 0.08);
+}
+html body .qz-logo { color: #002b50 !important; font-family: "Fredoka", "Sora", system-ui, sans-serif !important; font-weight: 700 !important; font-size: 20px !important; text-decoration: none !important; }
+html body .qz-logo .mk { background: #4f46e5 !important; }
+html body .qz-navlink {
+  background: #efeaff !important; color: #4338ca !important; border-radius: 999px !important;
+  padding: 7px 14px !important; font-family: "Fredoka", "Sora", system-ui, sans-serif !important;
+  font-weight: 700 !important; font-size: 13.5px !important; text-decoration: none !important;
+  border: 2px solid #c7bdf7;
+}
+html body .qz-navlink:hover { background: #ffe169 !important; color: #002b50 !important; border-color: #002b50; }
+html body .qz-wrap { max-width: 1040px !important; margin: 0 auto !important; padding: 22px 20px 64px !important; }
+html body .qz-crumb { color: #4b6382 !important; font-family: "Sora", system-ui, sans-serif !important; font-size: 12.5px !important; font-weight: 700 !important; }
+html body .qz-crumb a { color: #4338ca !important; text-decoration: none !important; }
+html body .qz-wrap h1, html body .qz-wrap h2, html body .qz-wrap h3, html body .qz-wrap h4 {
+  font-family: "Fredoka", "Sora", system-ui, sans-serif !important;
+  color: #002b50 !important;
+  letter-spacing: -0.01em;
+}
+html body .qz-hero {
+  background: #ffc7d9 !important;
+  background-image: radial-gradient(rgba(255,255,255,.5) 5px, rgba(255,255,255,0) 6px) !important;
+  background-size: 34px 34px !important;
+  border: 3px solid #002b50 !important;
+  border-radius: 28px !important;
+  padding: 26px 28px 24px !important;
+  margin: 12px 0 20px !important;
+  box-shadow: 0 7px 0 rgba(0, 43, 80, 0.16) !important;
+  color: #1f2f5c !important;
+}
+html body .qz-eyebrow {
+  display: inline-flex !important; background: #ffffff !important; color: #002b50 !important;
+  border: 2px solid #002b50; border-radius: 999px; padding: 4px 13px !important;
+  font-family: "Sora", system-ui, sans-serif !important; font-weight: 800 !important; font-size: 11.5px !important;
+  text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px !important;
+}
+html body .qz-hero h1 { font-size: clamp(30px, 4.4vw, 44px) !important; font-weight: 700 !important; line-height: 1.06 !important; color: #002b50 !important; margin: 6px 0 12px !important; }
+html body .qz-lead { color: #1f2f5c !important; font-family: "Sora", system-ui, sans-serif !important; font-size: 15px !important; font-weight: 600 !important; line-height: 1.62 !important; }
+html body .qz-meta { color: #3b5373 !important; font-weight: 700 !important; }
+html body .qz-card {
+  background: #ffffff !important; border: 2.5px solid #002b50 !important; border-radius: 24px !important;
+  padding: 22px 24px !important; margin: 16px 0 !important; box-shadow: 0 6px 0 rgba(0, 43, 80, 0.14) !important;
+  color: #1f2f5c !important;
+}
+html body .qz-card h2, html body .qz-card h3 { color: #002b50 !important; font-weight: 700 !important; }
+html body .qz-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+html body .qz-btn {
+  display: inline-flex !important; align-items: center !important; justify-content: center; gap: 8px;
+  background: #ffdc00 !important; color: #002b50 !important; border: 2.5px solid #002b50 !important;
+  border-radius: 999px !important; padding: 12px 24px !important; min-height: 48px;
+  font-family: "Fredoka", "Sora", system-ui, sans-serif !important; font-size: 16px !important;
+  font-weight: 700 !important; box-shadow: 0 4px 0 #002b50 !important; text-decoration: none !important;
+}
+html body .qz-btn.ghost, html body .qz-btn.secondary {
+  background: #ffffff !important; color: #002b50 !important; box-shadow: 0 3px 0 rgba(0, 43, 80, 0.18) !important;
+}
+html body .qz-btn:hover { transform: translateY(-2px); }
+html body .qz-group { margin: 22px 0 10px !important; }
+html body .qz-group h2 { font-size: 24px !important; font-weight: 700 !important; margin-bottom: 10px !important; }
+html body .qz-tags, html body .qz-covers { display: flex; flex-wrap: wrap; gap: 8px !important; }
+html body .qz-tags a, html body .qz-covers a, html body .qz-tags span {
+  background: #ffffff !important; border: 2px solid #002b50 !important; border-radius: 999px !important;
+  padding: 7px 14px !important; color: #002b50 !important; font-family: "Fredoka", "Sora", system-ui, sans-serif !important;
+  font-weight: 700 !important; font-size: 13.5px !important; text-decoration: none !important;
+  box-shadow: 0 2px 0 rgba(0, 43, 80, 0.14) !important;
+}
+html body .qz-tags a:hover, html body .qz-covers a:hover { background: #ffe169 !important; }
+html body .qz-stats { display: flex; flex-wrap: wrap; gap: 10px !important; margin: 14px 0 !important; }
+html body .qz-stats > * {
+  background: #ffffff !important; border: 2px solid #002b50 !important; border-radius: 16px !important;
+  padding: 10px 14px !important; color: #002b50 !important; font-family: "Sora", system-ui, sans-serif !important;
+  font-weight: 700 !important; font-size: 12.5px !important; box-shadow: 0 3px 0 rgba(0, 43, 80, 0.12);
+}
+html body .qz-stats b, html body .qz-stats strong { color: #4338ca !important; font-family: "Fredoka", "Sora", system-ui, sans-serif !important; font-size: 19px !important; }
+html body .qz-ka, html body .qz-kq, html body .qz-ke {
+  background: #fffbe0 !important; border: 2px solid #002b50 !important; border-radius: 16px !important;
+  color: #002b50 !important; padding: 12px 14px !important;
+}
+html body .qz-key { background: #ede9fe !important; color: #4338ca !important; border: 2px solid #002b50 !important; border-radius: 12px !important; }
+html body .qz-note { color: #3b5373 !important; font-family: "Sora", system-ui, sans-serif !important; font-size: 13px !important; font-weight: 600 !important; }
+html body .qz-faq details, html body .qz-faq > div {
+  background: #ffffff !important; border: 2px solid #002b50 !important; border-radius: 16px !important;
+  padding: 12px 16px !important; margin-bottom: 10px !important; color: #1f2f5c !important;
+}
+html body .qz-faq summary { color: #002b50 !important; font-family: "Fredoka", "Sora", system-ui, sans-serif !important; font-weight: 700 !important; }
+html body .qz-rel { background: #ffffff !important; border: 2px solid #002b50 !important; border-radius: 20px !important; padding: 18px 20px !important; box-shadow: 0 5px 0 rgba(0, 43, 80, 0.12) !important; }
+html body .qz-foot { border-top: 3px solid #002b50 !important; background: #002b50 !important; color: #b8cce4 !important; margin-top: 40px !important; padding: 26px 22px !important; border-radius: 24px 24px 0 0; }
+html body .qz-foot a { color: #7ef5d8 !important; font-weight: 700; }
+/* /quiz/ directory search + listing */
+html body .sq-form { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+html body .sq-input {
+  flex: 1 1 240px; height: 48px; padding: 0 16px; border: 2.5px solid #002b50 !important;
+  border-radius: 999px !important; background: #ffffff !important; color: #002b50 !important;
+  font-family: "Sora", system-ui, sans-serif !important; font-weight: 600 !important; font-size: 14px !important; outline: none;
+}
+html body .sq-input:focus { box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.2); }
+html body .sq-btn {
+  background: #ffdc00 !important; color: #002b50 !important; border: 2.5px solid #002b50 !important;
+  border-radius: 999px !important; padding: 0 22px !important; min-height: 48px;
+  font-family: "Fredoka", "Sora", system-ui, sans-serif !important; font-weight: 700 !important;
+  box-shadow: 0 4px 0 #002b50 !important; cursor: pointer;
+}
+html body .sq-label { color: #002b50 !important; font-family: "Sora", system-ui, sans-serif !important; font-weight: 800 !important; font-size: 12px !important; }
+@media (max-width: 640px) {
+  html body .qz-wrap { padding: 16px 14px 48px !important; }
+  html body .qz-hero { padding: 20px 16px !important; border-radius: 24px !important; }
+  html body .qz-card { padding: 16px 14px !important; border-radius: 20px !important; }
+}
