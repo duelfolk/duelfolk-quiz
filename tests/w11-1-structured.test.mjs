@@ -43,15 +43,15 @@ test('W11-1: 首页含 Organization + WebSite + SearchAction，且指向真实�
   const org = g.find((x) => x['@type'] === 'Organization');
   const site = g.find((x) => x['@type'] === 'WebSite');
   assert.ok(org && site, '缺 Organization 或 WebSite');
-  assert.equal(org['@id'], 'https://www.recallduel.com/#organization');
-  assert.equal(site['@id'], 'https://www.recallduel.com/#website');
+  assert.equal(org['@id'], 'https://quiz.duelfolk.com/#organization');
+  assert.equal(site['@id'], 'https://quiz.duelfolk.com/#website');
   assert.equal(site.publisher['@id'], org['@id']);
-  assert.equal(org.logo.url, 'https://www.recallduel.com/assets/img/favicon.svg');
+  assert.equal(org.logo.url, 'https://quiz.duelfolk.com/assets/img/favicon.svg');
   assert.ok(fs.existsSync(path.join(ROOT, 'public/assets/img/favicon.svg')), 'logo 文件必须真实存在');
   const action = site.potentialAction;
   assert.equal(action['@type'], 'SearchAction');
   assert.equal(action.target['@type'], 'EntryPoint');
-  assert.equal(action.target.urlTemplate, 'https://www.recallduel.com/search/?q={search_term_string}');
+  assert.equal(action.target.urlTemplate, 'https://quiz.duelfolk.com/search/?q={search_term_string}');
   assert.equal(action['query-input'], 'required name=search_term_string');
   // 参数与站内搜索表单 name="q" 一致
   assert.match(read('public/search/index.html'), /name="q"/);
@@ -72,8 +72,8 @@ test('W11-1: 全部归档日页含 QAPage ISO 时间戳 + 每题/答案时间戳
     assert.equal(qa.datePublished, date + 'T00:00:00Z', `${p} QAPage.datePublished 应为 ISO 时间戳`);
     assert.equal(qa.dateModified, date + 'T00:00:00Z');
     assert.equal(qa['@id'], qa.url + '#qa');
-    assert.equal(qa.isPartOf['@id'], 'https://www.recallduel.com/#website');
-    assert.equal(qa.publisher['@id'], 'https://www.recallduel.com/#organization');
+    assert.equal(qa.isPartOf['@id'], 'https://quiz.duelfolk.com/#website');
+    assert.equal(qa.publisher['@id'], 'https://quiz.duelfolk.com/#organization');
     assert.equal(qa.mainEntity.length, 10, `${p} 应有 10 题`);
     for (const q of qa.mainEntity) {
       assert.equal(q['@type'], 'Question');
