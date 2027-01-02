@@ -1389,7 +1389,7 @@
   "mm_privacy_45": "<strong>目的の限定</strong> — UUID とゲームデータは、(1) レッスンをまたぐ ELO 追跡、(2) 不正防止、(3) エンジン改善、(4) セッションリプレイにのみ使用されます。行動プロファイリング、広告、リマーケティング、クロスサイト識別には決して使用しません。",
   "mm_privacy_46": "<strong>生体識別子</strong> — 顔認識、声紋、指紋、網膜スキャンなど、いかなる生体データも収集しません。2025 年改正で拡張された定義は当サービスには該当しません。",
   "mm_privacy_47": "<strong>DSAR（データ主体請求）窓口</strong> — <a href=\"mailto:support@recallduel.com\">support@recallduel.com</a>（COPPA § 312.6 の指定連絡先も兼ねます）。ご請求は 48 時間以内に対応します。",
-  "mm_privacy_48": "書面ポリシー全文：<a href=\"https://raw.githubusercontent.com/eyetoolkit/tri-sites/main/compliance/data-retention.md\">書面によるデータ保持ポリシー</a> · <a href=\"https://raw.githubusercontent.com/eyetoolkit/tri-sites/main/compliance/information-security.md\">書面による情報セキュリティプログラム</a>",
+  "mm_privacy_48": "書面ポリシー全文：<a href=\"https://duelfolk.com/legal/data-retention/\">書面によるデータ保持ポリシー</a> · <a href=\"https://duelfolk.com/legal/information-security/\">書面による情報セキュリティプログラム</a>",
   "mm_privacy_49": "7b. 概要（COPPA 2025 補足）",
   "mm_privacy_50": "当サービスは、2025 年 1 月 16 日付の米国児童オンラインプライバシー保護法（COPPA）最終改正（遵守期限 2026-04-22）を遵守しています。児童の個人識別情報（ブラウザが自動生成する匿名 UUID とゲーム結果データのみ）を収集しないため、COPPA のほとんどの要件は適用されません。残る要件（書面による保持ポリシー、書面による情報セキュリティプログラム、永続的識別子の開示）は、本文書および上記リンクの compliance/ 文書により満たしています。データの削除や権利行使については support@recallduel.com までご連絡ください。",
   "consent": {

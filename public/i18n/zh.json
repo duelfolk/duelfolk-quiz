@@ -1389,7 +1389,7 @@
   "mm_privacy_45": "<strong>目的限制</strong> —— UUID 与游戏数据仅用于：(1) 跨课程 ELO 追踪；(2) 反作弊；(3) 引擎改进；(4) 会话回放。绝不用于行为画像、广告、再营销或跨站识别。",
   "mm_privacy_46": "<strong>生物识别标识符</strong> —— 我们不收集人脸识别数据、声纹、指纹、视网膜扫描或任何生物识别数据。2025 年修正案扩大后的定义不适用于本服务。",
   "mm_privacy_47": "<strong>数据主体请求（DSAR）联系方式</strong> —— <a href=\"mailto:support@recallduel.com\">support@recallduel.com</a>（同时为 COPPA § 312.6 指定联系人）。请求将在 48 小时内处理。",
-  "mm_privacy_48": "完整书面政策：<a href=\"https://raw.githubusercontent.com/eyetoolkit/tri-sites/main/compliance/data-retention.md\">书面数据留存政策</a> · <a href=\"https://raw.githubusercontent.com/eyetoolkit/tri-sites/main/compliance/information-security.md\">书面信息安全计划</a>",
+  "mm_privacy_48": "完整书面政策：<a href=\"https://duelfolk.com/legal/data-retention/\">书面数据留存政策</a> · <a href=\"https://duelfolk.com/legal/information-security/\">书面信息安全计划</a>",
   "mm_privacy_49": "7b. 中文摘要（COPPA 2025 补充）",
   "mm_privacy_50": "我们遵守美国《儿童在线隐私保护法》（COPPA）2025 年 1 月 16 日最终修正案（含 2026-04-22 合规截止日）。由于我们不收集儿童个人身份信息（仅收集浏览器自动生成的匿名 UUID 与游戏结果数据），COPPA 大部分要求不适用。例外要求（书面留存政策、书面信息安全计划、持久标识符披露）已通过本文档及上方链接的 compliance/ 文档满足。如需删除数据或行使权利，请联系 support@recallduel.com。",
   "consent": {
