@@ -47,7 +47,7 @@ test('E3-03 train.html 脚本预算：parser 外链 ≤11（原 15，减少 ≥4
   assert.ok(!external.some((t) => t.includes('toast.js')), 'toast 移至 load 后');
   assert.ok(!external.some((t) => t.includes('sso-bridge.js')), 'sso-bridge 移至 load 后');
   // 首屏必需脚本保留
-  for (const must of ['/js/sw-register.js', '/i18n/i18n.js?v=84', '/assets/quiz-data.v9.js', '/js/coins-bar.js?v=20260924', '/shared/site-header.js?v=ds2-13', '/i18n/lang-switcher.js?v=40', '/shared/theme.js?v=1']) {
+  for (const must of ['/js/sw-register.js', '/i18n/i18n.js?v=84', '/assets/quiz-data.v9.js', '/js/coins-bar.js?v=20260924', '/shared/site-header.js?v=ds2-14', '/i18n/lang-switcher.js?v=40', '/shared/theme.js?v=1']) {
     assert.ok(HTML.includes(must), '保留必需脚本 ' + must);
   }
   assert.ok(HTML.includes('window.MD_QUIZ_LAZY = true;'), '保留懒加载开关');
