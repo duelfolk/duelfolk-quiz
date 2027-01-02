@@ -88,8 +88,8 @@ test('W7-2: 归档日页含真实 10 题/答案/解析 + JSON-LD FAQPage + 诚�
   assert.ok(faq, '应含 FAQPage Schema');
   assert.equal(faq.datePublished, '2026-12-22');
   assert.equal(faq.mainEntity.length, day.sets.en.length);
-  assert.ok(html.includes('<link rel="canonical" href="https://www.recallduel.com/daily/2026-12-22/">'));
-  assert.ok(html.includes('hreflang="zh-CN" href="https://www.recallduel.com/zh/daily/2026-12-22/"'));
+  assert.ok(html.includes('<link rel="canonical" href="https://quiz.duelfolk.com/daily/2026-12-22/">'));
+  assert.ok(html.includes('hreflang="zh-CN" href="https://quiz.duelfolk.com/zh/daily/2026-12-22/"'));
   if (!day.top.length) assert.ok(html.includes('No recorded scores'), '无成绩时应诚实显示空榜');
 });
 

@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ORIGIN = 'https://www.recallduel.com';
+const ORIGIN = 'https://quiz.duelfolk.com';
 const LANGS = ['en', 'zh', 'ja', 'de', 'es', 'fr'];
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 

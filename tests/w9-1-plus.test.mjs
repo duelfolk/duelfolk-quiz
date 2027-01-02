@@ -24,7 +24,7 @@ const LANGS = ['en', 'zh', 'ja', 'es', 'fr', 'de'];
 test('W9-1: /plus/ 页面结构与诚实边界（无支付、无收款、noindex）', () => {
   const html = read('public/plus/index.html');
   assert.match(html, /<meta name="robots" content="noindex, follow">/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/www\.recallduel\.com\/plus\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/quiz\.duelfolk\.com\/plus\/">/);
   assert.match(html, /\/shared\/tokens\.css\?v=v3/);
   assert.match(html, /\/shared\/ui-kit\.css\?v=v1/);
   assert.match(html, /\/shared\/align\.css\?v=1/);

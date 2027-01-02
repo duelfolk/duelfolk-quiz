@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
-const ORIGIN = 'https://www.recallduel.com';
+const ORIGIN = 'https://quiz.duelfolk.com';
 const LANGS = ['en', 'zh', 'ja', 'es', 'fr', 'de'];
 const HL = { en: 'en', zh: 'zh-CN', ja: 'ja', es: 'es', fr: 'fr', de: 'de' };
 

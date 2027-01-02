@@ -1,5 +1,5 @@
 import { readFileSync, existsSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { relative, resolve } from 'node:path';
 
 const PG_EN: Record<string, string> = { play_now: 'Play now' };
 function tPgEn(k: string): string { return PG_EN[k] || k; }
@@ -113,22 +113,17 @@ export function playgroundHtmlTransform(html: string, rel: string): string {
 }
 
 export function playgroundQuizShell() {
+  let rootDir = process.cwd();
   return {
     name: 'playground-quiz-shell',
+    configResolved(cfg: { root: string }) { rootDir = cfg.root; },
     transformIndexHtml: {
       order: 'post' as const,
       handler(html: string, ctx: { filename: string }) {
-        const clean = (ctx?.filename || '').replace(/\\/g, '/');
-        const rootIdx = clean.lastIndexOf('/pg-quiz/');
-        let rel: string;
-        if (rootIdx >= 0) rel = '/' + clean.slice(rootIdx + '/pg-quiz/'.length);
-        else if (clean.endsWith('/index.html')) {
-          if (clean.endsWith('/games/knowledge-duel/lobby/index.html')) rel = '/games/knowledge-duel/lobby/index.html';
-          else if (clean.endsWith('/daily/index.html')) rel = '/daily/index.html';
-          else rel = '/index.html';
-        } else if (clean.endsWith('/battle.html')) rel = '/battle.html';
-        else return html;
-        return playgroundHtmlTransform(html, rel);
+        if (!ctx?.filename) return html;
+        const relPath = relative(rootDir, ctx.filename).replace(/\\/g, '/');
+        if (relPath.startsWith('..') || relPath.startsWith('/')) return html;
+        return playgroundHtmlTransform(html, '/' + relPath);
       },
     },
   };
